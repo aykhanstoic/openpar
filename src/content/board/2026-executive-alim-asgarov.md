@@ -4,7 +4,6 @@ role: President
 roleAz: Sədr
 group: executive
 order: 1
-photo: ../../assets/uploads/board/2026-executive-alim-asgarov-8oln3j.jpg
 year: 2026
 term: 2026–2027
 ---
