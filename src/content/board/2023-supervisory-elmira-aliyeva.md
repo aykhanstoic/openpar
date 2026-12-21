@@ -1,0 +1,11 @@
+---
+name: "Elmira Aliyeva"
+role: "Supervisory Board Member"
+roleAz: "Nəzarət Şurasının üzvü"
+group: supervisory
+order: 3
+term: "2023–2025"
+year: 2023
+---
+
+Source: EYP Azerbaijan Facebook page, via the board-history spreadsheet (sheet 'By Term').
