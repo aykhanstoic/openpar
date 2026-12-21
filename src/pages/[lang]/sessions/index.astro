@@ -4,7 +4,7 @@ import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
 import SessionCard from "../../../components/SessionCard.astro";
 import { useTranslations, type Locale } from "../../../i18n/ui";
-import { currentStatus, showsIn } from "../../../lib/sessions";
+import { currentStatus, hasEnded, showsIn } from "../../../lib/sessions";
 
 export { getStaticPaths } from "../../../i18n/paths";
 
@@ -18,7 +18,7 @@ const all = await getCollection("sessions", ({ data }) => !data.draft && showsIn
 const now = new Date();
 
 const upcoming = all
-  .filter((s) => s.data.endDate >= now)
+  .filter((s) => !hasEnded(s.data, now))
   .sort((a, b) => {
     const openA = currentStatus(a.data, now) === "call-open" ? 0 : 1;
     const openB = currentStatus(b.data, now) === "call-open" ? 0 : 1;
@@ -26,8 +26,16 @@ const upcoming = all
   });
 
 const past = all
-  .filter((s) => s.data.endDate < now)
+  .filter((s) => hasEnded(s.data, now))
   .sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf());
+
+/* The card's date chip shows day and month only, so the archive groups cards under
+   one heading per year to keep thirteen years of sessions scannable. */
+const pastByYear = new Map<number, typeof past>();
+for (const s of past) {
+  const year = s.data.startDate.getUTCFullYear();
+  pastByYear.set(year, [...(pastByYear.get(year) ?? []), s]);
+}
 
 const hasOutreach = all.some((s) => s.data.outreach);
 ---
@@ -80,11 +88,16 @@ const hasOutreach = all.some((s) => s.data.outreach);
 
       {
         past.length > 0 ? (
-          <div class="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {past.map((session) => (
-              <SessionCard session={session} locale={locale} />
-            ))}
-          </div>
+          [...pastByYear].map(([year, sessions]) => (
+            <>
+              <h3 class="mt-12 font-display text-[1.6rem] font-bold">{year}</h3>
+              <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {sessions.map((session) => (
+                  <SessionCard session={session} locale={locale} headingLevel={4} />
+                ))}
+              </div>
+            </>
+          ))
         ) : (
           <p class="mt-6 max-w-[52ch] text-[1rem] text-ink-muted">{t.sessions.emptyPast}</p>
         )

@@ -7,15 +7,23 @@ const DAY = 24 * 60 * 60 * 1000;
 
 /**
  * Status as of `now`. A call-open session whose deadline has passed reads as
- * call-closed; the deadline day itself (UTC) still counts as open. The site is
+ * call-closed; the deadline day itself (UTC) still counts as open. Once the
+ * session has ended, call-open and call-closed read as completed. "announced"
+ * stays: a past announced session is a postponed one, not a held one. The site is
  * static, so this only changes when the site is rebuilt: a daily rebuild keeps
  * it current.
  */
 export function currentStatus(d: SessionData, now: Date = new Date()): SessionData["status"] {
+  if ((d.status === "call-open" || d.status === "call-closed") && hasEnded(d, now)) return "completed";
   if (d.status === "call-open" && d.applyDeadline && now.getTime() >= d.applyDeadline.getTime() + DAY) {
     return "call-closed";
   }
   return d.status;
+}
+
+/** Whether the session is over as of `now`. endDate is midnight UTC, so its last day (UTC) still counts as running. */
+export function hasEnded(d: SessionData, now: Date = new Date()): boolean {
+  return now.getTime() >= d.endDate.getTime() + DAY;
 }
 
 /** Whether a session is published on `locale`'s pages. `lang: "az"` keeps it off /en/, and vice versa. */
@@ -24,7 +32,7 @@ export function showsIn(d: SessionData, locale: Locale): boolean {
 }
 
 /**
- * Title, theme and summary in `locale`. On the AZ pages each Azerbaijani field
+ * Title, theme, summary and venue in `locale`. On the AZ pages each Azerbaijani field
  * is used when filled in, otherwise the English one.
  */
 export function sessionText(d: SessionData, locale: Locale) {
@@ -34,6 +42,7 @@ export function sessionText(d: SessionData, locale: Locale) {
     title: pick(d.titleAz, d.title)!,
     theme: pick(d.themeAz, d.theme)!,
     summary: pick(d.summaryAz, d.summary),
+    venue: pick(d.venueAz, d.venue)!,
   };
 }
 

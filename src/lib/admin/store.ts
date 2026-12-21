@@ -82,24 +82,49 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
   };
   const ref = `ref=${encodeURIComponent(branch)}`;
 
-  async function call(url: string, init?: RequestInit) {
-    const res = await fetch(url, { ...init, headers });
-    // 409: the sha is stale. 422: a create hit an existing file (no sha sent).
-    if (res.status === 409 || res.status === 422) {
-      throw new ConflictError("Someone else changed this after you opened it. Go back, open it again, and redo your change.");
-    }
-    if (res.status === 401 || res.status === 403) {
+  async function call(url: string, init?: Omit<RequestInit, "headers"> & { headers?: Record<string, string> }) {
+    const res = await fetch(url, { ...init, headers: { ...headers, ...init?.headers } });
+    if (res.status === 401 || res.status === 403 || res.status === 429) {
+      const detail = await detailOf(res);
+      const limited = res.status === 429 || res.headers.get("x-ratelimit-remaining") === "0" || /rate limit/i.test(detail);
       throw new StoreError(
-        `GitHub refused (${res.status}). The GITHUB_TOKEN in Vercel is missing, expired, or lacks "Contents: Read and write" on ${repo}.`,
+        limited
+          ? "GitHub is limiting requests right now. Wait a minute, then reload the page and try again."
+          : `GitHub refused (${res.status}). The GITHUB_TOKEN in Vercel is missing, expired, or lacks "Contents: Read and write" on ${repo}.`,
+        { cause: causeOf(res, detail) },
       );
     }
     return res;
   }
 
+  const CHANGED = "Someone else changed this after you opened it. Go back, open it again, and redo your change.";
+  const GONE = "Someone else deleted this after you opened it. Go back to the list to check.";
+  const detailOf = async (res: Response) => ((await res.json().catch(() => ({}))) as { message?: string }).message ?? "";
+  const causeOf = (res: Response, detail: string) => `${res.status} ${res.url}: ${detail || "no message"}`;
+  /** Editors see a plain sentence; GitHub's own message goes to the function log via `cause`. */
+  const refused = (res: Response, detail: string) =>
+    new StoreError(
+      res.status >= 500
+        ? `GitHub had a problem (error ${res.status}), so the change may or may not have gone through. Reload the page and check before saving again.`
+        : `GitHub refused the change (error ${res.status}). Nothing changed on the website. The details are in the Vercel function log.`,
+      { cause: causeOf(res, detail) },
+    );
+  /** Same for reads: a plain sentence for the editor, GitHub's message in `cause`. */
+  const unreadable = async (res: Response, what: string) =>
+    new StoreError(
+      res.status >= 500
+        ? `GitHub had a problem (error ${res.status}) loading ${what}. Reload the page in a minute.`
+        : `GitHub could not load ${what} (error ${res.status}). The details are in the Vercel function log.`,
+      { cause: causeOf(res, await detailOf(res)) },
+    );
+  /** A 409/422 from the contents API is a version conflict only when GitHub's message is about the sha. */
+  const isShaConflict = (res: Response, detail: string) =>
+    (res.status === 409 || res.status === 422) && /does not match|but expected|\bsha\b/i.test(detail);
+
   async function get(id: string): Promise<StoredFile | null> {
     const res = await call(`${api}/${fileFor(folder, id)}?${ref}`);
     if (res.status === 404) return null;
-    if (!res.ok) throw new StoreError(`GitHub returned ${res.status} reading ${id}`);
+    if (!res.ok) throw await unreadable(res, id);
     const j = (await res.json()) as { content: string; sha: string };
     return { id, content: Buffer.from(j.content, "base64").toString("utf8"), sha: j.sha };
   }
@@ -114,7 +139,12 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
         ...(sha ? { sha } : {}),
       }),
     });
-    if (!res.ok) throw new StoreError(`GitHub returned ${res.status} saving ${id}`);
+    if (res.ok) return;
+    if (sha && res.status === 404) throw new ConflictError(GONE);
+    const detail = await detailOf(res);
+    // With a sha: it is stale. Without one (a create): the file already exists.
+    if (isShaConflict(res, detail)) throw new ConflictError(sha ? CHANGED : "Something with this name already exists.");
+    throw refused(res, detail);
   }
 
   return {
@@ -123,7 +153,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
     async list() {
       const res = await call(`${api}/${folder.dir}?${ref}`);
       if (res.status === 404) return [];
-      if (!res.ok) throw new StoreError(`GitHub returned ${res.status} listing ${folder.dir}`);
+      if (!res.ok) throw await unreadable(res, folder.dir);
       const entries = (await res.json()) as { name: string; type: string }[];
       const ids = idsFrom(entries.filter((e) => e.type === "file").map((e) => e.name), folder);
       const files = await Promise.all(ids.map(get));
@@ -140,37 +170,53 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
         method: "DELETE",
         body: JSON.stringify({ message, sha, branch }),
       });
-      if (!res.ok) throw new StoreError(`GitHub returned ${res.status} deleting ${id}`);
+      if (res.ok) return;
+      if (res.status === 404) throw new ConflictError(GONE);
+      const detail = await detailOf(res);
+      if (isShaConflict(res, detail)) throw new ConflictError(CHANGED);
+      throw refused(res, detail);
     },
     async readRaw(repoPath) {
-      const res = await fetch(`${api}/${repoPath}?${ref}`, { headers: { ...headers, Accept: "application/vnd.github.raw" } });
+      const res = await call(`${api}/${repoPath}?${ref}`, { headers: { Accept: "application/vnd.github.raw" } });
       if (res.status === 404) return null;
-      if (!res.ok) throw new StoreError(`GitHub returned ${res.status} reading ${repoPath}`);
+      if (!res.ok) throw await unreadable(res, repoPath);
       return Buffer.from(await res.arrayBuffer());
     },
     async commit(changes, message, expect) {
       const git = `https://api.github.com/repos/${repo}/git`;
-      const json = async (url: string, init?: RequestInit) => {
-        const res = await call(url, { ...init, headers });
-        if (!res.ok) throw new StoreError(`GitHub returned ${res.status} (${url.replace(git, "git")})`);
-        return res.json();
+      const json = async (url: string, init?: Parameters<typeof call>[1]) => {
+        const res = await call(url, init);
+        if (res.ok) return res.json();
+        const detail = await detailOf(res);
+        // These steps never touch the branch (only the ref update below does), so nothing was saved.
+        if (res.status >= 500) {
+          throw new StoreError(`GitHub had a problem (error ${res.status}). Nothing was saved: try again in a minute.`, { cause: causeOf(res, detail) });
+        }
+        throw refused(res, detail);
       };
 
-      if (expect) {
-        const res = await call(`${api}/${expect.path}?${ref}`);
+      /* Checked at `head`, the commit the new one is built on. The ref update below
+         is fast-forward only, so if the tip moved after this check it fails and the
+         next attempt checks again. A missing sha never matches, so a form that lost
+         its sha fails safe; callers saving a file that did not exist pass mustNotExist. */
+      const check = async (head: string) => {
+        if (!expect) return;
+        const res = await call(`${api}/${expect.path}?ref=${head}`);
+        if (!res.ok && res.status !== 404) throw await unreadable(res, expect.path);
         const found = res.status === 404 ? null : ((await res.json()) as { sha: string }).sha;
         if (expect.mustNotExist ? found !== null : found !== expect.sha) {
           throw new ConflictError(
             expect.mustNotExist
               ? "Something with this name already exists."
-              : "Someone else changed this after you opened it. Go back, open it again, and redo your change.",
+              : CHANGED,
           );
         }
-      }
+      };
 
       // Two tries: if someone else committed in between, start again from the new tip.
       for (let attempt = 0; attempt < 2; attempt++) {
         const head = (await json(`${git}/ref/heads/${encodeURIComponent(branch)}`)).object.sha as string;
+        await check(head);
         const baseTree = (await json(`${git}/commits/${head}`)).tree.sha as string;
         const tree = await Promise.all(
           changes.map(async (c) => {
@@ -182,13 +228,15 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
         );
         const newTree = await json(`${git}/trees`, { method: "POST", body: JSON.stringify({ base_tree: baseTree, tree }) });
         const commit = await json(`${git}/commits`, { method: "POST", body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
-        const res = await fetch(`${git}/refs/heads/${encodeURIComponent(branch)}`, {
+        const res = await call(`${git}/refs/heads/${encodeURIComponent(branch)}`, {
           method: "PATCH",
-          headers,
           body: JSON.stringify({ sha: commit.sha, force: false }),
         });
         if (res.ok) return;
-        if (res.status !== 422 || attempt === 1) throw new StoreError(`GitHub returned ${res.status} saving`);
+        const detail = await detailOf(res);
+        // Only "not a fast forward" means the tip moved; other 422s are branch rules or bad input.
+        if (res.status !== 422 || !/fast.?forward/i.test(detail)) throw refused(res, detail);
+        if (attempt === 1) throw new ConflictError("Other changes were being saved at the same moment. Nothing was saved: save again.");
       }
     },
   };
