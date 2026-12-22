@@ -1,9 +1,5 @@
 ---
-import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
-import { useTranslations, primaryNav, localePath, stripLocale, formatDateRange, formatDayMonth, type Locale } from "../i18n/ui";
-import { hasEnded, sessionText, showsIn, upcomingSessions } from "../lib/sessions";
-import Buta from "./Buta.astro";
+import { useTranslations, primaryNav, localePath, stripLocale, type Locale } from "../i18n/ui";
 import contactPage from "../data/pages/contact.json";
 
 interface Props {
@@ -56,23 +52,6 @@ const social = [
 ].filter((s) => s.url);
 /* Partners sits under About now, so the phone menu needs no separate entry. */
 const mobileNav: Link[] = [{ key: "home", label: t.nav.home, path: "", children: [] }, ...primaryNav.map(toLink)];
-/* Each menu panel opens with its page's own title and lead. */
-const intro: Record<string, { title: string; lead: string }> = {
-  whatIsEyp: t.whatIsEyp,
-  participate: t.participate,
-  sessions: t.sessions,
-  about: t.about,
-};
-
-/* Every panel shows the next session; the Sessions panel adds the last few held ones. */
-const allSessions = await getCollection("sessions");
-const next = upcomingSessions(allSessions, locale)[0];
-const nextText = next && sessionText(next.data, locale);
-const nextChip = next && formatDayMonth(next.data.startDate, locale);
-const recent = allSessions
-  .filter(({ data }) => !data.draft && data.cover && showsIn(data, locale) && hasEnded(data))
-  .sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf())
-  .slice(0, 3);
 
 /* A sub-link is "current" only when it is a page of its own, not a #section. */
 const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "page" : undefined);
@@ -145,54 +124,20 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
                   {item.label}
                   <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
                 </button>
-                <div class="nav-menu" id={`menu-${item.key}`}>
-                  <div class="wrap nav-menu-grid">
-                    <div>
-                      <a href={localePath(locale, item.path)} aria-current={current === item.path ? "page" : undefined} class="nav-menu-title">
-                        {intro[item.key].title}
-                      </a>
-                      <p class="nav-menu-lead">{intro[item.key].lead}</p>
-                    </div>
-
-                    <div>
-                      <ul class:list={["nav-menu-links", item.children.length > 4 && "is-split"]}>
-                        {item.children.map((c) => (
-                          <li>
-                            <a href={localePath(locale, c.path)} aria-current={subCurrent(c.path)} class="nav-menu-link">
-                              <span>{c.label}</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                      {item.key === "sessions" && recent.length > 0 && (
-                        <ul class="nav-menu-recent">
-                          {recent.map((s) => (
-                            <li>
-                              <a href={localePath(locale, `sessions/${s.id}`)} aria-label={sessionText(s.data, locale).title}>
-                                <Image src={s.data.cover!} alt="" width={320} height={180} fit="cover" loading="lazy" />
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-
-                    <a href={localePath(locale, next ? `sessions/${next.id}` : "sessions")} class="nav-menu-next">
-                      <Buta class="nav-menu-buta" stroke={2} />
-                      {next && nextText && nextChip ? (
-                        <>
-                          <span class="nav-menu-date" aria-hidden="true">
-                            <span>{nextChip.day}</span> {nextChip.month}
-                          </span>
-                          <span class="nav-menu-next-title">{nextText.title}</span>
-                          <span class="nav-menu-next-meta">{formatDateRange(next.data.startDate, next.data.endDate, locale)}, {next.data.city ?? nextText.venue}</span>
-                        </>
-                      ) : (
-                        <span class="nav-menu-next-title">{t.nav.sessions}</span>
-                      )}
+                <ul class="nav-menu" id={`menu-${item.key}`}>
+                  <li>
+                    <a href={localePath(locale, item.path)} aria-current={current === item.path ? "page" : undefined} class="nav-menu-link">
+                      {item.label}
                     </a>
-                  </div>
-                </div>
+                  </li>
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={localePath(locale, c.path)} aria-current={subCurrent(c.path)} class="nav-menu-link">
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ) : (
               <a
@@ -362,24 +307,30 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     clip-path: polygon(0 20%, 100% 0, 98% 100%, 1% 85%);
   }
 
-  /* --- Menus: a full-width white panel hung from the header's bottom edge.
-     The trigger's aria-expanded is the one source of truth (script below).
-     Hover fades the panel in; keyboard use and moving between menus swap it
-     at once (data-instant on the header). */
+  /* --- Menus: a small indigo list hung under its trigger. The trigger's
+     aria-expanded is the one source of truth (script below). Hover fades it
+     in; keyboard use and moving between menus swap it at once (data-instant
+     on the header). */
   .nav-chevron { transition: transform 0.15s; }
+  .nav-group { position: relative; }
   .nav-menu {
     position: absolute;
-    inset: 100% 0 auto;
-    max-height: calc(100dvh - 100%);
-    overflow-y: auto;
-    background: #fff;
-    border-bottom: 1px solid var(--color-line);
-    box-shadow: 0 24px 40px -24px rgb(58 67 144 / 0.35);
+    top: calc(100% + 12px);
+    left: -20px;
+    width: max-content;
+    min-width: 232px;
+    max-width: 320px;
+    padding: 8px;
+    background: var(--color-deep);
+    box-shadow: 0 16px 32px -16px rgb(58 67 144 / 0.5);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-8px);
+    transform: translateY(-6px);
     transition: opacity 0.15s ease-out, transform 0.15s ease-out, visibility 0s linear 0.15s;
   }
+  .nav-group:last-child .nav-menu { left: auto; right: 0; }
+  /* Covers the gap under the trigger, so the pointer can rest there. */
+  .nav-menu::before { content: ""; position: absolute; inset: -12px 0 100%; }
   .nav-link[aria-expanded="true"] + .nav-menu {
     opacity: 1;
     visibility: visible;
@@ -390,88 +341,19 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
   .nav-link[aria-expanded="true"] { color: var(--color-deep); }
   .nav-link[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
 
-  .nav-menu-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr 22rem;
-    gap: 3.5rem;
-    padding-block: 2.25rem 2.5rem;
-  }
-  .nav-menu-title {
-    font-family: var(--font-display);
-    font-size: 1.9rem;
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--color-deep);
-  }
-  .nav-menu-lead {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 6;
-    overflow: hidden;
-    margin-top: 0.75rem;
-    max-width: 38ch;
-    line-height: 1.5;
-    color: var(--color-ink-muted);
-  }
-  .nav-menu-links { display: grid; align-content: start; column-gap: 2.5rem; }
-  .nav-menu-links.is-split { grid-template-columns: 1fr 1fr; }
   .nav-menu-link {
     display: block;
-    padding-block: 0.5rem;
+    padding: 0.5rem 0.75rem;
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.0625rem;
     font-weight: 600;
-    line-height: 1.3;
-    color: var(--color-ink);
-  }
-  /* The site's yellow stroke draws in under the label. */
-  .nav-menu-link span {
-    padding-bottom: 0.2rem;
-    background: linear-gradient(var(--color-sun), var(--color-sun)) 0 100% / 0 3px no-repeat;
-    transition: background-size 0.2s ease-out;
-  }
-  .nav-menu-link:focus-visible,
-  .nav-menu-link[aria-current="page"] { color: var(--color-deep); }
-  .nav-menu-link[aria-current="page"] span { background-size: 100% 3px; }
-
-  .nav-menu-recent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1.1rem; }
-  .nav-menu-recent a { display: block; border: 1px solid var(--color-line); transition: border-color 0.15s ease; }
-  .nav-menu-recent img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-
-  .nav-menu-next {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-self: start;
-    min-height: 12.5rem;
-    padding: 1.4rem 1.5rem;
-    background: var(--color-deep);
+    line-height: 1.35;
     color: #fff;
-    transition: background-color 0.15s ease;
   }
-  .nav-menu-next :global(.nav-menu-buta) {
-    position: absolute;
-    top: -1.75rem;
-    right: -1.5rem;
-    z-index: -1;
-    height: 7.75rem;
-    width: auto;
-    color: rgb(182 221 242 / 0.4);
-  }
-  .nav-menu-date { margin-bottom: auto; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--color-sun); }
-  .nav-menu-date span { font-size: 2.6rem; line-height: 1; color: #fff; }
-  .nav-menu-next-title { margin-top: 1rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
-  .nav-menu-next-meta { margin-top: 0.35rem; font-size: 0.95rem; color: rgb(255 255 255 / 0.85); }
-
+  .nav-menu-link[aria-current="page"] { color: var(--color-sun); }
+  .nav-menu-link:focus-visible { outline-color: var(--color-sun); outline-offset: -3px; }
   @media (hover: hover) and (pointer: fine) {
-    .nav-menu-link:hover { color: var(--color-deep); }
-    .nav-menu-link:hover span { background-size: 100% 3px; }
-    .nav-menu-recent a:hover { border-color: var(--color-deep); }
-    .nav-menu-next:hover { background: var(--color-deep-700); }
-    .nav-menu-title:hover { text-decoration: underline 3px var(--color-sun); text-underline-offset: 6px; }
+    .nav-menu-link:hover { background: var(--color-deep-700); }
   }
 
   [data-sub-toggle][aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
@@ -545,7 +427,7 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
   /* Desktop menus: aria-expanded on the trigger is the state, which the CSS
      reads. One is open at a time. A mouse opens it by pointing: a short wait
      filters out passes across the bar, and a grace period lets the pointer
-     cross from the trigger to the panel. Keyboard and touch toggle it. It
+     cross from the trigger to the list. Keyboard and touch toggle it. It
      closes on Escape, a press outside, focus leaving the group, and a click
      on one of its links (a #section of the open page does not reload). */
   const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-group]"));
