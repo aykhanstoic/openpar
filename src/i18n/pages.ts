@@ -21,7 +21,7 @@ export function pagesFor(t: Dict): PageMeta[] {
     { slug: "home", path: "", title: t.site.name, description: t.site.description },
     { slug: "what-is-eyp", path: "what-is-eyp", title: t.whatIsEyp.title, description: t.whatIsEyp.lead },
     { slug: "participate", path: "participate", title: t.participate.title, description: t.participate.lead },
-    { slug: "sessions", path: "sessions", title: t.sessions.title, description: t.sessions.lead },
+    { slug: "sessions", path: "sessions", title: t.sessions.title, description: t.site.description },
     { slug: "news", path: "news", title: t.news.title, description: t.news.lead },
     { slug: "about", path: "about", title: t.about.title, description: t.about.lead },
     { slug: "boards-executive", path: "boards/executive", title: t.boards.executiveTitle, description: t.boards.executiveLead },

@@ -1,7 +1,6 @@
 {
   "en": {
     "title": "Sessions",
-    "lead": "Every session we run, open calls first. Outreach sessions take applications through a linked form because the Members Platform cannot process them.",
     "upcomingTitle": "Upcoming and open",
     "pastTitle": "Past sessions",
     "emptyUpcoming": "No sessions are currently announced.",
@@ -22,7 +21,6 @@
   },
   "az": {
     "title": "Sessiyalar",
-    "lead": "Keçirdiyimiz bütün sessiyalar, əvvəlcə açıq çağırışlar. Əhatələndirmə sessiyaları müraciətləri ayrıca forma ilə qəbul edir, çünki Members Platform onları emal edə bilmir.",
     "upcomingTitle": "Qarşıdakı və açıq",
     "pastTitle": "Keçmiş sessiyalar",
     "emptyUpcoming": "Hazırda elan olunmuş sessiya yoxdur.",
