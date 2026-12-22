@@ -77,7 +77,6 @@ const activities = [1, 2, 3, 4].map((n) => ({
 
       <div>
         <h2 class="eyebrow mb-4 leading-[1.65] tracking-normal [text-wrap:wrap]">{t.home.nextSessionLabel}</h2>
-        <p class="mb-5 text-[0.95rem] leading-relaxed text-ink-muted">{t.home.nextSessionIntro}</p>
         {
           nextSession ? (
             <SessionCard session={nextSession} locale={locale} />
@@ -166,8 +165,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
   <section class="section bg-cream">
     <div class="wrap">
       <div class="max-w-[52ch]">
-        <p class="eyebrow">{t.home.routesEyebrow}</p>
-        <h2 class="mt-4 text-h2">{t.home.routesTitle}</h2>
+        <h2 class="text-h2">{t.home.routesTitle}</h2>
       </div>
 
       <div class="mt-11 grid gap-6 md:grid-cols-2">
@@ -220,8 +218,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
     <div class="wrap">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="eyebrow">{t.home.galleryEyebrow}</p>
-          <h2 class="mt-4 text-h2">{t.home.galleryTitle}</h2>
+          <h2 class="text-h2">{t.home.galleryTitle}</h2>
         </div>
       </div>
 
@@ -233,6 +230,17 @@ const activities = [1, 2, 3, 4].map((n) => ({
       </div>
 
       {/* The "placeholders for now" note goes once every spot has a photo. */}
+    </div>
+  </section>
+
+  <!-- =================================================== upcoming events -->
+  <section class="section-sm border-t border-line">
+    <div class="wrap grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+      <h2 class="text-h2">{t.home.nextSessionLabel}</h2>
+      <div>
+        <p class="text-[1.05rem] leading-relaxed">{t.home.nextSessionIntro}</p>
+        <a href={localePath(locale, "sessions")} class="link-arrow mt-5">{t.nav.sessions}</a>
+      </div>
     </div>
   </section>
 

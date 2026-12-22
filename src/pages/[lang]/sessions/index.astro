@@ -88,15 +88,21 @@ const hasOutreach = all.some((s) => s.data.outreach);
 
       {
         past.length > 0 ? (
-          [...pastByYear].map(([year, sessions]) => (
-            <>
-              <h3 class="mt-12 font-display text-[1.6rem] font-bold">{year}</h3>
-              <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          /* The newest year is open; older ones fold, or the page runs to
+             seventy-odd cards. */
+          [...pastByYear].map(([year, sessions], i) => (
+            <details class="group mt-4 border-b border-line pb-4 first-of-type:mt-10" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center gap-3 py-2 [&::-webkit-details-marker]:hidden">
+                <h3 class="font-display text-[1.6rem] font-bold">{year}</h3>
+                <span class="text-[0.95rem] text-ink-muted">({sessions.length})</span>
+                <svg class="ms-auto text-deep group-open:rotate-180" width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+              </summary>
+              <div class="mt-4 grid gap-6 pb-4 md:grid-cols-2 lg:grid-cols-3">
                 {sessions.map((session) => (
                   <SessionCard session={session} locale={locale} headingLevel={4} />
                 ))}
               </div>
-            </>
+            </details>
           ))
         ) : (
           <p class="mt-6 max-w-[52ch] text-[1rem] text-ink-muted">{t.sessions.emptyPast}</p>

@@ -51,14 +51,17 @@ const faqs = p.faqs;
        a numbered route rendered as a vertical track rather than prose. -->
   <section id="steps" class="section bg-cream">
     <div class="wrap">
-      <div class="max-w-[54ch]">
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="max-w-[54ch] lg:sticky lg:top-32 lg:self-start">
         <p class="eyebrow">{p.stepsEyebrow}</p>
         <h2 class="mt-4 text-h2">{p.stepsTitle}</h2>
         <p class="mt-4 text-[1rem] leading-relaxed text-ink-muted">{p.stepsLead}</p>
         <p class="mt-3 text-[1rem] leading-relaxed text-ink-muted">{p.stepsBody}</p>
+        <p class="mt-6 text-[0.94rem] text-ink-muted">{p.stepsNote}</p>
+        <a href={localePath(locale, "sessions")} class="btn btn-primary mt-5">{p.stepsCta}</a>
       </div>
 
-      <ol class="relative mt-12 grid gap-8">
+      <ol class="relative grid content-start gap-8">
         <!-- Vertical track -->
         <div
           class="absolute bottom-8 left-[23px] top-4 w-px bg-line md:left-[27px]"
@@ -82,9 +85,7 @@ const faqs = p.faqs;
           ))
         }
       </ol>
-
-      <p class="mt-10 max-w-[58ch] text-[0.94rem] text-ink-muted">{p.stepsNote}</p>
-      <a href={localePath(locale, "sessions")} class="btn btn-primary mt-5">{p.stepsCta}</a>
+      </div>
 
       <!-- The plan asks for photos + short paragraphs on this page. -->
       <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">

@@ -36,17 +36,45 @@ const boards = [
     path: "boards/supervisory",
   },
 ];
+
+/* In-page anchors, in page order. Labels are strings the page already has. */
+const sectionLinks = [
+  { id: "mission", label: t.nav.mission },
+  { id: "objectives", label: a.objectivesTitle },
+  { id: "values", label: t.nav.values },
+  { id: "structure", label: a.structureEyebrow },
+  { id: "board", label: a.boardEyebrow },
+  { id: "departments", label: a.departmentsTitle },
+  { id: "history", label: t.nav.history, hidden: a.milestones.length === 0 },
+  { id: "network", label: a.networkEyebrow },
+].filter((l) => !l.hidden);
 ---
 
 <Base locale={locale} title={a.title} description={a.lead}>
   <PageHero locale={locale} title={a.title} lead={a.lead} />
+
+  <nav class="about-nav" aria-label={a.title}>
+    <div class="wrap">
+      <ul class="about-nav-list">
+        {
+          sectionLinks.map((l) => (
+            <li>
+              <a href={`#${l.id}`} class="about-nav-link">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
 
   <!-- ========================================================== at a glance -->
   <section class="border-b border-line">
     <div class="wrap grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
       {
         glance.map((g) => (
-          <div class="py-7 sm:px-8 sm:first:pl-0">
+          <div class="py-5 sm:px-8 sm:first:pl-0">
             <p class="font-display text-[2.4rem] font-bold leading-none text-deep">{g.value}</p>
             <p class="mt-2 text-[0.92rem] text-ink-muted">{g.label}</p>
           </div>
@@ -56,13 +84,12 @@ const boards = [
   </section>
 
   <!-- ============================================================== EYP -->
-  <section class="section">
-    <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+  <section class="about-sec">
+    <div class="wrap grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
       <div>
-        <p class="eyebrow">{a.eypEyebrow}</p>
-        <h2 class="mt-4 text-h2">{a.eypTitle}</h2>
+        <h2 class="text-h2">{a.eypTitle}</h2>
       </div>
-      <div class="grid gap-5">
+      <div class="grid gap-4">
         <p class="text-[1.05rem] leading-relaxed">{a.eypBody1}</p>
         <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.eypBody2}</p>
         <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.eypBody3}</p>
@@ -72,11 +99,11 @@ const boards = [
   </section>
 
   <!-- ============================================== about EYP Azerbaijan -->
-  <section class="section border-t border-line">
-    <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
+  <section class="about-sec border-t border-line">
+    <div class="wrap grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
       <div>
         <h2 class="text-h2">{a.aboutTitle}</h2>
-        <div class="mt-7 grid gap-5">
+        <div class="mt-5 grid gap-4">
           <p class="text-[1.05rem] leading-relaxed">{a.aboutBody1}</p>
           <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.aboutBody2}</p>
           <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.aboutBody3}</p>
@@ -90,63 +117,54 @@ const boards = [
   </section>
 
   <!-- ================================================== mission + vision -->
-  <section id="mission" class="section border-t border-line bg-cream">
-    <div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-16">
-      <div class="border-t-2 border-sun pt-6">
-        <p class="eyebrow">{a.missionEyebrow}</p>
-        <p class="mt-5 font-display text-[1.25rem] font-bold leading-snug text-deep">{a.missionBody}</p>
+  <section id="mission" class="about-sec border-t border-line bg-cream">
+    <div class="wrap grid gap-8 lg:grid-cols-2 lg:gap-14">
+      <div class="border-t-2 border-sun pt-5">
+        <h2 class="eyebrow">{a.missionEyebrow}</h2>
+        <p class="mt-4 font-display text-[1.25rem] font-bold leading-snug text-deep">{a.missionBody}</p>
       </div>
-      <div class="border-t-2 border-sun pt-6">
-        <p class="eyebrow">{a.visionEyebrow}</p>
-        <p class="mt-5 font-display text-[1.25rem] font-bold leading-snug text-deep">{a.visionBody}</p>
+      <div class="border-t-2 border-sun pt-5">
+        <h2 class="eyebrow">{a.visionEyebrow}</h2>
+        <p class="mt-4 font-display text-[1.25rem] font-bold leading-snug text-deep">{a.visionBody}</p>
       </div>
     </div>
   </section>
 
   <!-- ========================================================= objectives -->
-  <section id="objectives" class="section">
-    <div class="wrap">
-      <div class="max-w-[56ch]">
+  <section id="objectives" class="about-sec">
+    <div class="wrap grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
+      <div>
         <h2 class="text-h2">{a.objectivesTitle}</h2>
-        <p class="mt-5 text-[1.02rem] leading-relaxed text-ink-muted">{a.objectivesLead}</p>
+        <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-muted">{a.objectivesLead}</p>
       </div>
 
-      <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="divide-y divide-line border-y border-line">
         {
-          objectives.map((o, i) => (
-            <li class="card p-6">
-              <span class="font-display text-[0.8rem] font-bold text-deep">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p class="mt-3 text-[0.96rem] leading-relaxed">{o.body}</p>
-            </li>
+          objectives.map((o) => (
+            <li class="py-3 text-[0.96rem] leading-relaxed">{o.body}</li>
           ))
         }
-      </ol>
+      </ul>
     </div>
   </section>
 
   <!-- ============================================================ values -->
-  <section id="values" class="section relative isolate overflow-hidden bg-deep text-white">
+  <section id="values" class="about-sec relative isolate overflow-hidden bg-deep text-white">
     <Buta
       class="pointer-events-none absolute -top-20 -left-16 -z-10 h-[380px] w-auto text-buta-dark/30"
       stroke={1.8}
     />
-    <div class="wrap">
-      <div class="max-w-[52ch]">
-        <p class="eyebrow eyebrow-invert">{a.valuesEyebrow}</p>
-        <h2 class="mt-4 text-h2 text-white">{a.valuesTitle}</h2>
+    <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-14">
+      <div>
+        <h2 class="text-h2 text-white">{a.valuesTitle}</h2>
       </div>
 
-      <div class="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="divide-y divide-white/20 border-y border-white/20">
         {
-          values.map((v, i) => (
-            <div class="border-t-2 border-sun bg-white/[0.06] p-6">
-              <span class="font-display text-[0.8rem] font-bold text-white/60">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 class="mt-3 font-display text-[1.12rem] font-bold text-white">{v.title}</h3>
-              <p class="mt-2 text-[0.94rem] leading-relaxed text-white/75">{v.body}</p>
+          values.map((v) => (
+            <div class="grid gap-1 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <h3 class="font-display text-[1.05rem] font-bold text-white">{v.title}</h3>
+              <p class="text-[0.94rem] leading-relaxed text-white/75">{v.body}</p>
             </div>
           ))
         }
@@ -155,19 +173,19 @@ const boards = [
   </section>
 
   <!-- ========================================================== structure -->
-  <section id="structure" class="section">
+  <section id="structure" class="about-sec">
     <div class="wrap">
       <div class="max-w-[56ch]">
         <p class="eyebrow">{a.structureEyebrow}</p>
-        <h2 class="mt-4 text-h2">{a.structureTitle}</h2>
+        <h2 class="mt-3 text-h2">{a.structureTitle}</h2>
       </div>
 
-      <div class="mt-10 grid gap-8 lg:grid-cols-2">
-        <div class="card p-8">
+      <div class="mt-6 grid gap-5 lg:grid-cols-2">
+        <div class="card p-6">
           <p class="text-[0.98rem] leading-relaxed">{a.structureBody1}</p>
           <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.structureBody2}</p>
         </div>
-        <div class="card p-8">
+        <div class="card p-6">
           <h3 class="font-display text-[1.35rem] font-bold">{a.structureExecTitle}</h3>
           <p class="mt-4 text-[0.98rem] leading-relaxed">{a.structureExecBody1}</p>
           <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.structureExecBody2}</p>
@@ -178,18 +196,17 @@ const boards = [
   </section>
 
   <!-- ============================================================= board -->
-  <section id="board" class="section border-t border-line">
+  <section id="board" class="about-sec border-t border-line">
     <div class="wrap">
       <div class="max-w-[56ch]">
-        <p class="eyebrow">{a.boardEyebrow}</p>
-        <h2 class="mt-4 text-h2">{a.boardTitle}</h2>
-        <p class="mt-5 text-[1.02rem] leading-relaxed text-ink-muted">{a.boardBody}</p>
+        <h2 class="text-h2">{a.boardTitle}</h2>
+        <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-muted">{a.boardBody}</p>
       </div>
 
       {
         boards.map((b) => (
-          <div class="mt-12">
-            <div class="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-line pb-5">
+          <div class="mt-8">
+            <div class="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-line pb-4">
               <div class="max-w-[60ch]">
                 <h3 class="font-display text-[1.35rem] font-bold">{b.title}</h3>
                 <p class="mt-1.5 text-[0.95rem] leading-relaxed text-ink-muted">{b.lead}</p>
@@ -206,14 +223,14 @@ const boards = [
   </section>
 
   <!-- ======================================================= departments -->
-  <section id="departments" class="section border-t border-line bg-cream">
+  <section id="departments" class="about-sec border-t border-line bg-cream">
     <div class="wrap">
       <h2 class="text-h2">{a.departmentsTitle}</h2>
 
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           departments.map((d) => (
-            <div class="card border-t-2 border-t-sun p-6">
+            <div class="card border-t-2 border-t-sun p-5">
               <h3 class="font-display text-[1.1rem] font-bold">{d.title}</h3>
               <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-muted">{d.body}</p>
             </div>
@@ -226,12 +243,11 @@ const boards = [
   <!-- ========================================================== history -->
   {
     a.milestones.length > 0 && (
-      <section id="history" class="section border-t border-line">
-        <div class="wrap">
-          <p class="eyebrow">{a.historyEyebrow}</p>
-          <h2 class="mt-4 text-h2">{a.historyTitle}</h2>
+      <section id="history" class="about-sec border-t border-line">
+        <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-14">
+          <h2 class="text-h2">{a.historyTitle}</h2>
 
-          <ol class="mt-10 grid gap-8 border-l-2 border-deep/20 pl-7">
+          <ol class="grid gap-6 border-l-2 border-deep/20 pl-7">
             {a.milestones.map((m) => (
               <li class="relative">
                 <span
@@ -250,46 +266,44 @@ const boards = [
   }
 
   <!-- ============================================================ network -->
-  <section id="network" class="section border-t border-line bg-cream">
-    <div class="wrap">
-      <div class="max-w-[62ch]">
-        <p class="eyebrow">{a.networkEyebrow}</p>
-        <h2 class="mt-4 text-h2">{a.networkTitle}</h2>
-        <p class="mt-5 text-[1.02rem] leading-relaxed">{a.networkBody1}</p>
-        <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-muted">{a.networkBody2}</p>
+  <section id="network" class="about-sec border-t border-line bg-cream">
+    <div class="wrap grid gap-8 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <h2 class="text-h2">{a.networkTitle}</h2>
+        <p class="mt-4 text-[1.02rem] leading-relaxed">{a.networkBody1}</p>
+        <p class="mt-3 text-[1.02rem] leading-relaxed text-ink-muted">{a.networkBody2}</p>
+
+        <a
+          href={sitePage.links.eypInternational}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-arrow mt-6"
+        >
+          {a.networkCta}
+        </a>
       </div>
 
-      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      <div class="grid content-start gap-4">
         {
           networkBodies.map((b) => (
-            <div class="card p-8">
+            <div class="card p-6">
               <h3 class="font-display text-[1.2rem] font-bold">{b.title}</h3>
-              <p class="mt-3 text-[0.96rem] leading-relaxed text-ink-muted">{b.body}</p>
+              <p class="mt-2 text-[0.96rem] leading-relaxed text-ink-muted">{b.body}</p>
             </div>
           ))
         }
       </div>
-
-      <a
-        href={sitePage.links.eypInternational}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="link-arrow mt-8"
-      >
-        {a.networkCta}
-      </a>
     </div>
   </section>
 
   <!-- ========================================================== governance -->
-  <section class="section">
+  <section class="about-sec">
     <div class="wrap">
-      <div class="card max-w-[72ch] p-8">
-        <p class="eyebrow">{a.governanceEyebrow}</p>
-        <h2 class="mt-4 font-display text-[1.5rem] font-bold">{a.governanceTitle}</h2>
-        <p class="mt-5 text-[0.98rem] leading-relaxed text-ink-muted">{a.governanceBody}</p>
+      <div class="card max-w-[72ch] p-6">
+        <h2 class="font-display text-[1.5rem] font-bold">{a.governanceTitle}</h2>
+        <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.governanceBody}</p>
 
-        <div class="mt-7 border-t border-line pt-6">
+        <div class="mt-5 border-t border-line pt-5">
           <h3 class="font-display text-[1rem] font-bold">{a.documentsTitle}</h3>
           <p class="mt-2 text-[0.92rem] leading-relaxed text-ink-muted">{a.documentsBody}</p>
         </div>
@@ -297,3 +311,50 @@ const boards = [
     </div>
   </section>
 </Base>
+
+<style>
+  /* Sections here run about 40% tighter than the shared .section rhythm. */
+  .about-sec {
+    padding-block: clamp(1.8rem, 4.2vw, 3.6rem);
+    scroll-margin-top: calc(64px + 3rem);
+  }
+
+  /* Sticky in-page nav. It sits under the fixed header, which settles at
+     64px (100px from 1280px) once the page has scrolled; z-index stays
+     below the header's 50. */
+  .about-nav {
+    position: sticky;
+    top: 64px;
+    z-index: 40;
+    height: 3rem;
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .about-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    height: 3rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .about-nav-list::-webkit-scrollbar { display: none; }
+  .about-nav-link {
+    display: block;
+    padding-block: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-deep);
+  }
+  .about-nav-link:focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1280px) {
+    .about-nav { top: 100px; }
+    .about-sec { scroll-margin-top: calc(100px + 3rem); }
+  }
+</style>

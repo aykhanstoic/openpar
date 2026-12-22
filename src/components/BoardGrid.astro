@@ -31,7 +31,7 @@ const initials = (name: string) =>
   members.length === 0 ? (
     <p class="max-w-[52ch] text-[1rem] text-ink-muted">{emptyMessage}</p>
   ) : (
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
       {members.map((member) => (
         <article class="card card-hover overflow-hidden">
           <div class="relative">
@@ -45,7 +45,7 @@ const initials = (name: string) =>
             />
           ) : (
             <div
-              class="grid aspect-square w-full place-items-center bg-deep font-display text-[2.2rem] font-bold text-white/90"
+              class="grid aspect-square w-full place-items-center bg-deep font-display text-[1.6rem] font-bold text-white/90 sm:text-[2.2rem]"
               aria-hidden="true"
             >
               {initials(member.data.name)}
@@ -69,9 +69,9 @@ const initials = (name: string) =>
           )}
           </div>
 
-          <div class="flex flex-1 flex-col p-5">
-            <h3 class="font-display text-[1.02rem] font-bold leading-tight">{member.data.name}</h3>
-            <p class="mt-1 text-[0.86rem] text-ink-muted">
+          <div class="flex flex-1 flex-col p-3 sm:p-5">
+            <h3 class="font-display text-[0.94rem] font-bold leading-tight [overflow-wrap:anywhere] sm:text-[1.02rem]">{member.data.name}</h3>
+            <p class="mt-1 text-[0.8rem] text-ink-muted sm:text-[0.86rem]">
               {locale === "az" && member.data.roleAz ? member.data.roleAz : member.data.role}
             </p>
 

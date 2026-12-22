@@ -113,16 +113,23 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
           mainNav.map((item) =>
             item.children.length ? (
               <div class="nav-group relative" data-nav-group>
-                <a
-                  href={localePath(locale, item.path)}
-                  aria-current={item.active ? "page" : undefined}
-                  class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap font-display text-[1.3rem] font-semibold text-ink transition-colors hover:text-deep"
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={`menu-${item.key}`}
+                  data-active={item.active ? "" : undefined}
+                  class="nav-link inline-flex items-center gap-1.5 whitespace-nowrap font-display text-[1.3rem] font-semibold text-ink"
                 >
                   {item.label}
                   <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
-                </a>
-                <div class="nav-menu">
+                </button>
+                <div class="nav-menu" id={`menu-${item.key}`}>
                   <ul class="nav-menu-panel">
+                    <li>
+                      <a href={localePath(locale, item.path)} aria-current={current === item.path ? "page" : undefined} class="nav-menu-link">
+                        {item.label}
+                      </a>
+                    </li>
                     {item.children.map((c) => (
                       <li>
                         <a href={localePath(locale, c.path)} aria-current={subCurrent(c.path)} class="nav-menu-link">
@@ -137,7 +144,7 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
               <a
                 href={localePath(locale, item.path)}
                 aria-current={item.active ? "page" : undefined}
-                class="nav-link whitespace-nowrap font-display text-[1.3rem] font-semibold text-ink transition-colors hover:text-deep"
+                class="nav-link whitespace-nowrap font-display text-[1.3rem] font-semibold text-ink"
               >
                 {item.label}
               </a>
@@ -164,7 +171,7 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label={t.nav.menu}
-        class="grid h-11 w-11 place-items-center text-deep transition-colors hover:bg-deep-050"
+        class="grid h-11 w-11 place-items-center text-deep"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <path class="nav-icon-open" d="M3 6h18M3 12h18M3 18h18" />
@@ -196,7 +203,7 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
                 </a>
                 <button
                   type="button"
-                  class="sub-toggle grid h-11 w-11 shrink-0 place-items-center text-deep transition-colors hover:bg-deep-050"
+                  class="sub-toggle grid h-11 w-11 shrink-0 place-items-center text-deep"
                   aria-expanded="false"
                   aria-controls={`sub-${item.key}`}
                   aria-label={item.label}
@@ -211,7 +218,7 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
                     <a
                       href={localePath(locale, c.path)}
                       aria-current={subCurrent(c.path)}
-                      class="block py-2 font-display text-[1.05rem] font-semibold text-ink-muted transition-colors hover:text-deep aria-[current=page]:text-deep"
+                      class="block py-2 font-display text-[1.05rem] font-semibold text-ink-muted aria-[current=page]:text-deep"
                     >
                       {c.label}
                     </a>
@@ -278,9 +285,7 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     color: var(--color-ink);
     text-decoration: underline 1.5px transparent;
     text-underline-offset: 0.3em;
-    transition: color 0.15s, text-decoration-color 0.15s;
   }
-  .utility-link:hover { color: var(--color-deep); text-decoration-color: currentColor; }
   .utility-link[aria-current="page"] { color: var(--color-deep); font-weight: 600; }
 
   /* Active page: the yellow skewed stroke from the rest of the system. */
@@ -288,8 +293,11 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     position: relative;
     padding-block: 0.2rem;
   }
-  .nav-link[aria-current="page"] { color: var(--color-deep); }
-  .nav-link[aria-current="page"]::after {
+  button.nav-link { cursor: pointer; }
+  .nav-link[aria-current="page"],
+  .nav-link[data-active] { color: var(--color-deep); }
+  .nav-link[aria-current="page"]::after,
+  .nav-link[data-active]::after {
     content: "";
     position: absolute;
     left: 0;
@@ -300,10 +308,9 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     clip-path: polygon(0 20%, 100% 0, 98% 100%, 1% 85%);
   }
 
-  /* --- Dropdowns: open on hover and on keyboard focus, no script needed.
-     The panel's top padding bridges the gap to the header's bottom edge, so
-     the pointer can travel down to it without the menu closing. A short
-     delay before hiding forgives a pointer that slips off for a moment. */
+  /* --- Dropdowns: open on click only. The trigger's aria-expanded is the one
+     source of truth (script below); the panel's top padding reaches down
+     from the item to the header's bottom edge. */
   .nav-chevron { transition: transform 0.15s; }
   .nav-menu {
     position: absolute;
@@ -316,21 +323,14 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     visibility: hidden;
     transform: translate(-50%, 6px);
     transition: opacity 0.15s, transform 0.15s, visibility 0s linear 0.2s;
-    transition-delay: 0.12s;
   }
-  .nav-group:hover .nav-menu,
-  .nav-group:focus-within .nav-menu {
+  .nav-link[aria-expanded="true"] + .nav-menu {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
     transition-delay: 0s;
   }
-  .nav-group:hover .nav-chevron,
-  .nav-group:focus-within .nav-chevron { transform: rotate(180deg); }
-  /* Escape, or a click on a link to a section of the open page, shuts it
-     until the pointer leaves (set by the script below). */
-  .nav-group.is-closed .nav-menu { opacity: 0; visibility: hidden; transition: none; }
-  .nav-group.is-closed .nav-chevron { transform: none; }
+  .nav-link[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
 
   /* The open menu is hand-cut yellow paper, with slightly uneven edges like
      the yellow strokes elsewhere on the site: a tab behind the header item,
@@ -354,10 +354,9 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     clip-path: polygon(4% 4%, 97% 0, 100% 100%, 0 100%);
     opacity: 0;
     transition: opacity 0.15s;
-    transition-delay: 0.12s;
   }
-  [data-nav-group]:is(:hover, :focus-within):not(.is-closed) > .nav-link::before { opacity: 1; transition-delay: 0s; }
-  [data-nav-group]:is(:hover, :focus-within):not(.is-closed) > .nav-link[aria-current="page"]::after { opacity: 0; }
+  [data-nav-group] > .nav-link[aria-expanded="true"]::before { opacity: 1; }
+  [data-nav-group] > .nav-link[aria-expanded="true"][data-active]::after { opacity: 0; }
 
   .nav-menu-panel {
     display: grid;
@@ -375,7 +374,6 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     text-underline-offset: 0.3em;
     transition: color 0.12s, text-decoration-color 0.12s;
   }
-  .nav-menu-link:hover,
   .nav-menu-link:focus-visible { color: var(--color-deep); text-decoration-color: currentColor; }
   .nav-menu-link[aria-current="page"] { color: var(--color-deep); text-decoration-color: currentColor; }
   .nav-menu-link:focus-visible { outline-offset: -3px; }
@@ -448,22 +446,38 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     if ((e.target as HTMLElement).closest("a")) setOpen(false);
   });
 
-  /* Desktop dropdowns open by CSS. Escape and a click on one of their links
-     close them until the pointer or focus leaves the group. */
-  document.querySelectorAll<HTMLElement>("[data-nav-group]").forEach((group) => {
-    const shut = () => group.classList.add("is-closed");
-    const reopen = () => group.classList.remove("is-closed");
-    group.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      shut();
-      group.querySelector<HTMLAnchorElement>(".nav-link")?.focus();
+  /* Desktop dropdowns: the trigger button toggles aria-expanded, which the
+     CSS reads. One menu is open at a time. It closes on Escape (focus goes
+     back to its trigger), a press outside, focus leaving the group, and a
+     click on one of its links (a #section of the open page does not reload). */
+  const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-group]"));
+  const triggerOf = (group: HTMLElement) => group.querySelector<HTMLButtonElement>(":scope > .nav-link");
+  const isOpen = (group: HTMLElement) => triggerOf(group)?.getAttribute("aria-expanded") === "true";
+  const setGroup = (group: HTMLElement, open: boolean) => triggerOf(group)?.setAttribute("aria-expanded", String(open));
+
+  groups.forEach((group) => {
+    triggerOf(group)?.addEventListener("click", () => {
+      const open = !isOpen(group);
+      groups.forEach((g) => setGroup(g, g === group && open));
     });
-    group.querySelectorAll(".nav-menu a").forEach((a) => a.addEventListener("click", shut));
-    group.addEventListener("mouseleave", reopen);
-    /* Following a #section link moves focus out of the menu while the
-       pointer is still on it; reopening then would undo the click. */
+    group.querySelectorAll(".nav-menu a").forEach((a) => a.addEventListener("click", () => setGroup(group, false)));
     group.addEventListener("focusout", (e) => {
-      if (!group.contains(e.relatedTarget as Node | null) && !group.matches(":hover")) reopen();
+      const next = e.relatedTarget as Node | null;
+      if (next && !group.contains(next)) setGroup(group, false);
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = groups.find(isOpen);
+    if (!open) return;
+    setGroup(open, false);
+    triggerOf(open)?.focus();
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    groups.forEach((group) => {
+      if (!group.contains(e.target as Node)) setGroup(group, false);
     });
   });
 </script>
