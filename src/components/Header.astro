@@ -317,7 +317,7 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     left: 50%;
     top: 100%;
     z-index: 60;
-    padding-top: 1.55rem;
+    padding-top: 1.65rem;
     min-width: 15rem;
     opacity: 0;
     visibility: hidden;
@@ -332,50 +332,24 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
   }
   .nav-link[aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
 
-  /* The open menu is hand-cut yellow paper, with slightly uneven edges like
-     the yellow strokes elsewhere on the site: a tab behind the header item,
-     running down into the sheet that holds the links. The tab is only as
-     wide as the item, so the neighbouring items stay readable. */
-  .nav-menu::before {
-    content: "";
-    position: absolute;
-    inset: 1.5rem -0.4rem 0;
-    z-index: -1;
-    background: var(--color-sun);
-    clip-path: polygon(1.5% 1%, 100% 0, 98.5% 100%, 0 98%);
-  }
-  [data-nav-group] > .nav-link { z-index: 61; }
-  [data-nav-group] > .nav-link::before {
-    content: "";
-    position: absolute;
-    inset: -0.7rem -0.9rem -1.65rem;
-    z-index: -1;
-    background: var(--color-sun);
-    clip-path: polygon(4% 4%, 97% 0, 100% 100%, 0 100%);
-    opacity: 0;
-    transition: opacity 0.15s;
-  }
-  [data-nav-group] > .nav-link[aria-expanded="true"]::before { opacity: 1; }
-  [data-nav-group] > .nav-link[aria-expanded="true"][data-active]::after { opacity: 0; }
-
   .nav-menu-panel {
     display: grid;
-    padding-block: 0.25rem 0.9rem;
+    padding-block: 0.5rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-lift);
   }
   .nav-menu-link {
     display: block;
-    padding: 0.5rem 1.5rem;
+    padding: 0.5rem 1.25rem;
     white-space: nowrap;
     font-family: var(--font-display);
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--color-ink);
-    text-decoration: underline 2px transparent;
-    text-underline-offset: 0.3em;
-    transition: color 0.12s, text-decoration-color 0.12s;
   }
-  .nav-menu-link:focus-visible { color: var(--color-deep); text-decoration-color: currentColor; }
-  .nav-menu-link[aria-current="page"] { color: var(--color-deep); text-decoration-color: currentColor; }
+  .nav-menu-link:focus-visible,
+  .nav-menu-link[aria-current="page"] { color: var(--color-deep); background: var(--color-deep-050); }
   .nav-menu-link:focus-visible { outline-offset: -3px; }
 
   [data-sub-toggle][aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
