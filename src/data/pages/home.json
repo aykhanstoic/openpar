@@ -96,7 +96,7 @@
       },
       {
         "value": "14–28",
-        "label": "İşlədiyimiz yaş aralığı"
+        "label": "İştirakçılarımızın yaş aralığı"
       },
       {
         "value": "100%",
@@ -108,9 +108,9 @@
     "galleryEyebrow": "Şəkillərdə",
     "galleryTitle": "Sessiya necə görünür",
     "routesEyebrow": "İki yol",
-    "routesTitle": "Hazırda harada olduğunuzdan başlayın",
+    "routesTitle": "Hazırda olduğunuz yerdən başlayın",
     "routeNewTitle": "Bu barədə heç nə eşitməmişəm",
-    "routeNewBody": "Formatdan başlayın. On dəqiqəlik oxu sizə bunun bir həftəsonunu sərf etməyə dəyər olub-olmadığını göstərəcək.",
+    "routeNewBody": "Formatdan başlayın. On dəqiqəlik oxu sizə sessiyanın bir həftəsonu sərf etməyə dəyib-dəymədiyini göstərəcək.",
     "routeNewCta": "AGP nədir?",
     "routeMemberTitle": "Üzv və ya məzunam",
     "routeMemberBody": "Nümayəndə və rəsmi şəxs çağırışları, təlim mərhələləri və yaş həddini keçdikdən sonra təşkilata faydalı qalmağın yolları.",

@@ -353,7 +353,7 @@
     "networkEyebrow": "Geniş şəbəkə",
     "networkTitle": "AGP-nin beynəlxalq şəbəkəsi",
     "networkBody1": "Avropa Gənclər Parlamentinin beynəlxalq şəbəkəsi müxtəlif ölkələrdə fəaliyyət göstərən milli təşkilatları və beynəlxalq idarəetmə orqanlarını özündə birləşdirir. Bu qurumlar AGP-nin təhsil sahəsində qarşıya qoyduğu məqsədlərin həyata keçirilməsi və proqramın inkişafı istiqamətində birgə fəaliyyət göstərirlər.",
-    "networkBody2": "Bu üzvlük nümayəndələrimizə digər Milli Komitələrin sessiyalarına müraciət etmək imkanı verir və xarici nümayəndələri bizim sessiyalarımıza gətirir.",
+    "networkBody2": "Şəbəkəyə üzvlük nümayəndələrimizə digər Milli Komitələrin sessiyalarına müraciət etmək imkanı verir və xarici nümayəndələri bizim sessiyalarımıza gətirir.",
     "networkBodies": [
       {
         "title": "Milli komitələr (NC)",
@@ -375,7 +375,7 @@
     "networkCta": "Beynəlxalq şəbəkə haqqında (eyp.org)",
     "governanceEyebrow": "İdarəetmə",
     "governanceTitle": "Qərarlar necə qəbul olunur",
-    "governanceBody": "Üzvlər təşkilatı gündəlik idarə edən İdarə Heyətini seçir. Nəzarət Şurası onun işini yoxlayır və üzvlərə hesabat verir. Nizamnamə və illik hesabatlar dərc olunur ki, hər ikisi onlara uyğun hərəkət etməyə görə məsuliyyət daşısın.",
+    "governanceBody": "Üzvlər təşkilatı gündəlik idarə edən İdarə Heyətini seçir. Nəzarət Şurası onun işini yoxlayır və üzvlərə hesabat verir. Nizamnamə və illik hesabatlar dərc olunur ki, hər iki orqandan onlara əməl etmək tələb oluna bilsin.",
     "documentsTitle": "Sənədlər",
     "documentsBody": "Nizamnamə, illik hesabatlar və maliyyə icmalları burada PDF şəklində dərc olunacaq."
   }

@@ -4,7 +4,7 @@ theme: "Harmony in life: Achieving work-life balance for sustainable happiness"
 summary: "The 9th University Session of EYP Azerbaijan was held in Baku on 24-26 May 2024 under the theme “Harmony in life: Achieving work-life balance for sustainable happiness”."
 titleAz: "AGP Azərbaycanın 9-cu Universitet Sessiyası"
 themeAz: "Həyatda harmoniya: davamlı xoşbəxtlik üçün iş-həyat balansına nail olmaq"
-summaryAz: "AGP Azərbaycanın 9-cu Universitet Sessiyası 24–26 may 2024 tarixində Bakıda “Həyatda harmoniya: davamlı xoşbəxtlik üçün iş-həyat balansına nail olmaq” mövzusu altında keçirildi."
+summaryAz: "AGP Azərbaycanın 9-cu Universitet Sessiyası 24–26 may 2024 tarixlərində Bakıda “Həyatda harmoniya: davamlı xoşbəxtlik üçün iş-həyat balansına nail olmaq” mövzusu altında keçirildi."
 venue: "Baku"
 venueAz: "Bakı"
 startDate: 2024-05-24

@@ -5,7 +5,7 @@ summary: "The 13th Outreach Session of EYP Azerbaijan was held in Baku on 6-7 De
 titleAz: "Bakı - 13-cü Əhatələndirmə Sessiyası"
 themeAz: "Küləklər şəhərindən yeni ideyalara"
 summaryAz: "AGP Azərbaycanın 13-cü Əhatələndirmə Sessiyası 6–7 dekabr 2025-ci ildə Bakıda keçirilib və AGP dəyərlərini paytaxtın gənclərinə tanıtmağı hədəfləyib."
-bodyAz: "AGP Azərbaycanın 13-cü Əhatələndirmə Sessiyası 6 və 7 dekabr 2025-ci ildə Bakıda keçirilib, 5 dekabr isə CMO günü olub.\n\n“Küləklər şəhərindən yeni ideyalara” şüarı altında əsas məqsəd Bakıdakı gənclər üçün təhlükəsiz, cəlbedici və ruhlandırıcı mühit yaratmaq, onları paytaxtın dinamik ruhunu qəbul edərək yeni baxış bucaqlarını araşdırmağa təşviq etmək olub. Sessiyanın baxışı Bakının Küləklər şəhəri kimi kimliyini yeni nəslin ideyaları ilə əlaqələndirib. Dialoq, tənqidi düşüncə və inklüzivlik üçün məkan açaraq sessiya AGP-nin əhatələndirmə əhatəsini genişləndirməyi və dəyərlərini yeni gənc səslərə tanıtmağı hədəfləyib."
+bodyAz: "AGP Azərbaycanın 13-cü Əhatələndirmə Sessiyası 6 və 7 dekabr 2025-ci ildə Bakıda keçirilib, 5 dekabr isə CMO günü olub.\n\n“Küləklər şəhərindən yeni ideyalara” şüarı altında əsas məqsəd Bakıdakı gənclər üçün təhlükəsiz, cəlbedici və ruhlandırıcı mühit yaratmaq, onları paytaxtın dinamik ruhunu qəbul edərək yeni baxış bucaqlarını araşdırmağa təşviq etmək olub. Sessiyanın baxışı Bakının Küləklər şəhəri kimi kimliyini yeni nəslin ideyaları ilə əlaqələndirib. Dialoq, tənqidi düşüncə və inklüzivlik üçün məkan açaraq sessiya AGP-nin əhatələndirmə fəaliyyətini genişləndirməyi və dəyərlərini yeni gənc səslərə tanıtmağı hədəfləyib."
 venue: "Baku"
 venueAz: "Bakı"
 startDate: 2025-12-06

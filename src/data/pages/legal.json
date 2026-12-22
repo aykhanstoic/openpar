@@ -55,7 +55,7 @@
     "title": "Hüquqi bildiriş",
     "lead": "Bu saytın sahibi kimdir və saytdan istifadənin şərtləri hansılardır.",
     "warningTitle": "Bu bildiriş hələ yazılmayıb",
-    "warningBody": "Aşağıdakı mətn real hüquqi bildirişin ehtiva etməli olduğu bölmələri göstərən skeletdir. Hüquqi qüvvəsi yoxdur. Sayt açılmazdan əvvəl hüquqi şəxsin rekvizitləri və hüquqi yoxlama lazımdır.",
+    "warningBody": "Aşağıdakı mətn real hüquqi bildirişin ehtiva etməli olduğu bölmələri göstərən sxemdir. Hüquqi qüvvəsi yoxdur. Sayt açılmazdan əvvəl hüquqi şəxsin rekvizitləri və hüquqi yoxlama lazımdır.",
     "sections": [
       {
         "title": "Saytın sahibi",
@@ -91,15 +91,15 @@
       },
       {
         "title": "Əlaqə və bildirişlər",
-        "body": "Təşkilatın istifadəçilərlə necə əlaqə saxladığı və abunəlikdən necə çıxmaq olar."
+        "body": "Təşkilatın istifadəçilərlə necə əlaqə saxladığı və abunəlikdən çıxmağın necə mümkün olduğu."
       },
       {
         "title": "Tətbiq olunan hüquq və yurisdiksiya",
-        "body": "Hansı hüququn tətbiq olunduğu və hansı məhkəmələrin yurisdiksiyası."
+        "body": "Hansı hüququn tətbiq olunduğu və hansı məhkəmələrin yurisdiksiyaya malik olduğu."
       },
       {
         "title": "Son yenilənmə",
-        "body": "Bildirişin sonuncu dəfə yenidən baxıldığı tarix."
+        "body": "Bildirişə sonuncu dəfə yenidən baxıldığı tarix."
       }
     ]
   }

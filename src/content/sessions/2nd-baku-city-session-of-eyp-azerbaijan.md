@@ -9,7 +9,7 @@ status: announced
 outreach: false
 titleAz: AGP Azərbaycanın 2-ci Bakı Şəhər Sessiyası
 themeAz: Keçmişimizdə köklənmişik. Bu gün birləşmişik
-summaryAz: AGP Azərbaycanın 2-ci Bakı Şəhər Sessiyası 24–27 dekabr 2026-cı ildə gəncləri bir araya gətirərək müasir Avropa problemlərini müzakirə edəcək.
+summaryAz: AGP Azərbaycanın 2-ci Bakı Şəhər Sessiyası 24–27 dekabr 2026-cı ildə müasir Avropa problemlərini müzakirə etmək üçün gəncləri bir araya gətirəcək.
 bodyAz: |-
   “Keçmişimizdə köklənmişik. Bu gün birləşmişik” şüarı ilə AGP Azərbaycanın 2-ci Bakı Şəhər Sessiyası 24–27 dekabr 2026-cı ildə keçiriləcək. Sessiya gəncləri fikir mübadiləsi etmək, bacarıqlarını inkişaf etdirmək və müasir Avropa problemlərini müzakirə etmək üçün bir araya gətirməyi hədəfləyir.
 

@@ -4,7 +4,7 @@ theme: "Outreach weekend of EYP Azerbaijan in Sabirabad"
 summary: "The 5th Outreach Weekend of EYP Azerbaijan was held in Sabirabad on 10-11 December 2022."
 titleAz: "Sabirabad - AGP Azərbaycanın 5-ci Əhatələndirmə Həftəsonu"
 themeAz: "AGP Azərbaycanın Sabirabadda keçirilən əhatələndirmə həftəsonu"
-summaryAz: "AGP Azərbaycanın 5-ci Əhatələndirmə Həftəsonu 10–11 dekabr 2022 tarixində Sabirabadda keçirildi."
+summaryAz: "AGP Azərbaycanın 5-ci Əhatələndirmə Həftəsonu 10–11 dekabr 2022 tarixlərində Sabirabadda keçirildi."
 venue: "Sabirabad"
 startDate: 2022-12-10
 endDate: 2022-12-11

@@ -5,7 +5,7 @@ summary: "The 3rd One Day EYP Session of EYP Azerbaijan, on Power, was held in B
 titleAz: "AGP Azərbaycanın Güc üzrə 3-cü ODES-i"
 themeAz: "AGP Azərbaycanın Bakıda keçirilən birgünlük sessiyası"
 summaryAz: "AGP Azərbaycanın Güc mövzusunda 3-cü Birgünlük AGP Sessiyası 4 fevral 2018 tarixində Bakıda keçirilmişdir."
-bodyAz: "AGP Azərbaycanın Güc mövzusunda 3-cü Birgünlük AGP Sessiyası (ODES) 4 fevral 2018 tarixində Bakıda keçirilmişdir. Bir günlük tədbir ərzində iştirakçılar komitələrində müxtəlif mövzuları müzakirə etmiş, bilik mübadiləsi aparmış və təcrübə bölüşmüşlər."
+bodyAz: "AGP Azərbaycanın Güc mövzusunda 3-cü Birgünlük AGP Sessiyası (ODES) 4 fevral 2018 tarixində Bakıda keçirilmişdir. Birgünlük tədbir ərzində iştirakçılar komitələrində müxtəlif mövzuları müzakirə etmiş, bilik mübadiləsi aparmış və təcrübə bölüşmüşlər."
 venue: "Baku"
 venueAz: "Bakı"
 startDate: 2018-02-04

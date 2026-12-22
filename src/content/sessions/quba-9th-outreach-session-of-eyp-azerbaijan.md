@@ -5,7 +5,7 @@ summary: "A one-day outreach session in Quba, held on 27 July 2024 in Azerbaijan
 titleAz: "Quba - AGP Azərbaycanın 9-cu Əhatələndirmə Sessiyası"
 themeAz: "İnnovasiyanın həyatın hər sahəsinə inteqrasiyası"
 summaryAz: "27 iyul 2024-cü ildə Qubada Azərbaycan dilində keçirilmiş birgünlük əhatələndirmə sessiyası; məqsəd AGP dəyərlərini yerli gənclərə çatdırmaq idi."
-bodyAz: "Quba Əhatələndirmə Sessiyası 27 iyul 2024-cü ildə keçirilib, 26 iyul isə CMO günü olub. Sessiya Azərbaycan dilində aparılıb. Əsas məqsəd Azərbaycanın bölgələrində yaşayan gənclər arasında müxtəliflik, mədəniyyətlərarası öyrənmə və aktiv vətəndaşlıq kimi AGP dəyərlərini təbliğ etmək olub.\n\nSessiya Qubadan olan yerli gənclər üçün birgünlük tədbir kimi planlaşdırılmışdı."
+bodyAz: "Quba Əhatələndirmə Sessiyası 27 iyul 2024-cü ildə keçirilib, 26 iyul isə CMO günü olub. Sessiya Azərbaycan dilində aparılıb. Əsas məqsəd Azərbaycanın bölgələrində yaşayan gənclər arasında müxtəliflik, mədəniyyətlərarası öyrənmə və fəal vətəndaşlıq kimi AGP dəyərlərini təbliğ etmək olub.\n\nSessiya Qubadan olan yerli gənclər üçün birgünlük tədbir kimi planlaşdırılmışdı."
 venue: "Quba"
 startDate: 2024-07-26
 endDate: 2024-07-27

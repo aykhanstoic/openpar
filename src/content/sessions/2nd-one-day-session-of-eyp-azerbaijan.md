@@ -5,7 +5,7 @@ summary: "The 2nd One Day Session of EYP Azerbaijan was held in Baku on 1 April 
 titleAz: "AGP Azərbaycanın 2-ci Birgünlük Sessiyası"
 themeAz: "AGP Azərbaycanın Bakıda keçirilən birgünlük sessiyası"
 summaryAz: "AGP Azərbaycanın 2-ci Birgünlük Sessiyası 1 aprel 2017 tarixində Bakıda AGP debatlarına yeni başlayan gənclər üçün keçirilmişdir."
-bodyAz: "AGP Azərbaycanın 2-ci Birgünlük Sessiyası 1 aprel 2017 tarixində Bakıda keçirilmişdir. Sessiyanın məqsədi gənclərə komitələrində müxtəlif mövzuları müzakirə etmək, onları siyasi debatların strukturu ilə tanış etmək, yeni insanlarla görüşmək və fikirlərini bölüşmək imkanı yaratmaq idi."
+bodyAz: "AGP Azərbaycanın 2-ci Birgünlük Sessiyası 1 aprel 2017 tarixində Bakıda keçirilmişdir. Sessiyanın məqsədi gənclərə komitələrində müxtəlif mövzuları müzakirə etmək, siyasi debatların strukturu ilə tanış olmaq, yeni insanlarla görüşmək və fikirlərini bölüşmək imkanı yaratmaq idi."
 venue: "Baku"
 venueAz: "Bakı"
 startDate: 2017-04-01

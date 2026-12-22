@@ -5,7 +5,7 @@ summary: "The 5th School Session of EYP Azerbaijan, the first session of the new
 titleAz: "AGP Azərbaycanın 5-ci Məktəb Sessiyası"
 themeAz: "AGP Azərbaycanın Bakıda keçirilən məktəb sessiyası"
 summaryAz: "AGP Azərbaycanın 5-ci Məktəb Sessiyası, yeni dövrün ilk sessiyası, 17–18 noyabr 2018 tarixlərində Bakıda keçirildi."
-bodyAz: "Avropa Gənclər Parlamenti (AGP) Azerbaijan-ın 5-ci Məktəb Sessiyası, yeni dövrün ilk sessiyası, 17–18 noyabr 2018 tarixlərində Bakıda keçirildi. Rəsmi şəxslər üçün CJO təlimi 16 noyabra nəzərdə tutulmuşdu.\n\nSessiyada Avropanın hər yerindən 100-dən çox gəncin bir araya gəlməsi və bugünkü gənclər üçün aktual olan mövzuları müzakirə etməsi planlaşdırılmışdı."
+bodyAz: "Avropa Gənclər Parlamenti (AGP) Azərbaycanın 5-ci Məktəb Sessiyası, yeni dövrün ilk sessiyası, 17–18 noyabr 2018 tarixlərində Bakıda keçirildi. Rəsmi şəxslər üçün CJO təlimi 16 noyabra nəzərdə tutulmuşdu.\n\nSessiyada Avropanın hər yerindən 100-dən çox gəncin bir araya gəlməsi və bugünkü gənclər üçün aktual olan mövzuları müzakirə etməsi planlaşdırılmışdı."
 venue: "Baku"
 venueAz: "Bakı"
 startDate: 2018-11-17
