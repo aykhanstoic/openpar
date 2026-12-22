@@ -35,7 +35,7 @@ const schoolsEmail = contactPage.links.schoolsEmail;
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{pt.introTitle}</h2>
-        <div class="mt-5 grid gap-4 text-[1rem] leading-relaxed text-ink-muted">
+        <div class="mt-5 grid gap-4 text-[1rem] leading-relaxed">
           <p>{pt.introBody1}</p>
           <p>{pt.introBody2}</p>
         </div>
@@ -99,10 +99,9 @@ const schoolsEmail = contactPage.links.schoolsEmail;
   <section class="section">
     <div class="wrap">
       <div class="max-w-[60ch]">
-        <p class="eyebrow">{pt.supportEyebrow}</p>
-        <h2 class="mt-4 text-h2">{pt.supportTitle}</h2>
-        <p class="mt-4 text-[1rem] leading-relaxed text-ink-muted">{pt.supportBody1}</p>
-        <p class="mt-3 text-[1rem] leading-relaxed text-ink-muted">{pt.supportBody2}</p>
+        <h2 class="text-h2">{pt.supportTitle}</h2>
+        <p class="mt-4 text-[1rem] leading-relaxed">{pt.supportBody1}</p>
+        <p class="mt-3 text-[1rem] leading-relaxed">{pt.supportBody2}</p>
       </div>
 
       <div class="mt-11 grid gap-6 md:grid-cols-2">
@@ -110,7 +109,7 @@ const schoolsEmail = contactPage.links.schoolsEmail;
           ways.map((w) => (
             <article class="card p-7">
               <h3 class="font-display text-[1.15rem] font-bold">{w.title}</h3>
-              <p class="mt-2.5 text-[0.94rem] leading-relaxed text-ink-muted">{w.body}</p>
+              <p class="mt-2.5 text-[0.94rem] leading-relaxed">{w.body}</p>
             </article>
           ))
         }
@@ -119,7 +118,7 @@ const schoolsEmail = contactPage.links.schoolsEmail;
       <div class="mt-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div class="card p-7">
           <h3 class="font-display text-[1.1rem] font-bold">{pt.brochureTitle}</h3>
-          <p class="mt-2.5 text-[0.94rem] leading-relaxed text-ink-muted">{pt.brochureBody}</p>
+          <p class="mt-2.5 text-[0.94rem] leading-relaxed">{pt.brochureBody}</p>
         </div>
 
         <a href={localePath(locale, "contact")} class="btn btn-primary justify-self-start">
@@ -134,7 +133,7 @@ const schoolsEmail = contactPage.links.schoolsEmail;
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{pt.schoolsTitle}</h2>
-        <div class="mt-5 grid gap-4 text-[1rem] leading-relaxed text-ink-muted">
+        <div class="mt-5 grid gap-4 text-[1rem] leading-relaxed">
           <p>{pt.schoolsBody1}</p>
           <p>{pt.schoolsBody2}</p>
           <p>{pt.schoolsBody3}</p>

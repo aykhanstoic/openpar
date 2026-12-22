@@ -1,7 +1,6 @@
 /**
- * Photo spots on the content pages (the dashed "Photo — session photography
- * goes here" boxes). Each spot shows a photo once one is uploaded in
- * /admin/photos, and the placeholder until then.
+ * Photo spots on the content pages. A spot stays off the page until its first
+ * photo is uploaded in /admin/photos.
  *
  * Data: src/data/photos.json, `{ "<spot>": [ { "file": "pages/x.jpg",
  * "alt": { "en": "...", "az": "..." } } | null, ... ] }`. Files live in
@@ -29,6 +28,11 @@ export interface PagePhotoEntry {
 }
 
 export type PhotosFile = Record<string, (PagePhotoEntry | null)[]>;
+
+/** Indexes of a spot's slots that have a photo. Empty: the page leaves the spot out. */
+export function filledSlots(data: PhotosFile, spot: string): number[] {
+  return slotsOf(data, spot).flatMap((entry, i) => (entry ? [i] : []));
+}
 
 /** The slots of a spot, padded to its count, so templates can index safely. */
 export function slotsOf(data: PhotosFile, spot: string): (PagePhotoEntry | null)[] {

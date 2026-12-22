@@ -2,6 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import PagePhoto from "../../components/PagePhoto.astro";
+import photos from "../../data/photos.json";
+import { filledSlots, type PhotosFile } from "../../lib/page-photos";
 import BoardGrid from "../../components/BoardGrid.astro";
 import Buta from "../../components/Buta.astro";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
@@ -14,6 +16,7 @@ const t = useTranslations(locale);
 const a = t.about;
 
 const glance = a.glance;
+const hasPhoto = filledSlots(photos as PhotosFile, "about-mission").length > 0;
 
 const values = a.values;
 const objectives = a.objectives;
@@ -91,28 +94,28 @@ const sectionLinks = [
       </div>
       <div class="grid gap-4">
         <p class="text-[1.05rem] leading-relaxed">{a.eypBody1}</p>
-        <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.eypBody2}</p>
-        <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.eypBody3}</p>
-        <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.eypBody4}</p>
+        <p class="text-[1.05rem] leading-relaxed">{a.eypBody2}</p>
+        <p class="text-[1.05rem] leading-relaxed">{a.eypBody3}</p>
+        <p class="text-[1.05rem] leading-relaxed">{a.eypBody4}</p>
       </div>
     </div>
   </section>
 
   <!-- ============================================== about EYP Azerbaijan -->
   <section class="about-sec border-t border-line">
-    <div class="wrap grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
-      <div>
+    <div class:list={["wrap grid gap-6 lg:gap-14", hasPhoto ? "lg:grid-cols-2 lg:items-center" : "lg:grid-cols-[1fr_1.5fr]"]}>
+      <div class:list={[!hasPhoto && "contents"]}>
         <h2 class="text-h2">{a.aboutTitle}</h2>
-        <div class="mt-5 grid gap-4">
+        <div class:list={["grid content-start gap-4", hasPhoto && "mt-5"]}>
           <p class="text-[1.05rem] leading-relaxed">{a.aboutBody1}</p>
-          <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.aboutBody2}</p>
-          <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.aboutBody3}</p>
-          <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.aboutBody4}</p>
-          <p class="text-[1.05rem] leading-relaxed text-ink-muted">{a.aboutBody5}</p>
+          <p class="text-[1.05rem] leading-relaxed">{a.aboutBody2}</p>
+          <p class="text-[1.05rem] leading-relaxed">{a.aboutBody3}</p>
+          <p class="text-[1.05rem] leading-relaxed">{a.aboutBody4}</p>
+          <p class="text-[1.05rem] leading-relaxed">{a.aboutBody5}</p>
         </div>
       </div>
 
-      <PagePhoto spot="about-mission" index={0} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" />
+      {hasPhoto && <PagePhoto spot="about-mission" index={0} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" />}
     </div>
   </section>
 
@@ -135,7 +138,7 @@ const sectionLinks = [
     <div class="wrap grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
       <div>
         <h2 class="text-h2">{a.objectivesTitle}</h2>
-        <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-muted">{a.objectivesLead}</p>
+        <p class="mt-4 text-[1.02rem] leading-relaxed">{a.objectivesLead}</p>
       </div>
 
       <ul class="divide-y divide-line border-y border-line">
@@ -151,7 +154,7 @@ const sectionLinks = [
   <!-- ============================================================ values -->
   <section id="values" class="about-sec relative isolate overflow-hidden bg-deep text-white">
     <Buta
-      class="pointer-events-none absolute -top-20 -left-16 -z-10 h-[380px] w-auto text-buta-dark/30"
+      class="pointer-events-none absolute -top-20 -left-16 -z-10 hidden h-[380px] w-auto text-buta-dark/30 lg:block"
       stroke={1.8}
     />
     <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-14">
@@ -176,20 +179,19 @@ const sectionLinks = [
   <section id="structure" class="about-sec">
     <div class="wrap">
       <div class="max-w-[56ch]">
-        <p class="eyebrow">{a.structureEyebrow}</p>
-        <h2 class="mt-3 text-h2">{a.structureTitle}</h2>
+        <h2 class="text-h2">{a.structureTitle}</h2>
       </div>
 
       <div class="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
           <p class="text-[0.98rem] leading-relaxed">{a.structureBody1}</p>
-          <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.structureBody2}</p>
+          <p class="mt-4 text-[0.98rem] leading-relaxed">{a.structureBody2}</p>
         </div>
         <div>
           <h3 class="font-display text-[1.35rem] font-bold">{a.structureExecTitle}</h3>
           <p class="mt-3 text-[0.98rem] leading-relaxed">{a.structureExecBody1}</p>
-          <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.structureExecBody2}</p>
-          <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.structureExecBody3}</p>
+          <p class="mt-4 text-[0.98rem] leading-relaxed">{a.structureExecBody2}</p>
+          <p class="mt-4 text-[0.98rem] leading-relaxed">{a.structureExecBody3}</p>
         </div>
       </div>
     </div>
@@ -200,7 +202,7 @@ const sectionLinks = [
     <div class="wrap">
       <div class="max-w-[56ch]">
         <h2 class="text-h2">{a.boardTitle}</h2>
-        <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-muted">{a.boardBody}</p>
+        <p class="mt-4 text-[1.02rem] leading-relaxed">{a.boardBody}</p>
       </div>
 
       {
@@ -209,7 +211,7 @@ const sectionLinks = [
             <div class="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-line pb-4">
               <div class="max-w-[60ch]">
                 <h3 class="font-display text-[1.35rem] font-bold">{b.title}</h3>
-                <p class="mt-1.5 text-[0.95rem] leading-relaxed text-ink-muted">{b.lead}</p>
+                <p class="mt-1.5 text-[0.95rem] leading-relaxed">{b.lead}</p>
               </div>
               <a href={localePath(locale, b.path)} class="link-arrow shrink-0">
                 {a.boardFullPage}
@@ -232,7 +234,7 @@ const sectionLinks = [
           departments.map((d) => (
             <div class="border-t-2 border-deep pt-4">
               <h3 class="font-display text-[1.2rem] font-bold">{d.title}</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-muted">{d.body}</p>
+              <p class="mt-2 text-[0.95rem] leading-relaxed">{d.body}</p>
             </div>
           ))
         }
@@ -256,7 +258,7 @@ const sectionLinks = [
                 />
                 <p class="font-display text-[0.9rem] font-bold text-deep">{m.year}</p>
                 <h3 class="mt-1 font-display text-[1.1rem] font-bold">{m.title}</h3>
-                <p class="mt-1.5 max-w-[60ch] text-[0.95rem] leading-relaxed text-ink-muted">{m.body}</p>
+                <p class="mt-1.5 max-w-[60ch] text-[0.95rem] leading-relaxed">{m.body}</p>
               </li>
             ))}
           </ol>
@@ -271,7 +273,7 @@ const sectionLinks = [
       <div>
         <h2 class="text-h2">{a.networkTitle}</h2>
         <p class="mt-4 text-[1.02rem] leading-relaxed">{a.networkBody1}</p>
-        <p class="mt-3 text-[1.02rem] leading-relaxed text-ink-muted">{a.networkBody2}</p>
+        <p class="mt-3 text-[1.02rem] leading-relaxed">{a.networkBody2}</p>
 
         <a
           href={sitePage.links.eypInternational}
@@ -288,7 +290,7 @@ const sectionLinks = [
           networkBodies.map((b) => (
             <div class="py-5">
               <h3 class="font-display text-[1.2rem] font-bold">{b.title}</h3>
-              <p class="mt-2 text-[0.96rem] leading-relaxed text-ink-muted">{b.body}</p>
+              <p class="mt-2 text-[0.96rem] leading-relaxed">{b.body}</p>
             </div>
           ))
         }
@@ -304,7 +306,7 @@ const sectionLinks = [
         <div>
           <p class="text-[1.05rem] leading-relaxed">{a.governanceBody}</p>
           <h3 class="mt-6 font-display text-[1.2rem] font-bold">{a.documentsTitle}</h3>
-          <p class="mt-2 text-[0.98rem] leading-relaxed text-ink-muted">{a.documentsBody}</p>
+          <p class="mt-2 text-[0.98rem] leading-relaxed">{a.documentsBody}</p>
         </div>
       </div>
     </div>

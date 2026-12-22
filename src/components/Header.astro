@@ -62,6 +62,7 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
      the hero band every page opens with, so header and hero read as one. -->
 <div class="header-spacer" aria-hidden="true"></div>
 
+<div id="nav-backdrop" hidden class="fixed inset-0 z-40 bg-deep-700/50 xl:hidden"></div>
 <header id="site-header" class="site-header">
   <div class="wrap header-bar flex items-center gap-6">
     <!-- Logo: the EYP Azerbaijan mark. The name stays in the link for screen readers. -->
@@ -380,6 +381,8 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
 
   const toggle = document.getElementById("nav-toggle");
   const panel = document.getElementById("mobile-nav");
+  /* Dims the page and takes the taps that would otherwise land on it. */
+  const backdrop = document.getElementById("nav-backdrop");
   const iconOpen = document.querySelector<SVGPathElement>(".nav-icon-open");
   const iconClose = document.querySelector<SVGPathElement>(".nav-icon-close");
 
@@ -387,6 +390,8 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     if (!toggle || !panel) return;
     toggle.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
+    if (backdrop) backdrop.hidden = !open;
+    document.documentElement.classList.toggle("menu-open", open);
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
   }
@@ -394,6 +399,8 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
   toggle?.addEventListener("click", () => {
     setOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
+
+  backdrop?.addEventListener("click", () => setOpen(false));
 
   /* Escape closes the menu and hands focus back to the button, so keyboard
      users are not left on a link that has just been hidden. */

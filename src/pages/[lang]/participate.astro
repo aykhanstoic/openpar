@@ -2,11 +2,14 @@
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import PagePhoto from "../../components/PagePhoto.astro";
+import photos from "../../data/photos.json";
+import { filledSlots, type PhotosFile } from "../../lib/page-photos";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
 
 export { getStaticPaths } from "../../i18n/paths";
 
 const locale = Astro.params.lang as Locale;
+const rowPhotos = filledSlots(photos as PhotosFile, "participate-row");
 const t = useTranslations(locale);
 const p = t.participate;
 
@@ -30,7 +33,7 @@ const faqs = p.faqs;
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{p.whyTitle}</h2>
-        <p class="mt-4 text-[1rem] leading-relaxed text-ink-muted">{p.whyBody}</p>
+        <p class="mt-4 text-[1rem] leading-relaxed">{p.whyBody}</p>
       </div>
 
       <div class="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
@@ -38,7 +41,7 @@ const faqs = p.faqs;
           benefits.map((b) => (
             <article class="border-t-2 border-deep pt-4">
               <h3 class="font-display text-[1.2rem] font-bold">{b.title}</h3>
-              <p class="mt-2 text-[0.97rem] leading-relaxed text-ink-muted">{b.body}</p>
+              <p class="mt-2 text-[0.97rem] leading-relaxed">{b.body}</p>
             </article>
           ))
         }
@@ -53,10 +56,9 @@ const faqs = p.faqs;
     <div class="wrap">
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div class="max-w-[54ch] lg:sticky lg:top-32 lg:self-start">
-        <p class="eyebrow">{p.stepsEyebrow}</p>
-        <h2 class="mt-4 text-h2">{p.stepsTitle}</h2>
-        <p class="mt-4 text-[1rem] leading-relaxed text-ink-muted">{p.stepsLead}</p>
-        <p class="mt-3 text-[1rem] leading-relaxed text-ink-muted">{p.stepsBody}</p>
+        <h2 class="text-h2">{p.stepsTitle}</h2>
+        <p class="mt-4 text-[1rem] leading-relaxed">{p.stepsLead}</p>
+        <p class="mt-3 text-[1rem] leading-relaxed">{p.stepsBody}</p>
         <p class="mt-6 text-[0.94rem] text-ink-muted">{p.stepsNote}</p>
         <a href={localePath(locale, "sessions")} class="btn btn-primary mt-5">{p.stepsCta}</a>
       </div>
@@ -77,7 +79,7 @@ const faqs = p.faqs;
               </span>
               <div class="pt-1.5 md:pt-3">
                 <h3 class="font-display text-[1.15rem] font-bold md:text-[1.3rem]">{step.title}</h3>
-                <p class="mt-2 max-w-[58ch] text-[0.96rem] leading-relaxed text-ink-muted">
+                <p class="mt-2 max-w-[58ch] text-[0.96rem] leading-relaxed">
                   {step.body}
                 </p>
               </div>
@@ -87,12 +89,15 @@ const faqs = p.faqs;
       </ol>
       </div>
 
-      <!-- The plan asks for photos + short paragraphs on this page. -->
-      <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
-        <PagePhoto spot="participate-row" index={0} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 33vw, 50vw" />
-        <PagePhoto spot="participate-row" index={1} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 33vw, 50vw" />
-        <PagePhoto spot="participate-row" index={2} locale={locale} class="aspect-[4/3] max-lg:hidden" sizes="33vw" />
-      </div>
+      {
+        rowPhotos.length > 0 && (
+          <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
+            {rowPhotos.map((i) => (
+              <PagePhoto spot="participate-row" index={i} locale={locale} class={i === 2 ? "aspect-[4/3] max-lg:hidden" : "aspect-[4/3]"} sizes="(min-width: 1024px) 33vw, 50vw" />
+            ))}
+          </div>
+        )
+      }
     </div>
   </section>
 
@@ -101,7 +106,7 @@ const faqs = p.faqs;
     <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-14">
       <div>
         <h2 class="text-h2">{p.journeyTitle}</h2>
-        <div class="mt-5 grid max-w-[58ch] gap-4 text-[1rem] leading-relaxed text-ink-muted">
+        <div class="mt-5 grid max-w-[58ch] gap-4 text-[1rem] leading-relaxed">
           <p>{p.journeyBody1}</p>
           <p>{p.journeyBody2}</p>
           <p>{p.journeyBody3}</p>
@@ -109,7 +114,7 @@ const faqs = p.faqs;
       </div>
       <div>
         <h2 class="text-h2">{p.internationalTitle}</h2>
-        <div class="mt-5 grid max-w-[58ch] gap-4 text-[1rem] leading-relaxed text-ink-muted">
+        <div class="mt-5 grid max-w-[58ch] gap-4 text-[1rem] leading-relaxed">
           <p>{p.internationalBody1}</p>
           <p>{p.internationalBody2}</p>
           <p>{p.internationalBody3}</p>
@@ -122,8 +127,7 @@ const faqs = p.faqs;
   <section id="routes" class="section bg-cream">
     <div class="wrap">
       <div class="max-w-[52ch]">
-        <p class="eyebrow">{p.audiencesEyebrow}</p>
-        <h2 class="mt-4 text-h2">{p.audiencesTitle}</h2>
+        <h2 class="text-h2">{p.audiencesTitle}</h2>
       </div>
 
       <div class="mt-11 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -171,8 +175,7 @@ const faqs = p.faqs;
   <!-- =============================================================== faq -->
   <section id="faq" class="section">
     <div class="wrap-narrow">
-      <p class="eyebrow">{p.faqEyebrow}</p>
-      <h2 class="mt-4 text-h2">{p.faqTitle}</h2>
+      <h2 class="text-h2">{p.faqTitle}</h2>
 
       <!-- Native disclosure elements: keyboard-accessible and findable by
            in-page search without any JavaScript. -->
@@ -199,7 +202,7 @@ const faqs = p.faqs;
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </summary>
-              <p class="max-w-[70ch] pb-6 text-[0.95rem] leading-relaxed text-ink-muted">
+              <p class="max-w-[70ch] pb-6 text-[0.95rem] leading-relaxed">
                 {faq.a}
               </p>
             </details>

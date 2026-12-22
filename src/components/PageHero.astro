@@ -1,6 +1,6 @@
 ---
 import { localePath, useTranslations, type Locale } from "../i18n/ui";
-import Buta from "./Buta.astro";
+import { keepOrdinals } from "../lib/sessions";
 
 interface Props {
   locale: Locale;
@@ -14,13 +14,8 @@ const { locale, title, lead, parent } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<!-- The EYP template's slanted pale-blue band, with the headline in indigo. -->
-<section class="slant overflow-hidden">
-  <Buta
-    class="pointer-events-none absolute -top-8 right-[4%] -z-[1] hidden h-[340px] w-auto text-buta-light/70 md:block lg:h-[400px]"
-    stroke={1.8}
-  />
-  <div class="wrap pb-20 pt-10 lg:pb-32 lg:pt-14">
+<section class="bg-sky">
+  <div class="wrap flex min-h-[280px] flex-col pb-12 pt-6 lg:pb-14">
     <nav class="text-[0.92rem] text-ink-muted" aria-label="Breadcrumb">
       <a href={localePath(locale)} class="hover:text-deep">{t.nav.home}</a>
       {
@@ -37,7 +32,7 @@ const t = useTranslations(locale);
       <span class="text-ink" aria-current="page">{title}</span>
     </nav>
 
-    <h1 class="mt-6 max-w-[22ch] text-h1 text-deep">{title}</h1>
-    {lead && <p class="mt-5 max-w-[60ch] text-[1.2rem] leading-relaxed text-ink">{lead}</p>}
+    <h1 class="mt-auto max-w-[24ch] pt-10 text-h1 text-deep">{keepOrdinals(title)}</h1>
+    {lead && <p class="mt-4 max-w-[62ch] text-[1.2rem] leading-relaxed text-ink">{lead}</p>}
   </div>
 </section>

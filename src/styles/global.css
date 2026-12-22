@@ -5,8 +5,8 @@
 
    Visual system taken from the EYP network template that eype.es (Spain)
    and eyp.pt (Portugal) share, as measured in-browser (Sep 2026):
-   Source Sans, EYP indigo #3A4390 headlines, a slanted pale-blue #D5E5F6
-   band behind the hero, square corners, and the "stacked" button — a
+   Source Sans, EYP indigo #3A4390 headlines, a pale-blue #D5E5F6 band
+   behind the hero, square corners, and the "stacked" button — a
    slightly skewed indigo shape over a yellow #FFD92F offset. Light mode
    only, per PLAN.md.
 
@@ -26,7 +26,7 @@
   --color-deep-700:   #2B3270;   /* hover                                  */
   --color-deep-050:   #EAF1FA;   /* pale tint: chips, soft fills           */
 
-  --color-sky:        #D5E5F6;   /* the slanted hero band                  */
+  --color-sky:        #D5E5F6;   /* the hero band                          */
   --color-sun:        #FFD92F;   /* stacked-button offset, small accents   */
   --color-cyan:       #009DD8;   /* decoration only — fails AA as text bg  */
 
@@ -54,11 +54,9 @@
   --font-display: "Source Sans 3 Variable", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  /* Reference scale: hero 63px, section heads 37px, card heads 32px,
-     body copy 18px. */
-  --text-hero: clamp(2.4rem, 4.6vw, 4rem);
-  --text-h1:   clamp(2rem, 3.4vw, 3rem);
-  --text-h2:   clamp(1.6rem, 2.5vw, 2.3rem);
+  --text-hero: clamp(3rem, 6vw, 5.5rem);
+  --text-h1:   clamp(2.4rem, 4.6vw, 4rem);
+  --text-h2:   clamp(1.85rem, 3vw, 2.75rem);
   --text-h3:   1.3rem;
 
   /* --- Shape ------------------------------------------------------------ */
@@ -77,6 +75,9 @@
    ========================================================================== */
 
 @layer base {
+  /* The phone menu is open (Header.astro): the page behind it stays put. */
+  html.menu-open { overflow: hidden; }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -109,6 +110,9 @@
 
   :lang(az) h1,
   :lang(az) h2 { letter-spacing: 0; }
+
+  /* The Azerbaijani headline is half as long again as the English one. */
+  :lang(az) { --text-hero: clamp(2.3rem, 4.5vw, 4rem); }
 
   p { text-wrap: pretty; }
 
@@ -152,25 +156,7 @@
   .section { padding-block: clamp(2.75rem, 5.2vw, 4.5rem); }
   .section-sm { padding-block: clamp(2rem, 4vw, 3rem); }
 
-  /* --- Slanted band ------------------------------------------------------
-     The EYP template's hero ground: a pale-blue block whose bottom edge
-     falls from right to left. */
-  .slant {
-    position: relative;
-    isolation: isolate;
-  }
-  .slant::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--color-sky);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - clamp(36px, 8vw, 115px)), 0 100%);
-  }
-
-  /* --- Eyebrow / kicker -------------------------------------------------
-     Reference kickers are plain bold text followed by a small hand-drawn
-     "bling" mark; ours draws the mark as three strokes in a data-URI SVG. */
+  /* --- Small bold label --- */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -179,14 +165,6 @@
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--color-deep);
-  }
-  .eyebrow::after {
-    content: "";
-    width: 20px;
-    height: 18px;
-    flex: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24' fill='none' stroke='%23F5C400' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12.5 22.5l12-4.3M10.8 15.6l5.3-6.3M4.5 12.5L6.2 1.5'/%3E%3C/svg%3E") no-repeat center / contain;
-    transform: translateY(-5px);
   }
   .eyebrow-invert { color: #fff; }
 
@@ -290,6 +268,19 @@
     box-shadow: var(--shadow-lift);
   }
 
+  /* --- Session emblems ---------------------------------------------------
+     Drawn by the sessions' own teams, most on white and in every ratio, so
+     each sits whole on a white square. */
+  .emblem-link {
+    display: block;
+    background: #fff;
+    padding: 8%;
+    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .emblem-link:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  }
+
   /* --- Badges ---------------------------------------------------------- */
   .badge {
     display: inline-flex;
@@ -377,36 +368,10 @@
 }
 
 /* ==========================================================================
-   Motion. Three small effects, all CSS, none needing script or an image.
+   Motion. Two small effects, all CSS, none needing script or an image.
    Reduced motion turns every one of them off (the final state is the
    default, so nothing is hidden when the animation does not run).
    ========================================================================== */
-
-/* --- Hero stars: drift in once, then the yellow ones twinkle slowly. ------ */
-.hero-star {
-  opacity: 0.9;
-  animation: star-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.hero-star.d0 { animation-delay: 0s; }
-.hero-star.d1 { animation-delay: 0.12s; }
-.hero-star.d2 { animation-delay: 0.24s; }
-.hero-star.d3 { animation-delay: 0.36s; }
-.hero-star.d4 { animation-delay: 0.48s; }
-.hero-star.d5 { animation-delay: 0.6s; }
-.hero-star.d6 { animation-delay: 0.72s; }
-.hero-star.d7 { animation-delay: 0.84s; }
-.hero-star-sun {
-  opacity: 1;
-  animation:
-    star-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both,
-    star-twinkle 4.5s ease-in-out 2s infinite;
-}
-@keyframes star-in {
-  from { opacity: 0; transform: translate(-56px, -36px) scale(0.2) rotate(-40deg); }
-}
-@keyframes star-twinkle {
-  50% { opacity: 0.45; }
-}
 
 /* --- Page changes cross-fade instead of flashing white. The header keeps
        its own layer so it does not fade with the page. Browsers without
@@ -429,8 +394,6 @@ body > header { view-transition-name: site-header; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-star,
-  .hero-star-sun,
   main > section:not(:first-child) :is(h2, .card) {
     animation: none;
   }

@@ -1,11 +1,13 @@
 ---
 import { getCollection, getEntry } from "astro:content";
+import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import SessionCard from "../../components/SessionCard.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import PagePhoto from "../../components/PagePhoto.astro";
 import Buta from "../../components/Buta.astro";
-import HeroStars from "../../components/HeroStars.astro";
+import photos from "../../data/photos.json";
+import { filledSlots, type PhotosFile } from "../../lib/page-photos";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
 import { sessionText, showsIn, upcomingSessions } from "../../lib/sessions";
 
@@ -15,7 +17,30 @@ const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 
 /* Next session = the soonest one that has not finished yet, open calls first. */
-const nextSession = upcomingSessions(await getCollection("sessions"), locale)[0];
+const sessions = await getCollection("sessions");
+const nextSession = upcomingSessions(sessions, locale)[0];
+
+/* The hero's emblems, picked to look good together. One that is unpublished
+   or loses its image simply drops out. */
+const emblems = [
+  "baku-the-13th-outreach-session",
+  "lankaran-the-12th-outreach-session-of-eyp-azerbaijan",
+  "11th-national-selection-conference-of-eyp-azerbaijan",
+  "10th-university-session-of-eyp-azerbaijan",
+  "6th-summer-training-camp-of-eyp-azerbaijan",
+  "10th-national-selection-conference-of-eyp-azerbaijan",
+  "sabirabad-8th-outreach-session-of-eyp-azerbaijan",
+  "8th-university-session-of-eyp-azerbaijan",
+  "tovuz-7th-outreach-weekend-of-eyp-azerbaijan",
+  "shamkir-6th-outreach-weekend-of-eyp-azerbaijan",
+  "theia-7th-university-selection-session-of-eyp-azerbaijan",
+  "5th-summer-training-camp-of-eyp-azerbaijan",
+].flatMap((id) => {
+  const d = sessions.find((s) => s.id === id)?.data;
+  return d?.cover && !d.draft && showsIn(d, locale) ? [{ id, cover: d.cover, title: sessionText(d, locale).title }] : [];
+});
+
+const galleryPhotos = filledSlots(photos as PhotosFile, "home-gallery");
 
 const posts = (await getCollection("news", ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -38,26 +63,19 @@ const activities = [1, 2, 3, 4].map((n) => ({
 
 <Base locale={locale} title={t.nav.home} bareTitle>
   <!-- ================================================================ hero -->
-  <!-- EYP template hero (eype.es / eyp.pt): indigo headline on a slanted
-       pale-blue band, stacked-button CTA, next session as a white card. -->
-  <section class="slant overflow-hidden">
-    <HeroStars />
-    <!-- Buta watermark, tonal indigo on the pale band, behind the session card -->
-    <Buta
-      class="pointer-events-none absolute left-[31%] top-[2%] -z-[1] hidden h-[90%] w-auto text-buta-light/60 md:block"
-      stroke={1.6}
-    />
-    <div class="wrap grid gap-12 pb-24 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:pb-40 lg:pt-20">
+  <!-- The headline beside the emblems our own members drew for their sessions. -->
+  <section class="overflow-hidden bg-sky">
+    <div class="wrap grid gap-12 pb-14 pt-10 lg:grid-cols-[1fr_1.12fr] lg:items-center lg:gap-14 lg:pb-20 lg:pt-12">
       <div>
-        <h1 class="text-hero leading-[1.02] text-deep">
+        <h1 class="text-hero text-deep">
           {t.home.title}<br />{t.home.titleAccent}
         </h1>
 
-        <p class="mt-7 max-w-[44ch] text-[1.15rem] leading-relaxed text-ink lg:text-[1.3rem]">
+        <p class="mt-6 max-w-[42ch] text-[1.15rem] leading-relaxed text-ink lg:text-[1.3rem]">
           {t.home.lead}
         </p>
 
-        <div class="mt-10 flex flex-wrap items-center gap-x-9 gap-y-5">
+        <div class="mt-9 flex flex-wrap items-center gap-x-9 gap-y-5">
           <a href={localePath(locale, "participate")} class="btn btn-primary btn-lg">
             {t.home.ctaPrimary}
           </a>
@@ -67,18 +85,39 @@ const activities = [1, 2, 3, 4].map((n) => ({
         </div>
       </div>
 
-      <div>
-        <h2 class="eyebrow mb-4 leading-[1.65] tracking-normal [text-wrap:wrap]">{t.home.nextSessionLabel}</h2>
+      <div class="flex items-center gap-8">
+        <Buta class="pointer-events-none hidden w-[170px] shrink-0 rotate-[62deg] text-buta-light xl:block" stroke={1.8} />
+        <ul class="grid flex-1 grid-cols-4 gap-2 sm:gap-3">
+          {
+            emblems.map(({ id, cover, title }) => (
+              <li>
+                <a href={localePath(locale, `sessions/${id}`)} class="emblem-link">
+                  <Image src={cover} alt={title} widths={[160, 320]} sizes="(min-width: 1024px) 140px, 23vw" loading="eager" class="aspect-square w-full object-contain" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================== upcoming events -->
+  <section class="section">
+    <div class="wrap">
+      <div class="grid gap-x-14 gap-y-5 lg:grid-cols-[0.85fr_1.15fr]">
+        <h2 class="text-h2">{t.home.nextSessionLabel}</h2>
+        <div>
+          <p class="max-w-[68ch] text-[1.05rem] leading-relaxed">{t.home.nextSessionIntro}</p>
+          <a href={localePath(locale, "sessions")} class="link-arrow mt-4">{t.nav.sessions}</a>
+        </div>
+      </div>
+      <div class="mt-9">
         {
           nextSession ? (
             <SessionCard session={nextSession} locale={locale} />
           ) : (
-            <div class="card p-7">
-              <p class="leading-relaxed text-ink-muted">{t.home.nextSessionNone}</p>
-              <a href={localePath(locale, "sessions")} class="link-arrow mt-5">
-                {t.nav.sessions}
-              </a>
-            </div>
+            <p class="border-t-2 border-deep pt-5 text-[1.05rem]">{t.home.nextSessionNone}</p>
           )
         }
       </div>
@@ -87,7 +126,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
 
   <!-- ============================================================== stats -->
   <!-- "Facts and figures" as in the reference: open columns, no boxes. -->
-  <section class="section-sm">
+  <section class="section-sm bg-cream">
     <div class="wrap grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
       {
         stats.map((s) => (
@@ -131,7 +170,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
           activities.map((a) => (
             <article class="border-t-2 border-deep pt-5">
               <h3 class="text-h3">{a.title}</h3>
-              <p class="mt-2.5 text-[1rem] leading-relaxed text-ink-muted">{a.body}</p>
+              <p class="mt-2.5 text-[1rem] leading-relaxed">{a.body}</p>
             </article>
           ))
         }
@@ -173,7 +212,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
           ].map((r) => (
             <article class="flex flex-col items-start border-t-2 border-deep pt-5">
               <h3 class="text-[1.6rem]">{r.title}</h3>
-              <p class="mb-5 mt-2.5 max-w-[52ch] leading-relaxed text-ink-muted">{r.body}</p>
+              <p class="mb-5 mt-2.5 max-w-[52ch] leading-relaxed">{r.body}</p>
               <a href={localePath(locale, r.href)} class="link-arrow mt-auto">
                 {r.cta}
               </a>
@@ -185,36 +224,20 @@ const activities = [1, 2, 3, 4].map((n) => ({
   </section>
 
   <!-- ============================================================ gallery -->
-  <!-- Marked slots for the launch photo set (plan: photo-rich design). -->
-  <section class="section">
-    <div class="wrap">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
+  {
+    galleryPhotos.length > 0 && (
+      <section class="section">
+        <div class="wrap">
           <h2 class="text-h2">{t.home.galleryTitle}</h2>
+          <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            {galleryPhotos.map((i) => (
+              <PagePhoto spot="home-gallery" index={i} locale={locale} class="aspect-[4/3]" />
+            ))}
+          </div>
         </div>
-      </div>
-
-      <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-        <PagePhoto spot="home-gallery" index={0} locale={locale} class="aspect-[4/3]" />
-        <PagePhoto spot="home-gallery" index={1} locale={locale} class="aspect-[4/3]" />
-        <PagePhoto spot="home-gallery" index={2} locale={locale} class="aspect-[4/3]" />
-        <PagePhoto spot="home-gallery" index={3} locale={locale} class="aspect-[4/3]" />
-      </div>
-
-      {/* The "placeholders for now" note goes once every spot has a photo. */}
-    </div>
-  </section>
-
-  <!-- =================================================== upcoming events -->
-  <section class="section-sm border-t border-line">
-    <div class="wrap grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-      <h2 class="text-h2">{t.home.nextSessionLabel}</h2>
-      <div>
-        <p class="text-[1.05rem] leading-relaxed">{t.home.nextSessionIntro}</p>
-        <a href={localePath(locale, "sessions")} class="link-arrow mt-5">{t.nav.sessions}</a>
-      </div>
-    </div>
-  </section>
+      </section>
+    )
+  }
 
   <!-- =============================================================== news -->
   {
@@ -223,8 +246,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
         <div class="wrap">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p class="eyebrow">{t.home.newsEyebrow}</p>
-              <h2 class="mt-4 text-h2">{t.home.newsTitle}</h2>
+              <h2 class="text-h2">{t.home.newsTitle}</h2>
             </div>
             <a href={localePath(locale, "news")} class="link-arrow">
               {t.common.seeAll}

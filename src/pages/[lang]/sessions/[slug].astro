@@ -61,7 +61,7 @@ const canApply = status === "call-open" && Boolean(d.applyUrl);
     <div class="wrap grid gap-12 lg:grid-cols-[1.4fr_0.8fr] lg:items-start">
       <div>
         {d.cover && (
-          <Image src={d.cover} alt="" widths={[640, 1280]} sizes="(min-width: 1024px) 60vw, 100vw" class="mb-10 aspect-[16/9] w-full rounded-card object-cover" />
+          <Image src={d.cover} alt="" widths={[640, 1280]} sizes="(min-width: 1024px) 60vw, 100vw" class="mb-10 h-[clamp(260px,40vw,460px)] w-full border border-line bg-white object-contain p-6" />
         )}
         <h2 class="text-h2">{t.sessions.aboutThisSession}</h2>
         {bodyAzHtml ? (

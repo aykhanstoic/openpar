@@ -86,8 +86,8 @@ const box = "mt-1 block w-full rounded border border-line bg-white px-3 py-2 tex
   <p><a href="/admin/" class="text-deep underline">← Dashboard</a></p>
   <h1 class="mt-3 font-display text-3xl font-bold text-deep">Page photos</h1>
   <p class="mt-2 text-ink-muted">
-    The photos on the Home, About us and Get involved pages. Until a spot has a photo, the website shows a dashed
-    placeholder there. Save one photo at a time.
+    The photos on the Home, About us and Get involved pages. A spot stays off the website until it has a
+    photo. Save one photo at a time.
   </p>
   <div class="mt-4 rounded border border-line bg-white p-4 text-sm text-ink-muted">
     <p class="font-semibold text-ink">Before you upload</p>
@@ -147,7 +147,7 @@ const box = "mt-1 block w-full rounded border border-line bg-white px-3 py-2 tex
                   </div>
                   {slot && (
                     <label class="flex items-center gap-2 text-sm">
-                      <input type="checkbox" name="remove" class="h-4 w-4" /> Remove this photo (the placeholder comes back)
+                      <input type="checkbox" name="remove" class="h-4 w-4" /> Remove this photo (it also leaves the website)
                     </label>
                   )}
                   <div class="flex flex-wrap items-end gap-3">

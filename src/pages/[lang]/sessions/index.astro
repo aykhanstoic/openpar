@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import PageHero from "../../../components/PageHero.astro";
 import SessionCard from "../../../components/SessionCard.astro";
+import SessionTile from "../../../components/SessionTile.astro";
 import { useTranslations, type Locale } from "../../../i18n/ui";
 import { currentStatus, hasEnded, showsIn } from "../../../lib/sessions";
 
@@ -29,8 +30,7 @@ const past = all
   .filter((s) => hasEnded(s.data, now))
   .sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf());
 
-/* The card's date chip shows day and month only, so the archive groups cards under
-   one heading per year to keep thirteen years of sessions scannable. */
+/* One heading per year keeps thirteen years of sessions scannable. */
 const pastByYear = new Map<number, typeof past>();
 for (const s of past) {
   const year = s.data.startDate.getUTCFullYear();
@@ -50,7 +50,7 @@ const hasOutreach = all.some((s) => s.data.outreach);
 
       {
         upcoming.length > 0 ? (
-          <div class="mt-9 grid gap-6 lg:grid-cols-2">
+          <div class="mt-9 grid gap-10">
             {upcoming.map((session) => (
               <SessionCard session={session} locale={locale} />
             ))}
@@ -71,7 +71,7 @@ const hasOutreach = all.some((s) => s.data.outreach);
             </span>
             <div>
               <p class="font-display text-[0.95rem] font-bold">{t.sessions.outreachLabel}</p>
-              <p class="mt-1.5 max-w-[68ch] text-[0.9rem] leading-relaxed text-ink-muted">
+              <p class="mt-1.5 max-w-[68ch] text-[0.9rem] leading-relaxed">
                 {t.sessions.outreachExplainer}
               </p>
             </div>
@@ -88,21 +88,15 @@ const hasOutreach = all.some((s) => s.data.outreach);
 
       {
         past.length > 0 ? (
-          /* The newest year is open; older ones fold, or the page runs to
-             seventy-odd cards. */
-          [...pastByYear].map(([year, sessions], i) => (
-            <details class="group mt-4 border-b border-line pb-4 first-of-type:mt-10" open={i === 0}>
-              <summary class="flex cursor-pointer list-none items-center gap-3 py-2 [&::-webkit-details-marker]:hidden">
-                <h3 class="font-display text-[1.6rem] font-bold">{year}</h3>
-                <span class="text-[0.95rem] text-ink-muted">({sessions.length})</span>
-                <svg class="ms-auto text-deep group-open:rotate-180" width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
-              </summary>
-              <div class="mt-4 grid gap-6 pb-4 md:grid-cols-2 lg:grid-cols-3">
+          [...pastByYear].map(([year, sessions]) => (
+            <div class="mt-10 grid gap-x-8 gap-y-5 border-t-2 border-deep pt-5 lg:grid-cols-[7rem_1fr]">
+              <h3 class="font-display text-[2rem] font-bold leading-none text-deep">{year}</h3>
+              <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-5">
                 {sessions.map((session) => (
-                  <SessionCard session={session} locale={locale} headingLevel={4} />
+                  <SessionTile session={session} locale={locale} />
                 ))}
               </div>
-            </details>
+            </div>
           ))
         ) : (
           <p class="mt-6 max-w-[52ch] text-[1rem] text-ink-muted">{t.sessions.emptyPast}</p>
