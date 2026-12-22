@@ -1,57 +1,104 @@
 ---
 /**
- * Buta — the Azerbaijani paisley motif, drawn as original line art so it
- * carries no image licence and takes any colour via `currentColor`.
+ * Buta — the abstract Azerbaijani paisley from the EYP colour guide: a stack
+ * of offset contour lines, one tip at the left, fanning out to a rounded lobe
+ * up and to the right. Original line art, so it carries no image licence, and
+ * it takes any colour via `currentColor` (the callers pick `text-buta-light`
+ * or `text-buta-dark`).
  *
- * One outline is reused at smaller scales for the dotted ring, the inner
- * echo and the small buta at the heart. Decorative only: always aria-hidden.
- * Size and colour come from `class`.
+ * Every contour is the outer outline blended towards one small curl at the
+ * tip. The lower-left edge barely moves, so the lines pile up along it, as in
+ * the guide. Decorative only: always aria-hidden. Size and colour come from
+ * `class`.
  */
 interface Props {
   class?: string;
-  /** Stroke width in viewBox units (the motif is 120 × 160). */
+  /** Line weight. 1 unit is 0.25 viewBox units: the motif is 123 × 102. */
   stroke?: number;
-  /** Outline and curl only — for small sizes, where the ornament would clog. */
+  /** Fewer lines, for small sizes, where the full set would clog. */
   simple?: boolean;
 }
 
 const { class: className, stroke = 2.4, simple = false } = Astro.props;
 
-/* Round belly bottom-left, rising into a tip that hooks over to the right. */
-const outline =
-  "M52 154C24 154 6 132 6 104C6 72 22 44 44 26C62 11 88 8 104 26C90 22 78 30 82 44C86 56 104 74 106 100C108 132 84 154 52 154Z";
+type Pt = [number, number];
 
-/* Scale about a point; the stroke is divided by k so every ring keeps the
-   same visual weight as the outline. */
-const ring = (k: number, cx = 56, cy = 104) => ({
-  transform: `translate(${cx * (1 - k)} ${cy * (1 - k)}) scale(${k})`,
-  "stroke-width": stroke / k,
+/* Control points are drawn on a 1000-ish px grid; `unit` maps them to the
+   123 × 102 viewBox. Both lists run from the tip's upper corner, over the
+   top, round the lobe and back along the lower-left edge to the tip's foot. */
+const unit = ([x, y]: Pt): Pt => [(x - 62) / 10, (y - 14) / 10];
+
+/* Outermost contour. */
+const outer: Pt[] = [
+  [70, 250], [88, 155], [175, 70], [310, 25], [460, 20], [610, 60], [745, 150],
+  [865, 265], [985, 395], [1095, 525], [1190, 665], [1262, 800], [1275, 905],
+  [1215, 972], [1085, 998], [910, 1010], [720, 1021], [560, 935], [430, 815],
+  [330, 706], [262, 652],
+];
+
+/* Innermost contour: the small curl beside the tip. */
+const curl: Pt[] = [
+  [296, 528], [306, 534], [320, 542], [336, 552], [352, 564], [366, 578],
+  [378, 594], [387, 612], [392, 632], [395, 652], [396, 672], [394, 688],
+  [388, 700], [378, 708], [364, 712], [348, 712], [334, 708], [322, 700],
+  [310, 689], [296, 676], [262, 652],
+];
+
+/* The left edge every contour starts from: a quadratic from the top of the
+   lobe down to the tip's upper corner. */
+const edge = (v: number): Pt => {
+  const [a, c, b] = [[70, 250], [75, 430], [296, 528]];
+  const m = (i: number) => (1 - v) * (1 - v) * a[i] + 2 * (1 - v) * v * c[i] + v * v * b[i];
+  return [m(0), m(1)];
+};
+
+const r = (n: number) => Math.round(n * 100) / 100;
+
+/* Open Catmull-Rom through the points, written as cubic Béziers. */
+const smooth = (pts: Pt[]) => {
+  let d = `M${r(pts[0][0])} ${r(pts[0][1])}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    d += `C${r(p1[0] + (p2[0] - p0[0]) / 6)} ${r(p1[1] + (p2[1] - p0[1]) / 6)} `;
+    d += `${r(p2[0] - (p3[0] - p1[0]) / 6)} ${r(p2[1] - (p3[1] - p1[1]) / 6)} `;
+    d += `${r(p2[0])} ${r(p2[1])}`;
+  }
+  return d;
+};
+
+const count = simple ? 10 : 20;
+const contours = Array.from({ length: count }, (_, k) => {
+  const s = k / (count - 1);
+  /* Blend outline → curl; the start slides down the left edge as s grows. */
+  const body = outer.map((o, j): Pt => [o[0] + s * (curl[j][0] - o[0]), o[1] + s * (curl[j][1] - o[1])]);
+  body[0] = edge(s);
+  /* From the fold at the tip up the left edge, fanned a little so the lines
+     read as hatching there instead of one solid wedge. */
+  const fold: Pt = [296 - 17 * (1 - s), 528 + 62 * (1 - s)];
+  const fan = [0.66, 0.33].map((q): Pt => {
+    const e = edge(s + (1 - s) * q);
+    const d = 4.5 * 19 * s * (1 - s);
+    return [e[0] + 0.78 * d, e[1] - 0.63 * d];
+  });
+  return `${smooth([fold, ...fan, ...body].map(unit))}Z`;
 });
+
+const weight = stroke * 0.25;
 ---
 
 <svg
-  viewBox="0 0 120 160"
+  viewBox="-0.5 -0.5 124 103"
   fill="none"
   stroke="currentColor"
-  stroke-width={stroke}
+  stroke-width={weight}
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
   focusable="false"
   class={className}
 >
-  <path d={outline} />
-  {
-    !simple && (
-      <>
-        {/* A zero-length dash with round caps draws a row of dots. */}
-        <path d={outline} {...ring(0.9)} stroke-width={(stroke * 1.5) / 0.9} stroke-dasharray={`0 ${7 / 0.9}`} />
-        <path d={outline} {...ring(0.78)} />
-        <path d={outline} {...ring(0.42, 58, 112)} />
-        {/* Leaf spine and veins inside the small buta */}
-        <path d="M55 126C53 110 60 94 72 84" />
-        <path d="M55 112C50 110 46 106 45 100M59 101C64 101 68 98 70 94" />
-      </>
-    )
-  }
+  {contours.map((d) => <path d={d} />)}
 </svg>

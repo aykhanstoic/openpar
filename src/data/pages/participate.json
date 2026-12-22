@@ -1,31 +1,75 @@
 {
   "en": {
     "title": "Get involved",
-    "lead": "There is more than one door in, and you can change roles later. Most people arrive as a delegate and end up running the next session.",
-    "stepsEyebrow": "The route in",
-    "stepsTitle": "From never having heard of us to standing in the General Assembly",
-    "steps": [
+    "lead": "EYP is more than an opportunity to participate in debates. It is a space where young people can discover their strengths, explore different interests and develop skills that extend beyond any individual event.",
+    "whyTitle": "Why join EYP?",
+    "whyBody": "Whether you are attending your first session or taking on a new volunteering role, EYP encourages continuous learning through practical experiences, meaningful interactions and shared responsibilities.",
+    "benefits": [
       {
-        "title": "Read the format",
-        "body": "Ten minutes. Enough to know whether this is something you want to spend a weekend on."
+        "title": "Critical Thinking",
+        "body": "Learn to examine complex issues and evaluate different perspectives."
       },
       {
-        "title": "Watch for an open call",
-        "body": "Calls open a few times a year with a fixed deadline. The mailing list is the reliable way to catch them."
+        "title": "Public Speaking",
+        "body": "Build confidence in expressing and defending your ideas."
       },
       {
-        "title": "Apply in writing",
-        "body": "A short application. We read for curiosity and willingness to be argued with, not for a CV."
+        "title": "Teamwork",
+        "body": "Develop collaboration and interpersonal communication skills."
       },
       {
-        "title": "Come to the session",
-        "body": "Teambuilding, committee work, General Assembly. Three to four days, usually residential."
+        "title": "Leadership",
+        "body": "Take initiative, manage responsibilities and support others."
       },
       {
-        "title": "Come back on the other side",
-        "body": "Train as a chairperson, journalist or organiser and run the thing for the next group."
+        "title": "International Exposure",
+        "body": "Discover new cultures and build cross-border connections."
+      },
+      {
+        "title": "Global Awareness",
+        "body": "Deepen your understanding of European and global affairs."
+      },
+      {
+        "title": "Personal Growth",
+        "body": "Challenge yourself, discover your abilities and gain confidence."
+      },
+      {
+        "title": "Community",
+        "body": "Become part of a supportive network of engaged young people."
       }
     ],
+    "stepsEyebrow": "The route in",
+    "stepsTitle": "How to participate in your first session",
+    "stepsLead": "Interested in experiencing EYP for yourself? Your journey can begin by applying to one of our upcoming events.",
+    "stepsBody": "The application process is designed to help us get to know prospective participants, understand their motivation and identify individuals who are eager to learn, engage and contribute.",
+    "steps": [
+      {
+        "title": "Submit your application",
+        "body": "Explore our open calls and complete the application form for the event you are interested in."
+      },
+      {
+        "title": "Receive your application results",
+        "body": "Applications are reviewed by the relevant selection team. Applicants who advance to the next stage will receive further instructions."
+      },
+      {
+        "title": "Attend an interview",
+        "body": "Selected applicants are invited to an interview, providing an opportunity to share their motivation, interests and expectations."
+      },
+      {
+        "title": "Receive the final results",
+        "body": "Following the selection process, successful applicants receive confirmation and further information regarding their participation."
+      }
+    ],
+    "stepsNote": "The exact application and selection procedures may vary depending on the event.",
+    "stepsCta": "View Open Calls",
+    "journeyTitle": "Continue your EYP journey",
+    "journeyBody1": "Your first session is only the beginning. After participating as a delegate, you can explore a wide range of opportunities within EYP Azerbaijan and the wider international network.",
+    "journeyBody2": "You may choose to facilitate discussions as a Chairperson, contribute to the organisation of events, explore your creativity through media work or become involved in the organisation's departments and leadership.",
+    "journeyBody3": "Each role offers a different learning experience and an opportunity to contribute to the development of others.",
+    "internationalTitle": "International opportunities",
+    "internationalBody1": "As part of the European Youth Parliament network, EYP Azerbaijan provides its community with opportunities to engage in educational and volunteering activities beyond Azerbaijan.",
+    "internationalBody2": "Members can explore international sessions, forums, training programmes and other initiatives, collaborating with young people from different cultural and national backgrounds.",
+    "internationalBody3": "Through international participation, young people gain exposure to new perspectives, develop intercultural competencies and contribute their own experiences to a diverse European community.",
     "audiencesEyebrow": "Depending on who you are",
     "audiencesTitle": "Find your route",
     "studentTitle": "Students (14–28)",
@@ -38,19 +82,47 @@
     "alumniBody": "Past the age range but not past being useful. Mentor, train, sit on a jury, or help us reach funders.",
     "alumniCta": "Alumni network",
     "faqEyebrow": "Before you apply",
-    "faqTitle": "Questions we get a lot",
+    "faqTitle": "Frequently asked questions",
     "faqs": [
       {
-        "q": "Do I need debating experience?",
-        "a": "No, and most delegates have none. The first day of every session is built on the assumption that nobody in the room has done this before."
+        "q": "Do I need previous EYP experience to participate?",
+        "a": "Many sessions welcome first-time participants. Previous EYP experience is generally not necessary for entry-level delegate opportunities, unless stated otherwise in the event announcement."
       },
       {
-        "q": "What language are sessions in?",
-        "a": "English is the working language of the EYP network, so committee work and the General Assembly run in English. Being understandable is enough — fluency is not a selection criterion, and it is not what we are reading applications for."
+        "q": "Do I need political or debating experience?",
+        "a": "No. EYP is an educational programme designed to help you develop your understanding, communication and debating skills. You are encouraged to learn throughout your participation."
       },
       {
-        "q": "Does it cost anything?",
-        "a": "Residential sessions usually carry a participation fee covering accommodation and meals. Financial support is available, and asking for it has no effect on whether your application succeeds."
+        "q": "What language is used during EYP sessions?",
+        "a": "English is the working language of the international EYP network. The language requirements for a specific event will be communicated in its application announcement (for instance the Outreach Sessions)"
+      },
+      {
+        "q": "Is EYP a political organisation?",
+        "a": "EYP is an independent, non-partisan educational programme. While participants discuss political and societal issues, the organisation does not represent a political party or require participants to support a particular political viewpoint."
+      },
+      {
+        "q": "Is EYP part of the European Parliament or the European Union?",
+        "a": "No. The European Youth Parliament is an independent educational programme. Its session methodology is inspired by parliamentary procedures, but it is not an official institution of the European Union."
+      },
+      {
+        "q": "How long does an EYP session last?",
+        "a": "The duration depends on the event format. Some activities take place over a single day, while national and international conferences may extend over several days."
+      },
+      {
+        "q": "Can I participate in EYP events abroad?",
+        "a": "Yes. Participants can explore opportunities within the international network, subject to the relevant eligibility requirements and selection procedures."
+      },
+      {
+        "q": "How can I apply for an upcoming event?",
+        "a": "Follow the open calls published through EYP Azerbaijan's website and official social media channels. Application requirements and deadlines are specified for each event."
+      },
+      {
+        "q": "Do I have to pay to participate?",
+        "a": "Participation fees, where applicable, depend on the event. Information about costs and any available financial support will be included in the relevant event announcement."
+      },
+      {
+        "q": "How can I become a volunteer or member?",
+        "a": "Follow our membership and volunteering announcements or contact our team to learn more about the available opportunities and application requirements."
       },
       {
         "q": "I am under 18. What do my parents need to know?",
@@ -63,36 +135,80 @@
     ]
   },
   "az": {
-    "title": "Necə qoşulmaq olar",
-    "lead": "Bir neçə giriş yolu var və sonradan rolunuzu dəyişə bilərsiniz. Əksər insanlar deleqat kimi gəlir və növbəti sessiyanı təşkil etməklə davam edir.",
-    "stepsEyebrow": "Giriş yolu",
-    "stepsTitle": "Bizdən xəbərsiz olmaqdan Ümumi Yığıncaqda çıxış etməyə qədər",
-    "steps": [
+    "title": "Bizə qoşulun",
+    "lead": "Avropa Gənclər Parlamentinin tədbirlərində iştirak gənclərə debat təcrübəsi qazanmaqla yanaşı, öz potensiallarını üzə çıxarmaq, maraq dairələrini genişləndirmək və gələcək fəaliyyətlərində onlara faydalı olacaq bacarıqlara yiyələnmək imkanı verir.",
+    "whyTitle": "AGP-də iştirakın üstünlükləri",
+    "whyBody": "İlk dəfə sessiyalarımıza qatılan nümayəndələr də, müxtəlif vəzifələrdə fəaliyyət göstərən könüllülər də birgə iş və qarşılıqlı təcrübə mübadiləsi sayəsində bilik və bacarıqlarını daim təkmilləşdirirlər.",
+    "benefits": [
       {
-        "title": "Formatı oxuyun",
-        "body": "On dəqiqə. Bunun bir həftəsonunu sərf etməyə dəyər olub-olmadığını anlamaq üçün kifayətdir."
+        "title": "Tənqidi düşüncə",
+        "body": "Mürəkkəb məsələləri təhlil etmək və fərqli yanaşmaları dəyərləndirmək."
       },
       {
-        "title": "Açıq çağırışı gözləyin",
-        "body": "Çağırışlar ildə bir neçə dəfə, dəqiq son tarixlə açılır. Poçt siyahısı onları qaçırmamağın etibarlı yoludur."
+        "title": "İctimai çıxış",
+        "body": "Auditoriya qarşısında fikrini sərbəst ifadə etmək və mövqeyini əsaslandırmaq."
       },
       {
-        "title": "Yazılı müraciət edin",
-        "body": "Qısa müraciət. Biz CV-yə deyil, marağa və mübahisəyə açıqlığa baxırıq."
+        "title": "Komanda işi",
+        "body": "Ünsiyyət və əməkdaşlıq bacarıqlarını təkmilləşdirmək."
       },
       {
-        "title": "Sessiyaya gəlin",
-        "body": "Komanda qurma, komitə işi, Ümumi Yığıncaq. Üç-dörd gün, adətən yerləşmə ilə."
+        "title": "Liderlik",
+        "body": "Təşəbbüs göstərmək, məsuliyyət götürmək və komanda üzvlərinə dəstək olmaq."
       },
       {
-        "title": "Digər tərəfdən qayıdın",
-        "body": "Sədr, jurnalist və ya təşkilatçı kimi təlim keçin və növbəti qrup üçün bunu özünüz idarə edin."
+        "title": "Beynəlxalq təcrübə",
+        "body": "Müxtəlif mədəniyyətlərlə tanış olmaq və xarici ölkələrdən olan həmyaşıdlarla əlaqələr qurmaq."
+      },
+      {
+        "title": "Dünyagörüşü",
+        "body": "Avropada və dünyada baş verən proseslər barədə bilikləri dərinləşdirmək."
+      },
+      {
+        "title": "Şəxsi inkişaf",
+        "body": "Özünü yeni sahələrdə sınamaq, bacarıqlarını üzə çıxarmaq və özünəinamı artırmaq."
+      },
+      {
+        "title": "Yeni dostluqlar",
+        "body": "Ortaq maraqları olan gənclərlə tanış olmaq və qarşılıqlı dəstəyə əsaslanan dostluq əlaqələri qurmaq."
       }
     ],
+    "stepsEyebrow": "Giriş yolu",
+    "stepsTitle": "Sessiyada iştirak üçün müraciət qaydası",
+    "stepsLead": "Avropa Gənclər Parlamentinin fəaliyyəti ilə yaxından tanış olmaq istəyən gənclər qarşıdan gələn sessiyalarımızdan birində nümayəndə qismində iştirak etmək üçün müraciət edə bilərlər.",
+    "stepsBody": "Seçim zamanı namizədləri daha yaxından tanımağa, onları tədbirdə iştiraka nəyin həvəsləndirdiyini öyrənməyə çalışırıq. Namizədlərin yeni biliklərə yiyələnmək, müzakirələrə qatılmaq və komandanın işinə töhfə vermək istəyinə xüsusi önəm veririk.",
+    "steps": [
+      {
+        "title": "Müraciətin təqdim olunması",
+        "body": "Saytımızda dərc olunan elanlarla tanış olun, iştirak etmək istədiyiniz tədbiri seçin və müvafiq müraciət formasını dolduraraq göndərin."
+      },
+      {
+        "title": "Müraciətlərə baxılması",
+        "body": "Seçim komissiyası daxil olmuş müraciətləri nəzərdən keçirir və ilkin seçimdən keçən namizədlərə növbəti mərhələ ilə bağlı ətraflı məlumat göndərir."
+      },
+      {
+        "title": "Müsahibə",
+        "body": "İlkin seçimdən keçən namizədlər müsahibəyə dəvət olunurlar. Müsahibə zamanı onlar öz maraqları, tədbirə nə üçün qatılmaq istədikləri və gözləntiləri barədə danışırlar."
+      },
+      {
+        "title": "Yekun nəticələrin bildirilməsi",
+        "body": "Seçim başa çatdıqdan sonra uğur qazanmış namizədlərə iştiraklarını təsdiq edən bildiriş və tədbirin təşkili ilə bağlı əlavə məlumat göndərilir."
+      }
+    ],
+    "stepsNote": "Müraciət və seçim qaydaları tədbirdən asılı olaraq dəyişə bilər.",
+    "stepsCta": "Elanlara baxın",
+    "journeyTitle": "AGP-də fəaliyyətin davam etdirilməsi",
+    "journeyBody1": "İlk sessiyasında nümayəndə qismində iştirak etmiş hər bir gənc sonradan həm AGP Azərbaycanda, həm də beynəlxalq şəbəkə çərçivəsində müxtəlif istiqamətlər üzrə fəaliyyətini davam etdirə bilər.",
+    "journeyBody2": "İştirakçılar maraq dairələrindən asılı olaraq komitə sədri kimi müzakirələrə rəhbərlik edə, sessiyaların təşkilində yaxından iştirak edə və ya media komandasının üzvü kimi yaradıcı layihələr həyata keçirə bilərlər. Həmçinin birliyin şöbələrində çalışmaq və idarəetmədə iştirak etmək imkanı da əldə edirlər.",
+    "journeyBody3": "Bu vəzifələrin hər biri gənclərə yeni təcrübə qazanmaqla yanaşı, digər iştirakçıların inkişafına da töhfə vermək imkanı yaradır.",
+    "internationalTitle": "Beynəlxalq səviyyədə iştirak imkanları",
+    "internationalBody1": "Avropa Gənclər Parlamenti şəbəkəsinin üzvü olaraq, Azərbaycan gənclərinin ölkə hüdudlarından kənarda keçirilən təhsil və könüllülük proqramlarında iştirakına şərait yaradırıq.",
+    "internationalBody2": "Üzvlərimiz beynəlxalq sessiyalara, forumlara, təlim proqramlarına və digər təşəbbüslərə qoşularaq müxtəlif ölkələrdən olan həmyaşıdları ilə birgə fəaliyyət göstərirlər.",
+    "internationalBody3": "Beynəlxalq tədbirlərdə iştirak gənclərə fərqli dünyagörüşünə malik insanlarla fikir mübadiləsi aparmaq, mədəniyyətlərarası ünsiyyət bacarıqlarını təkmilləşdirmək və öz təcrübələrini Avropadakı həmyaşıdları ilə bölüşmək imkanı verir.",
     "audiencesEyebrow": "Kim olduğunuzdan asılı olaraq",
     "audiencesTitle": "Öz yolunuzu tapın",
     "studentTitle": "Şagirdlər və tələbələr (14–28)",
-    "studentBody": "Deleqat kimi müraciət edin. Debat təcrübəsi tələb olunmur — ilk dəfə gələnlərin çoxunda yoxdur və hər sessiyanın ilk günü məhz bunu həll etmək üçündür.",
+    "studentBody": "Nümayəndə kimi müraciət edin. Debat təcrübəsi tələb olunmur — ilk dəfə gələnlərin çoxunda yoxdur və hər sessiyanın ilk günü məhz bunu həll etmək üçündür.",
     "studentCta": "Açıq çağırışlara bax",
     "volunteerTitle": "Üzvlər və rəsmi şəxslər",
     "volunteerBody": "Komitəyə sədrlik edin, sessiya nəşrini redaktə edin və ya logistikanı idarə edin. Təşkilat əslində burada qurulur və insanların əksəriyyəti ən çox burada öyrəndiyini deyir.",
@@ -101,19 +217,47 @@
     "alumniBody": "Yaş həddini keçmisiniz, amma faydalı olmaq imkanınızı yox. Mentorluq edin, təlim keçirin, münsiflər heyətində iştirak edin və ya maliyyə mənbələrinə çıxışda kömək edin.",
     "alumniCta": "Məzunlar şəbəkəsi",
     "faqEyebrow": "Müraciətdən əvvəl",
-    "faqTitle": "Ən çox verilən suallar",
+    "faqTitle": "Tez-tez verilən suallar",
     "faqs": [
       {
-        "q": "Debat təcrübəm olmalıdırmı?",
-        "a": "Xeyr, deleqatların çoxunda yoxdur. Hər sessiyanın ilk günü otaqda heç kimin bunu əvvəllər etmədiyi fərziyyəsi üzərində qurulub."
+        "q": "Əvvəllər AGP tədbirində iştirak etməmişəm. Müraciət edə bilərəmmi?",
+        "a": "Bəli. Bir çox sessiya ilk dəfə iştirak edənlər üçün açıqdır. Elanda ayrıca qeyd olunmayıbsa, nümayəndə kimi iştirak üçün əvvəlki təcrübə tələb edilmir."
       },
       {
-        "q": "Sessiyalar hansı dildə keçirilir?",
-        "a": "İngilis dili EYP şəbəkəsinin iş dilidir, ona görə komitə işi və Ümumi Yığıncaq ingilis dilində aparılır. Başa düşülən olmaq kifayətdir — səlis danışmaq seçim meyarı deyil və müraciətləri bunun üçün oxumuruq."
+        "q": "Siyasət və ya debat sahəsində təcrübə tələb olunurmu?",
+        "a": "Xeyr. AGP tədbirlərində iştirak etdikcə dünyagörüşünüzü genişləndirə, ünsiyyət və debat bacarıqlarınızı inkişaf etdirə bilərsiniz."
       },
       {
-        "q": "Xərci varmı?",
-        "a": "Yerləşmə ilə keçirilən sessiyalarda adətən yaşayış və yeməyi əhatə edən iştirak haqqı olur. Maliyyə dəstəyi mövcuddur və onu istəmək müraciətinizin nəticəsinə təsir etmir."
+        "q": "AGP sessiyaları hansı dildə keçirilir?",
+        "a": "AGP-nin beynəlxalq şəbəkəsində iş dili ingilis dilidir. Hər tədbir, o cümlədən əhatələndirmə sessiyaları üçün dil tələbləri müvafiq elanda göstərilir."
+      },
+      {
+        "q": "AGP siyasi təşkilatdırmı?",
+        "a": "Xeyr. AGP müstəqil təhsil proqramıdır. Sessiyalarda ictimai və siyasi məsələlər müzakirə olunsa da, AGP heç bir partiyanı təmsil etmir və iştirakçılardan hər hansı siyasi mövqeyi dəstəkləməyi tələb etmir."
+      },
+      {
+        "q": "AGP Avropa Parlamentinin və ya Avropa İttifaqının tərkibinə daxildirmi?",
+        "a": "Xeyr. Avropa Gənclər Parlamenti müstəqil təhsil proqramıdır. Sessiyalar parlamentin iş qaydaları əsasında keçirilsə də, AGP Avropa İttifaqının rəsmi qurumu deyil."
+      },
+      {
+        "q": "AGP sessiyası neçə gün davam edir?",
+        "a": "Bu, tədbirin formatından asılıdır. Bəzi tədbirlər bir gün, milli və beynəlxalq konfranslar isə bir neçə gün davam edə bilər."
+      },
+      {
+        "q": "Xaricdə keçirilən AGP tədbirlərində iştirak edə bilərəmmi?",
+        "a": "Bəli. İştirak üçün müvafiq tədbirin şərtlərinə cavab verməli və nəzərdə tutulan seçim mərhələlərindən keçməlisiniz."
+      },
+      {
+        "q": "Tədbirdə iştirak etmək üçün hara müraciət etməliyəm?",
+        "a": "Saytımızda və rəsmi sosial media hesablarımızda yerləşdirilən elanları izləyin. Müraciət qaydaları və son müraciət tarixi hər tədbirin elanında göstərilir."
+      },
+      {
+        "q": "İştirak ödənişlidirmi?",
+        "a": "Bu, tədbirdən asılıdır. İştirak haqqı nəzərdə tutulubsa, onun məbləği elanda göstərilir. Digər xərclər və mümkün maliyyə dəstəyi barədə məlumatı da həmin elandan əldə edə bilərsiniz."
+      },
+      {
+        "q": "AGP-yə necə üzv ola və ya könüllü kimi qoşula bilərəm?",
+        "a": "Üzvlük və könüllülüklə bağlı elanlarımızı izləyin. Müraciət şərtləri və mövcud imkanlar barədə ətraflı məlumat üçün bizə yaza bilərsiniz."
       },
       {
         "q": "18 yaşım yoxdur. Valideynlərim nə bilməlidir?",
@@ -121,7 +265,7 @@
       },
       {
         "q": "Members Platform nədir?",
-        "a": "EYP sessiyalarının əksəriyyətinin deleqat müraciətlərini qəbul etmək üçün istifadə etdiyi şəbəkə sistemi. Autriç sessiyaları ondan istifadə edə bilmir, ona görə həmin müraciətlər ayrıca forma vasitəsilə aparılır — sessiyalar səhifəsində hansının tətbiq olunduğu həmişə göstərilir."
+        "a": "AGP sessiyalarının əksəriyyətinin nümayəndə müraciətlərini qəbul etmək üçün istifadə etdiyi şəbəkə sistemi. Əhatələndirmə sessiyaları ondan istifadə edə bilmir, ona görə həmin müraciətlər ayrıca forma vasitəsilə aparılır — sessiyalar səhifəsində hansının tətbiq olunduğu həmişə göstərilir."
       }
     ]
   }

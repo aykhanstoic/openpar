@@ -8,14 +8,27 @@ export { getStaticPaths } from "../../i18n/paths";
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 
+/* Multi-paragraph texts are stored as one string, one paragraph per line. */
+const lines = (s: string) => s.split("\n").map((l) => l.trim()).filter(Boolean);
+
 const phases = [
-  { name: t.whatIsEyp.phase1Name, when: t.whatIsEyp.phase1Duration, body: t.whatIsEyp.phase1Body },
-  { name: t.whatIsEyp.phase2Name, when: t.whatIsEyp.phase2Duration, body: t.whatIsEyp.phase2Body },
-  { name: t.whatIsEyp.phase3Name, when: t.whatIsEyp.phase3Duration, body: t.whatIsEyp.phase3Body },
+  { name: t.whatIsEyp.phase1Name, when: t.whatIsEyp.phase1Duration, body: lines(t.whatIsEyp.phase1Body) },
+  { name: t.whatIsEyp.phase2Name, when: t.whatIsEyp.phase2Duration, body: lines(t.whatIsEyp.phase2Body) },
+  { name: t.whatIsEyp.phase3Name, when: t.whatIsEyp.phase3Duration, body: lines(t.whatIsEyp.phase3Body) },
 ];
 
-/* The first role (delegates) gets the highlighted card. */
-const roles = t.whatIsEyp.roles.map((r, i) => ({ ...r, primary: i === 0 }));
+/* The first role (delegates) gets the highlighted card. A role's text is its
+   description on the first line, then one line per sub-role ("Title: what they do"). */
+const roles = t.whatIsEyp.roles.map((r, i) => {
+  const [intro, ...subRoles] = lines(r.body);
+  return { name: r.name, intro, subRoles: subRoles.map(splitLabel), primary: i === 0 };
+});
+
+/* "President: Leads the team" → label + text; lines without a short label stay whole. */
+function splitLabel(line: string) {
+  const m = line.match(/^([^:]{1,40}):\s+(.+)$/);
+  return m ? { label: m[1], text: m[2] } : { label: "", text: line };
+}
 
 const nots = t.whatIsEyp.nots;
 ---
@@ -23,10 +36,51 @@ const nots = t.whatIsEyp.nots;
 <Base locale={locale} title={t.whatIsEyp.title} description={t.whatIsEyp.lead}>
   <PageHero locale={locale} title={t.whatIsEyp.title} lead={t.whatIsEyp.lead} />
 
+  <!-- ========================================================== activities -->
+  <section id="activities" class="section">
+    <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <p class="eyebrow">{t.whatIsEyp.activitiesEyebrow}</p>
+        <h2 class="mt-4 text-h2">{t.whatIsEyp.activitiesTitle}</h2>
+      </div>
+      <div class="grid gap-4 text-[1.02rem] leading-relaxed text-ink-muted">
+        {lines(t.whatIsEyp.activitiesBody).map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== events -->
+  <section id="events" class="section bg-cream">
+    <div class="wrap">
+      <h2 class="max-w-[56ch] text-h2">{t.whatIsEyp.eventsTitle}</h2>
+
+      <div class="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {
+          t.whatIsEyp.events.map((event) => (
+            <article class="card p-6">
+              <h3 class="font-display text-[1.15rem] font-bold">{event.name}</h3>
+              <p class="mt-2.5 text-[0.92rem] leading-relaxed text-ink-muted">{event.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- ============================================================ format -->
   <section id="format" class="section">
     <div class="wrap">
-      <div class="max-w-[56ch]">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div>
+          <p class="eyebrow">{t.whatIsEyp.sessionEyebrow}</p>
+          <h2 class="mt-4 text-h2">{t.whatIsEyp.sessionTitle}</h2>
+        </div>
+        <div class="grid gap-4 text-[1.02rem] leading-relaxed text-ink-muted">
+          {lines(t.whatIsEyp.sessionBody).map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <div class="mt-20 max-w-[56ch]">
         <p class="eyebrow">{t.whatIsEyp.formatEyebrow}</p>
         <h2 class="mt-4 text-h2">{t.whatIsEyp.formatTitle}</h2>
         <p class="mt-4 text-[1rem] text-ink-muted">{t.whatIsEyp.formatNote}</p>
@@ -54,11 +108,20 @@ const nots = t.whatIsEyp.nots;
               </div>
 
               <h3 class="mt-5 font-display text-[1.3rem] font-bold">{phase.name}</h3>
-              <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-muted">{phase.body}</p>
+              <div class="mt-3 grid gap-3 text-[0.95rem] leading-relaxed text-ink-muted">
+                {phase.body.map((p) => <p>{p}</p>)}
+              </div>
             </li>
           ))
         }
       </ol>
+
+      <div class="mt-16 max-w-[68ch] border-l-[3px] border-amber pl-5">
+        <h3 class="font-display text-[1.15rem] font-bold">{t.whatIsEyp.beyondTitle}</h3>
+        <div class="mt-3 grid gap-3 text-[0.95rem] leading-relaxed text-ink-muted">
+          {lines(t.whatIsEyp.beyondBody).map((p) => <p>{p}</p>)}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -77,7 +140,7 @@ const nots = t.whatIsEyp.nots;
             <article
               class:list={[
                 "card p-6",
-                role.primary && "border-deep/25 bg-deep text-white md:col-span-2 lg:col-span-1",
+                role.primary && "border-deep/25 bg-deep text-white",
               ]}
             >
               <h3
@@ -94,8 +157,30 @@ const nots = t.whatIsEyp.nots;
                   role.primary ? "text-white/80" : "text-ink-muted",
                 ]}
               >
-                {role.body}
+                {role.intro}
               </p>
+              {role.subRoles.length > 0 && (
+                <ul
+                  class:list={[
+                    "mt-4 grid gap-2.5 text-[0.9rem] leading-relaxed",
+                    role.primary ? "text-white/80" : "text-ink-muted",
+                  ]}
+                >
+                  {role.subRoles.map((sub) => (
+                    <li class="flex gap-2.5">
+                      <span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
+                      <span>
+                        {sub.label && (
+                          <strong class:list={["font-semibold", role.primary ? "text-white" : "text-ink"]}>
+                            {sub.label}:{" "}
+                          </strong>
+                        )}
+                        {sub.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </article>
           ))
         }

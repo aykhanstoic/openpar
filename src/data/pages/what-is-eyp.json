@@ -2,41 +2,84 @@
   "en": {
     "title": "What is EYP?",
     "lead": "The format is unusual enough that it is worth explaining properly. This page is the whole thing — what a session is, what happens on each day, and who does what.",
+    "activitiesEyebrow": "Our activities",
+    "activitiesTitle": "Learning beyond the classroom",
+    "activitiesBody": "At EYP Azerbaijan, learning is based on experience, participation and collaboration. Our events provide young people with opportunities to explore complex issues, exchange perspectives and develop practical skills in an interactive environment.\nRather than relying on traditional classroom methods, our educational approach encourages participants to take ownership of their learning, work with others and reflect on their experiences.\nFrom their first session as a delegate to taking on leadership and organisational responsibilities, participants can continuously discover new ways to challenge themselves and contribute to the community.",
+    "eventsTitle": "Types of events",
+    "events": [
+      {
+        "name": "International Sessions (IS)",
+        "body": "The flagship events of the European Youth Parliament bring together young people from across the international network to explore contemporary challenges, engage in parliamentary debates and participate in an extensive intercultural programme. Delegates are generally selected through their respective National Committees."
+      },
+      {
+        "name": "International Forums (IF)",
+        "body": "International Forums are conferences that welcome participants from different countries, providing opportunities for cross-cultural collaboration, education and the exchange of ideas within an international environment."
+      },
+      {
+        "name": "National Selection Conferences (NSC)",
+        "body": "National Selection Conferences bring together young people to discuss current issues, develop resolutions and participate in parliamentary-style debates. These conferences may also serve as a selection platform for delegates who will represent Azerbaijan at international EYP events."
+      },
+      {
+        "name": "School and University Sessions",
+        "body": "Designed for pupils and students, these sessions introduce participants to the EYP methodology and provide an accessible entry point into the organisation through interactive discussions, teamwork and debate."
+      },
+      {
+        "name": "Outreach Sessions",
+        "body": "Outreach initiatives aim to introduce EYP to a broader range of young people, particularly those who may not previously have had access to its educational and international opportunities."
+      },
+      {
+        "name": "Summer and Training Camps",
+        "body": "Training camps focus on developing the knowledge and practical skills of young people through workshops, collaborative exercises and peer-led learning. Participants may explore leadership, event management, communication and other areas of personal development."
+      },
+      {
+        "name": "Digital Sessions",
+        "body": "Digital Sessions adapt the EYP methodology to an online environment, enabling participants to engage in discussions, collaborate on solutions and connect with others regardless of geographical distance."
+      }
+    ],
+    "sessionEyebrow": "What happens at an EYP session?",
+    "sessionTitle": "What is a session?",
+    "sessionBody": "Sessions are at the heart of the European Youth Parliament experience. They bring young people together to explore contemporary issues through a participatory educational format inspired by parliamentary procedures.\nDuring a session, participants, known as delegates, are divided into committees and assigned topics related to current societal, political, economic or environmental challenges.\nWith the guidance of experienced facilitators, delegates research their topics, discuss different perspectives and collaboratively develop proposed solutions. These solutions are subsequently presented and debated before the wider assembly.\nAlthough the format draws inspiration from the European Parliament, EYP sessions are educational experiences rather than official political proceedings.",
     "formatEyebrow": "The format",
-    "formatTitle": "A session is three phases, in this order",
+    "formatTitle": "The three stages of a session",
     "formatNote": "The order is not decorative. Each phase only works because the one before it happened.",
     "phase1Name": "Teambuilding",
     "phase1Duration": "Day one",
-    "phase1Body": "A full day of games and exercises before a single topic is opened. It looks like the least serious part of the session and it is the reason the rest works: a committee whose members are not afraid of embarrassing themselves in front of each other will argue far more honestly two days later.",
+    "phase1Body": "Every session begins with activities designed to help participants get to know one another, establish trust and develop a sense of belonging within their committee.\nThrough interactive games and collaborative challenges, delegates learn to communicate effectively, appreciate different personalities and transform a group of individuals into a cohesive team.",
     "phase2Name": "Committee Work",
     "phase2Duration": "Days two and three",
-    "phase2Body": "Your committee of about twelve people takes one topic and produces one resolution. You research it, disagree about it, and negotiate wording until every clause can survive someone reading it aloud in front of the whole session. A trained chairperson runs the room but does not decide the outcome.",
+    "phase2Body": "During Committee Work, delegates examine their assigned topic, identify its underlying challenges and exchange ideas about potential solutions.\nGuided by a Chairperson, committee members conduct research, engage in constructive discussions and work towards a shared position. Their ideas are brought together in a written resolution outlining the problems they have identified and the actions they propose.",
     "phase3Name": "General Assembly",
     "phase3Duration": "Final day",
-    "phase3Body": "Every committee defends its resolution in front of everyone. There is a defence speech, open debate from the floor, points of order, an attack speech, and a vote. Resolutions fail sometimes. That is a legitimate outcome, not a failure of the exercise.",
+    "phase3Body": "The General Assembly brings all committees together to present, discuss and debate their resolutions.\nDelegates have the opportunity to defend their proposals, critically examine the ideas of other committees and participate in voting procedures. This stage encourages public speaking, constructive disagreement, active listening and collective decision-making.",
+    "beyondTitle": "Beyond the debates",
+    "beyondBody": "The EYP experience extends far beyond academic discussions. Cultural programmes, social activities and informal interactions are an essential part of many sessions.\nThrough activities such as cultural evenings, Eurovillage, Euroconcert, committee dinners and other social gatherings, participants share traditions, discover new cultures and form friendships that often continue long after the event.\nThese experiences reinforce EYP's commitment to intercultural understanding and create a welcoming environment where meaningful connections can develop naturally.",
     "rolesEyebrow": "Who is who",
-    "rolesTitle": "Roles at a session",
-    "rolesLead": "Delegates are the largest group but not the only one. Every other role is filled by a volunteer, and almost all of them started as delegates.",
+    "rolesTitle": "People behind a session",
+    "rolesLead": "Every EYP session is made possible by a community of young people who take on different responsibilities. While delegates engage in academic discussions, volunteer teams work behind the scenes to create an educational, inclusive and memorable experience.",
     "roles": [
       {
-        "name": "Delegate",
-        "body": "You research a topic, argue it in committee, help write the resolution, and speak in the General Assembly. This is the entry point and requires no prior experience."
+        "name": "Delegates",
+        "body": "Delegates are the central participants of an EYP session. They work together within committees to explore assigned topics, identify challenges, develop resolutions and participate in debates during the General Assembly. For many young people, becoming a delegate represents the first step in their EYP journey."
       },
       {
-        "name": "Chairperson",
-        "body": "Runs one committee. Prepares the topic overview, keeps the debate moving, manages the people who talk too much and draws out the ones who do not, and takes no position of their own."
+        "name": "Academic Team",
+        "body": "The Academic Team is responsible for facilitating the educational and academic aspects of a session. Its members guide delegates throughout their learning experience, encourage constructive dialogue and support the development of resolutions.\nPresident: Leads the Academic Team and oversees the academic direction of the session.\nVice-Presidents: Support the President and provide guidance and training to Chairpersons.\nChairpersons: Facilitate committee activities, guide discussions and support delegates throughout Committee Work."
       },
       {
-        "name": "Organiser",
-        "body": "Builds the session itself: venue, accommodation, food, timetable, budget, safeguarding. Invisible when done well, immediately obvious when not."
+        "name": "Organising Team",
+        "body": "The Organising Team is responsible for turning the session into reality. From initial planning to the final day of the event, its members coordinate the logistical and operational aspects of the conference.\nHead Organisers: Lead the planning and implementation of the session.\nCore Organisers: Coordinate specific operational areas and support the leadership team.\nOrganisers: Manage practical arrangements, venues, schedules, participant support and other event-related tasks."
       },
       {
         "name": "Media Team",
-        "body": "Journalists, photographers and video editors who cover the session as it happens, and who are free to be critical of it. Produces the session publication."
+        "body": "The Media Team captures the experiences, perspectives and stories that emerge throughout the session. Through photography, videography, journalism and creative projects, it communicates the impact and atmosphere of the event.\nEditor or Editors: Lead the team and establish its creative direction.\nEditorial Assistants: Support the editors and coordinate media projects.\nMedia Team Members: Produce visual, written and audiovisual content that documents and reflects the session experience."
       },
       {
-        "name": "Jury",
-        "body": "At selection sessions, the panel that observes committee work and the General Assembly and selects the delegation that will represent Azerbaijan internationally."
+        "name": "Jury Team",
+        "body": "At sessions that involve a selection process, the Jury Team assesses delegates according to the applicable selection criteria, taking into account their contributions and competencies throughout the event. Not every EYP event includes a Jury Team."
+      },
+      {
+        "name": "Event Safe Person",
+        "body": "The Event Safe Person serves as a designated point of support for participants who experience concerns relating to their safety, dignity or wellbeing during a session. This role contributes to maintaining a respectful and supportive environment in accordance with EYP's safety and welfare policies."
       }
     ],
     "whoEyebrow": "Eligibility",
@@ -60,58 +103,101 @@
     ]
   },
   "az": {
-    "title": "EYP nədir?",
+    "title": "AGP nədir?",
     "lead": "Format kifayət qədər qeyri-adidir və düzgün izah olunmağa dəyər. Bu səhifə hər şeyi əhatə edir: sessiya nədir, hər gün nə baş verir və kim nə edir.",
+    "activitiesEyebrow": "Fəaliyyətimiz",
+    "activitiesTitle": "Qeyri-formal təhsil və təcrübə mübadiləsi",
+    "activitiesBody": "AGP Azərbaycanın maarifləndirici tədbirlərində gənclər aktual məsələləri birlikdə araşdırır, müzakirələrdə iştirak edir və öz təcrübələrini həmyaşıdları ilə bölüşürlər.\nQeyri-formal təhsilin bu üsulu iştirakçılara müstəqil araşdırma aparmaq, komanda şəklində çalışmaq və qazandıqları təcrübədən nəticə çıxarmaq imkanı verir.\nİlk dəfə sessiyalarımıza nümayəndə qismində qatılan gənclər sonradan komitə sədri, təşkilatçı və ya komanda rəhbəri kimi fəaliyyətlərini davam etdirə, qazandıqları təcrübəni yeni iştirakçılarla bölüşə bilərlər.",
+    "eventsTitle": "Tədbirlərin növləri",
+    "events": [
+      {
+        "name": "Beynəlxalq sessiyalar (IS)",
+        "body": "Avropa Gənclər Parlamentinin əsas tədbirlərindən olan beynəlxalq sessiyalarda müxtəlif ölkələrdən gələn gənclər aktual məsələlərə dair parlament debatlarına qatılır və geniş mədəni proqramda iştirak edirlər. Nümayəndələri, bir qayda olaraq, müvafiq ölkələrin milli komitələri seçir."
+      },
+      {
+        "name": "Beynəlxalq forumlar (IF)",
+        "body": "Beynəlxalq forumlar müxtəlif ölkələrdən olan gənclər arasında əməkdaşlığın genişləndirilməsi, mədəniyyətlərarası dialoqun təşviqi, bilik və təcrübə mübadiləsinin aparılması məqsədilə təşkil olunan konfranslardır."
+      },
+      {
+        "name": "Milli seçim konfransları (NSC)",
+        "body": "Milli seçim konfransları çərçivəsində gənclər gündəmdə olan məsələlərə dair müzakirələr aparır, qətnamə layihələri hazırlayır və parlament debatlarında iştirak edirlər. Bu konfranslarda Azərbaycanı AGP-nin beynəlxalq tədbirlərində təmsil edəcək nümayəndələr də seçilə bilər."
+      },
+      {
+        "name": "Məktəb və universitet sessiyaları",
+        "body": "Məktəblilər və tələbələr üçün nəzərdə tutulan bu sessiyaların məqsədi gəncləri AGP-nin iş prinsipləri ilə tanış etmək, onları komanda işi, interaktiv müzakirələr və debatlar vasitəsilə təşkilatın fəaliyyətinə cəlb etməkdir."
+      },
+      {
+        "name": "Əhatələndirmə sessiyaları",
+        "body": "Azərbaycanın müxtəlif bölgələrində keçirdiyimiz bu sessiyaların məqsədi daha çox gənci AGP-nin fəaliyyətinə cəlb etməkdir. İndiyədək təhsil və beynəlxalq mübadilə proqramlarımıza qoşulmaq imkanı olmayan gənclərin iştirakına xüsusi önəm veririk."
+      },
+      {
+        "name": "Yay və təlim düşərgələri",
+        "body": "Düşərgələr çərçivəsində təşkil olunan təlimlər, praktiki məşğələlər və qrup işləri gənclərə bir-birinin təcrübəsindən bəhrələnmək, liderlik, ünsiyyət və tədbirlərin təşkili sahəsində bilik və bacarıqlarını təkmilləşdirmək imkanı verir."
+      },
+      {
+        "name": "Onlayn sessiyalar",
+        "body": "Onlayn sessiyalar gənclərə yaşadıqları ölkə və şəhərdən asılı olmayaraq AGP-nin iş prinsiplərinə uyğun şəkildə müzakirələrə qatılmaq, birgə təkliflər hazırlamaq və yeni əlaqələr qurmaq imkanı yaradır."
+      }
+    ],
+    "sessionEyebrow": "AGP sessiyaları necə keçirilir?",
+    "sessionTitle": "Sessiya nədir?",
+    "sessionBody": "Sessiyalar Avropa Gənclər Parlamentinin fəaliyyətinin əsasını təşkil edir. Bu maarifləndirici tədbirlər çərçivəsində gənclər parlamentin iş qaydalarına uyğun olaraq aktual məsələlər ətrafında müzakirələr aparırlar.\nSessiyada nümayəndə qismində iştirak edən gənclər komitələrə bölünürlər. Hər bir komitəyə müzakirə üçün sosial, siyasi, iqtisadi və ya ekoloji məsələlərə dair ayrıca mövzu təqdim olunur.\nTəcrübəli komitə sədrlərinin rəhbərliyi ilə nümayəndələr mövzu üzrə araşdırma aparır, müxtəlif yanaşmaları nəzərdən keçirir və müəyyən etdikləri problemlərin həllinə dair təkliflər hazırlayırlar. Həmin təkliflər daha sonra Baş Assambleyada ümumi müzakirəyə çıxarılır.\nSessiyaların təşkilində Avropa Parlamentinin iş təcrübəsindən istifadə olunsa da, AGP sessiyaları maarifləndirici xarakter daşıyır və bu sessiyalarda rəsmi siyasi qərarlar qəbul edilmir.",
     "formatEyebrow": "Format",
-    "formatTitle": "Sessiya üç mərhələdən ibarətdir — məhz bu ardıcıllıqla",
+    "formatTitle": "Sessiyanın üç mərhələsi",
     "formatNote": "Ardıcıllıq təsadüfi deyil. Hər mərhələ yalnız ondan əvvəlki baş tutduğu üçün işləyir.",
-    "phase1Name": "Komanda qurma",
+    "phase1Name": "Tanışlıq və komanda quruculuğu",
     "phase1Duration": "Birinci gün",
-    "phase1Body": "Hər hansı mövzu açılmazdan əvvəl bütöv bir gün oyunlar və çalışmalar. Sessiyanın ən ciddi olmayan hissəsi kimi görünür və məhz qalan hissənin işləməsinin səbəbidir: bir-birinin qarşısında pərt olmaqdan qorxmayan komitə iki gün sonra çox daha səmimi mübahisə edəcək.",
+    "phase1Body": "Hər bir sessiya komitə üzvlərinin bir-birini yaxından tanıması və aralarında qarşılıqlı etimadın yaranması məqsədilə təşkil olunan tanışlıq oyunları və qrup məşğələləri ilə başlayır.\nNümayəndələr birgə tapşırıqları yerinə yetirərkən bir-birinin fərdi xüsusiyyətlərini nəzərə almağı, səmərəli ünsiyyət qurmağı və vahid komanda şəklində çalışmağı öyrənirlər.",
     "phase2Name": "Komitə işi",
     "phase2Duration": "İkinci və üçüncü gün",
-    "phase2Body": "Təxminən on iki nəfərdən ibarət komitəniz bir mövzu götürür və bir qətnamə hazırlayır. Onu araşdırır, mübahisə edir və hər bəndin bütün sessiya qarşısında ucadan oxunmağa davam gətirəcəyi formaya salırsınız. Təlim keçmiş sədr otağı idarə edir, lakin nəticəni müəyyən etmir.",
-    "phase3Name": "Ümumi Yığıncaq",
+    "phase2Body": "Komitə işi mərhələsində nümayəndələr onlara təqdim olunmuş mövzunu ətraflı araşdırır, mövcud problemləri və onların yaranma səbəblərini müəyyənləşdirir, mümkün həll yollarına dair fikir mübadiləsi aparırlar.\nKomitə sədrinin rəhbərliyi ilə aparılan müzakirələr nəticəsində nümayəndələr ortaq mövqeyə gəlməyə çalışırlar. Komitənin müəyyən etdiyi problemlər və onların həlli istiqamətində təklif etdiyi tədbirlər qətnamə layihəsində öz əksini tapır.",
+    "phase3Name": "Baş Assambleya",
     "phase3Duration": "Son gün",
-    "phase3Body": "Hər komitə öz qətnaməsini hamının qarşısında müdafiə edir. Müdafiə çıxışı, zaldan açıq debat, prosedur iradları, hücum çıxışı və səsvermə olur. Bəzən qətnamələr qəbul edilmir. Bu, məşğələnin uğursuzluğu deyil, tamamilə qanuni nəticədir.",
+    "phase3Body": "Sessiyanın yekun mərhələsində bütün komitələr Baş Assambleyada bir araya gəlir. Hər bir komitənin hazırladığı qətnamə layihəsi nümayəndələrin müzakirəsinə təqdim olunur və səsə qoyulur.\nNümayəndələr öz təkliflərini əsaslandırır, digər komitələrin layihələrini müzakirə edir və səsvermədə iştirak edirlər. Bu mərhələdə gənclər auditoriya qarşısında çıxış etməyi, qarşı tərəfi diqqətlə dinləməyi, fərqli fikirlərə hörmətlə yanaşaraq öz mövqelərini müdafiə etməyi və birgə qərar qəbul etməyi öyrənirlər.",
+    "beyondTitle": "Sessiyaların mədəni proqramı",
+    "beyondBody": "AGP sessiyalarının əksəriyyətində akademik müzakirələrlə yanaşı, gənclərin asudə vaxtının səmərəli təşkili və bir-birini daha yaxından tanıması məqsədilə müxtəlif mədəni tədbirlər də keçirilir.\nMədəniyyət gecələri, “Eurovillage” və “Euroconcert” kimi tədbirlər iştirakçılara təmsil etdikləri ölkələrin adət-ənənələrini tanıtmaq və digər xalqların mədəniyyəti ilə yaxından tanış olmaq imkanı verir. Komitə üzvlərinin birgə şam yeməkləri və qeyri-rəsmi görüşləri də sessiyaların yaddaqalan məqamlarındandır.\nBelə bir mühitdə müxtəlif mədəniyyətlərə mənsub gənclər bir-birini daha yaxından tanıyır və onlar arasında çox vaxt sessiyadan sonra da davam edən dostluq əlaqələri yaranır.",
     "rolesEyebrow": "Kim kimdir",
-    "rolesTitle": "Sessiyadakı rollar",
-    "rolesLead": "Deleqatlar ən böyük qrupdur, amma yeganə deyil. Bütün digər rolları könüllülər doldurur və demək olar ki, hamısı deleqat kimi başlayıb.",
+    "rolesTitle": "Sessiya iştirakçıları və onların vəzifələri",
+    "rolesLead": "Hər bir AGP sessiyası müxtəlif vəzifələri könüllü əsaslarla öz üzərinə götürən gənclərin birgə əməyi sayəsində ərsəyə gəlir. Nümayəndələr müzakirələrdə iştirak etdikləri müddətdə könüllülər sessiyanın hər kəs üçün faydalı və yaddaqalan keçməsinə çalışırlar.",
     "roles": [
       {
-        "name": "Deleqat",
-        "body": "Mövzunu araşdırır, komitədə müdafiə edir, qətnamənin yazılmasına kömək edir və Ümumi Yığıncaqda çıxış edirsiniz. Bu, giriş nöqtəsidir və əvvəlcədən təcrübə tələb etmir."
+        "name": "Nümayəndələr",
+        "body": "Sessiyanın əsas iştirakçıları olan nümayəndələr komitələr üzrə müzakirələr aparır, mövcud problemləri müəyyənləşdirir, qətnamə layihələri hazırlayır və Baş Assambleyada keçirilən debatlarda iştirak edirlər. Bir çox gənc AGP-də fəaliyyətinə məhz nümayəndə qismində başlayır."
       },
       {
-        "name": "Sədr",
-        "body": "Bir komitəni idarə edir. Mövzu icmalını hazırlayır, debatı canlı saxlayır, həddindən artıq danışanları tarazlayır və susanları söhbətə cəlb edir — özü isə heç bir mövqe tutmur."
+        "name": "Akademik komanda",
+        "body": "Akademik komanda sessiyanın tədris proqramına cavabdehdir. Komanda üzvləri komitələrdə səmərəli fikir mübadiləsinə şərait yaradır və qətnamə layihələrinin hazırlanmasında nümayəndələrə istiqamət verirlər.\nSessiyanın prezidenti akademik komandaya rəhbərlik edir və tədris proqramının icrasına nəzarət edir.\nVitse-prezidentlər prezidentə kömək edir, komitə sədrlərinə məsləhət verir və onlar üçün təlimlər keçirirlər.\nKomitə sədrləri müzakirələri aparır və iş prosesində nümayəndələrə istiqamət verirlər."
       },
       {
-        "name": "Təşkilatçı",
-        "body": "Sessiyanın özünü qurur: məkan, yerləşmə, yemək, cədvəl, büdcə, uşaqların təhlükəsizliyi. Yaxşı görüləndə gözə görünmür, görülməyəndə dərhal hiss olunur."
+        "name": "Təşkilat komitəsi",
+        "body": "Təşkilat komitəsi ilkin hazırlıq mərhələsindən sessiyanın son gününədək bütün təşkilati məsələlərin həllinə və tədbirin maddi-texniki təminatına cavabdehdir.\nBaş təşkilatçılar sessiyanın planlaşdırılmasına və keçirilməsinə rəhbərlik edirlər.\nƏsas təşkilatçılar ayrı-ayrı sahələr üzrə işləri əlaqələndirir və baş təşkilatçılara kömək edirlər.\nTəşkilatçılar məkanları tədbirə hazırlayır, proqramın vaxtında icrasına nəzarət edir, iştirakçılara kömək göstərir və gündəlik təşkilati məsələləri həll edirlər."
       },
       {
-        "name": "Media Komandası",
-        "body": "Sessiyanı gedişatda işıqlandıran və onu tənqid etməkdə sərbəst olan jurnalistlər, fotoqraflar və video redaktorlar. Sessiya nəşrini hazırlayır."
+        "name": "Media komandası",
+        "body": "Media komandası sessiyanın gedişini işıqlandırır, fotoşəkillər, videomateriallar, müsahibələr və digər yaradıcı layihələr vasitəsilə iştirakçıların fikir və təəssüratlarını geniş ictimaiyyətə çatdırır.\nBir və ya bir neçə redaktor komandaya rəhbərlik edir və yaradıcı işin istiqamətini müəyyənləşdirir.\nRedaktor köməkçiləri media layihələrini əlaqələndirir və redaktorlara dəstək verirlər.\nKomanda üzvləri sessiya haqqında yazılar, fotolar və videomateriallar hazırlayırlar."
       },
       {
         "name": "Münsiflər heyəti",
-        "body": "Seçim sessiyalarında komitə işini və Ümumi Yığıncağı müşahidə edən və Azərbaycanı beynəlxalq səviyyədə təmsil edəcək nümayəndə heyətini seçən qrup."
+        "body": "Münsiflər heyəti yalnız seçim nəzərdə tutulan sessiyalarda fəaliyyət göstərir. Nümayəndələrin sessiya ərzindəki fəaliyyəti, müzakirələrə verdikləri töhfə və nümayiş etdirdikləri bacarıqlar əvvəlcədən müəyyən olunmuş meyarlar əsasında qiymətləndirilir."
+      },
+      {
+        "name": "Təhlükəsizlik və rifah üzrə məsul şəxs",
+        "body": "Sessiya zamanı təhlükəsizliyi və ya rifahı ilə bağlı narahatlığı olan, eləcə də ləyaqətini alçaldan rəftarla üzləşən hər bir iştirakçı kömək üçün təhlükəsizlik və rifah üzrə məsul şəxsə müraciət edə bilər. Həmin şəxs AGP-nin təhlükəsizlik və rifah siyasətinə uyğun olaraq tədbir müddətində qarşılıqlı hörmət və etimada əsaslanan mühitin qorunmasına kömək edir."
       }
     ],
     "whoEyebrow": "Kimlər iştirak edə bilər",
     "whoTitle": "İştirak şərtləri",
-    "whoBody": "EYP 14–28 yaş arası gənclərlə işləyir. Əksər sessiyalarda deleqat yerləri orta məktəb şagirdlərinə verilir; sədrlik, təşkilatçılıq və media rollarını isə adətən artıq deleqat kimi sessiyada iştirak etmiş insanlar tutur. Siyasət təhsili almağınız da, əvvəllər debat etməyiniz də tələb olunmur.",
+    "whoBody": "AGP 14–28 yaş arası gənclərlə işləyir. Əksər sessiyalarda nümayəndə yerləri orta məktəb şagirdlərinə verilir; sədrlik, təşkilatçılıq və media rollarını isə adətən artıq nümayəndə kimi sessiyada iştirak etmiş insanlar tutur. Siyasət təhsili almağınız da, əvvəllər debat etməyiniz də tələb olunmur.",
     "notEyebrow": "Aydın olmalıdır",
     "notTitle": "Bu nə deyil",
     "nots": [
       {
         "title": "Mükafatlı yarış deyil",
-        "body": "Seçim sessiyaları Beynəlxalq Sessiya üçün nümayəndə heyəti seçir, lakin kubok yoxdur və deleqatlar sıralanmır. Sessiyaların çoxunda ümumiyyətlə heç kim seçilmir."
+        "body": "Seçim sessiyaları Beynəlxalq Sessiya üçün nümayəndə heyəti seçir, lakin kubok yoxdur və nümayəndələr sıralanmır. Sessiyaların çoxunda ümumiyyətlə heç kim seçilmir."
       },
       {
         "title": "Partiya siyasəti deyil",
-        "body": "EYP-nin siyasi mandatı yoxdur və heç bir partiyanı dəstəkləmir. Mövqeyi ona görə müdafiə edirsiniz ki, onun üzərində düşünmüsünüz — təşkilat sizə onu verdiyi üçün yox."
+        "body": "AGP-nin siyasi mandatı yoxdur və heç bir partiyanı dəstəkləmir. Mövqeyi ona görə müdafiə edirsiniz ki, onun üzərində düşünmüsünüz — təşkilat sizə onu verdiyi üçün yox."
       },
       {
         "title": "Debat klubu deyil",

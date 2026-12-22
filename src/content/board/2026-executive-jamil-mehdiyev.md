@@ -1,6 +1,7 @@
 ---
 name: "Jamil Mehdiyev"
 role: "Board Member on Outreach & Inclusion"
+roleAz: "İdarə Heyətinin üzvü, əhatələndirmə və inklüzivlik"
 group: executive
 order: 4
 term: "2026–2027"

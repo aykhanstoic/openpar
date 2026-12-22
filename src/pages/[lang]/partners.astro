@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
+import contactPage from "../../data/pages/contact.json";
 
 export { getStaticPaths } from "../../i18n/paths";
 
@@ -22,13 +23,28 @@ const tiers = [
   .filter((g) => g.partners.length > 0);
 
 const ways = pt.supportWays;
+/* The schools address is edited in /admin (Contact page). */
+const schoolsEmail = contactPage.links.schoolsEmail;
 ---
 
 <Base locale={locale} title={pt.title} description={pt.lead}>
   <PageHero locale={locale} title={pt.title} lead={pt.lead} />
 
-  <!-- ========================================================== current -->
+  <!-- ============================================================ intro -->
   <section class="section">
+    <div class="wrap">
+      <div class="max-w-[60ch]">
+        <h2 class="text-h2">{pt.introTitle}</h2>
+        <div class="mt-5 grid gap-4 text-[1rem] leading-relaxed text-ink-muted">
+          <p>{pt.introBody1}</p>
+          <p>{pt.introBody2}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== current -->
+  <section class="section bg-cream">
     <div class="wrap">
       <h2 class="text-h2">{pt.currentTitle}</h2>
 
@@ -80,11 +96,13 @@ const ways = pt.supportWays;
   </section>
 
   <!-- ========================================================== support -->
-  <section class="section bg-cream">
+  <section class="section">
     <div class="wrap">
-      <div class="max-w-[52ch]">
+      <div class="max-w-[60ch]">
         <p class="eyebrow">{pt.supportEyebrow}</p>
         <h2 class="mt-4 text-h2">{pt.supportTitle}</h2>
+        <p class="mt-4 text-[1rem] leading-relaxed text-ink-muted">{pt.supportBody1}</p>
+        <p class="mt-3 text-[1rem] leading-relaxed text-ink-muted">{pt.supportBody2}</p>
       </div>
 
       <div class="mt-11 grid gap-6 md:grid-cols-2">
@@ -105,8 +123,26 @@ const ways = pt.supportWays;
         </div>
 
         <a href={localePath(locale, "contact")} class="btn btn-primary justify-self-start">
-          {pt.contactCta}
+          {pt.supportCta}
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== schools -->
+  <section class="section bg-cream">
+    <div class="wrap">
+      <div class="max-w-[60ch]">
+        <h2 class="text-h2">{pt.schoolsTitle}</h2>
+        <div class="mt-5 grid gap-4 text-[1rem] leading-relaxed text-ink-muted">
+          <p>{pt.schoolsBody1}</p>
+          <p>{pt.schoolsBody2}</p>
+          <p>{pt.schoolsBody3}</p>
+        </div>
+        <p class="mt-6 text-[1rem]">
+          <span class="font-semibold">{pt.schoolsContactLabel}:</span>
+          <a href={`mailto:${schoolsEmail}`} class="ml-1 font-semibold text-deep underline underline-offset-4">{schoolsEmail}</a>
+        </p>
       </div>
     </div>
   </section>

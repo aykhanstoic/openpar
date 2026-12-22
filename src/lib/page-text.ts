@@ -24,7 +24,7 @@ export interface PageInfo {
 export const PAGES: PageInfo[] = [
   { id: "home", label: "Home page", description: "The first page visitors see.", path: "" },
   { id: "what-is-eyp", label: "What is EYP?", description: "The session format, roles and who can take part.", path: "what-is-eyp" },
-  { id: "about", label: "About us", description: "Mission, values, history, network and governance.", path: "about" },
+  { id: "about", label: "About us", description: "About EYP, mission, values, structure, departments, history and network.", path: "about" },
   { id: "participate", label: "Get involved", description: "How to take part, routes for each audience, FAQ.", path: "participate" },
   { id: "sessions", label: "Sessions page", description: "Headings and notes around the list of sessions.", path: "sessions" },
   { id: "news", label: "News page", description: "Headings and notes around the list of news posts.", path: "news" },
@@ -54,6 +54,8 @@ export const LINKS: Record<string, LinkField[]> = {
   site: [
     { key: "eypInternational", label: "EYP International website", kind: "url" },
     { key: "schwarzkopf", label: "Schwarzkopf Foundation website", kind: "url" },
+    { key: "membersPlatform", label: "Members Platform", kind: "url" },
+    { key: "safetyWelfare", label: "Safety and Welfare Policy (PDF)", kind: "url" },
   ],
   contact: [
     { key: "generalEmail", label: "General enquiries — email", kind: "email" },
@@ -157,7 +159,7 @@ export const LISTS: Record<string, { label: string; item: string; fields: { key:
     ],
   },
   "what-is-eyp:roles": {
-    label: "Roles (the first one is highlighted)",
+    label: "Roles",
     item: "Role",
     fields: [
       { key: "name", label: "Name" },
@@ -177,6 +179,45 @@ export const LISTS: Record<string, { label: string; item: string; fields: { key:
     item: "Section",
     fields: [
       { key: "title", label: "Heading" },
+      { key: "body", label: "Text", long: true },
+    ],
+  },
+  "participate:benefits": {
+    label: "Why join: benefits",
+    item: "Benefit",
+    fields: [
+      { key: "title", label: "Heading" },
+      { key: "body", label: "Text", long: true },
+    ],
+  },
+  "what-is-eyp:events": {
+    label: "Types of events",
+    item: "Event type",
+    fields: [
+      { key: "name", label: "Name" },
+      { key: "body", label: "Text", long: true },
+    ],
+  },
+  "about:objectives": {
+    label: "Objectives",
+    item: "Objective",
+    fields: [
+      { key: "body", label: "Text", long: true },
+    ],
+  },
+  "about:departments": {
+    label: "Departments",
+    item: "Department",
+    fields: [
+      { key: "title", label: "Name" },
+      { key: "body", label: "Text", long: true },
+    ],
+  },
+  "about:networkBodies": {
+    label: "International bodies",
+    item: "Body",
+    fields: [
+      { key: "title", label: "Name" },
       { key: "body", label: "Text", long: true },
     ],
   },

@@ -1,7 +1,9 @@
 {
   "links": {
     "eypInternational": "https://eyp.org",
-    "schwarzkopf": "https://schwarzkopf-stiftung.de"
+    "schwarzkopf": "https://schwarzkopf-stiftung.de",
+    "membersPlatform": "https://members.eyp.org/",
+    "safetyWelfare": "https://eyp.org/content/uploads/2026/03/eyp-policy-safety-and-welfare.pdf"
   },
   "en": {
     "site": {
@@ -62,7 +64,7 @@
       "completed": "Completed"
     },
     "footer": {
-      "about": "The National Committee of the European Youth Parliament in Azerbaijan. Non-partisan, youth-run, and organised entirely by volunteers.",
+      "about": "European Youth Parliament Azerbaijan is a youth-led, non-partisan educational organisation and a National Committee of the European Youth Parliament network, operating under the international umbrella of the Schwarzkopf Foundation Young Europe.",
       "orgTitle": "Organisation",
       "involvedTitle": "Get involved",
       "networkTitle": "Network",
@@ -77,20 +79,21 @@
       "eypInternational": "EYP International",
       "schwarzkopf": "Schwarzkopf Foundation",
       "membersPlatform": "Members Platform",
+      "safetyWelfare": "Safety and Welfare Policy",
       "rights": "All rights reserved.",
       "builtBy": "Built and maintained by volunteers."
     }
   },
   "az": {
     "site": {
-      "name": "EYP Azerbaijan",
+      "name": "AGP Azərbaycan",
       "tagline": "Azərbaycanda Avropa Gənclər Parlamenti",
-      "description": "EYP Azerbaijan — Avropa Gənclər Parlamentinin Azərbaycandakı Milli Komitəsidir. 14–28 yaş arası gənclər üçün debat sessiyaları keçirən, gənclər tərəfindən idarə olunan bitərəf təşkilat."
+      "description": "AGP Azərbaycan — Avropa Gənclər Parlamentinin Azərbaycandakı Milli Komitəsidir. 14–28 yaş arası gənclər üçün debat sessiyaları keçirən, gənclər tərəfindən idarə olunan bitərəf təşkilat."
     },
     "nav": {
       "home": "Ana səhifə",
       "about": "Haqqımızda",
-      "whatIsEyp": "EYP nədir?",
+      "whatIsEyp": "AGP nədir?",
       "participate": "Necə qoşulmaq olar",
       "sessions": "Sessiyalar",
       "news": "Xəbərlər",
@@ -101,7 +104,7 @@
       "legal": "Hüquqi bildiriş",
       "mission": "Missiyamız",
       "values": "Dəyərlərimiz",
-      "executiveBoard": "İcraiyyə İdarə Heyəti",
+      "executiveBoard": "İdarə Heyəti",
       "supervisoryBoard": "Nəzarət Şurası",
       "history": "Tariximiz",
       "format": "Sessiya necə keçir",
@@ -140,7 +143,7 @@
       "completed": "Başa çatıb"
     },
     "footer": {
-      "about": "Avropa Gənclər Parlamentinin Azərbaycandakı Milli Komitəsi. Bitərəf, gənclər tərəfindən idarə olunan və tamamilə könüllülərlə təşkil edilən təşkilat.",
+      "about": "“Avropa Gənclər Parlamenti – Azərbaycan” İctimai Birliyi gənclərin rəhbərliyi ilə təhsil sahəsində fəaliyyət göstərən və heç bir siyasi partiyaya bağlı olmayan təşkilatdır. Birlik “Schwarzkopf Foundation Young Europe” fondunun himayəsi altında fəaliyyət göstərən Avropa Gənclər Parlamentinin Azərbaycandakı Milli Komitəsidir.",
       "orgTitle": "Təşkilat",
       "involvedTitle": "Qoşul",
       "networkTitle": "Şəbəkə",
@@ -149,12 +152,13 @@
       "newsletterBody": "Çağırışlar tez açılır və tez bağlanır. Poçt siyahısı onların hamısının elan olunduğu yeganə yerdir.",
       "newsletterPlaceholder": "siz@epoct.com",
       "newsletterButton": "Abunə ol",
-      "newsletterConsent": "EYP Azerbaijan-dan e-poçt almağa razıyam və məxfilik siyasəti ilə tanış olmuşam.",
+      "newsletterConsent": "AGP Azərbaycandan e-poçt almağa razıyam və məxfilik siyasəti ilə tanış olmuşam.",
       "newsletterDoubleOptIn": "Sizə təsdiq məktubu göndəriləcək. Ünvanınız yalnız oradakı linkə kliklədikdən sonra əlavə olunur.",
       "newsletterDisabled": "Hələ poçt xidmətinə qoşulmayıb.",
-      "eypInternational": "EYP International",
+      "eypInternational": "AGP-nin beynəlxalq saytı",
       "schwarzkopf": "Schwarzkopf Fondu",
-      "membersPlatform": "Members Platform",
+      "membersPlatform": "AGP üzvlərinin platforması",
+      "safetyWelfare": "Təhlükəsizlik və rifah siyasəti",
       "rights": "Bütün hüquqlar qorunur.",
       "builtBy": "Könüllülər tərəfindən qurulub və dəstəklənir."
     }

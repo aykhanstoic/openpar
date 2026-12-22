@@ -1,6 +1,7 @@
 ---
 name: "Malak Gulabli"
 role: "Board Member on International Relations"
+roleAz: "İdarə Heyətinin üzvü, beynəlxalq əlaqələr"
 group: executive
 order: 7
 term: "2026–2027"

@@ -10,6 +10,7 @@ const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 const p = t.participate;
 
+const benefits = p.benefits;
 const steps = p.steps;
 
 const audiences = [
@@ -24,14 +25,37 @@ const faqs = p.faqs;
 <Base locale={locale} title={p.title} description={p.lead}>
   <PageHero locale={locale} title={p.title} lead={p.lead} />
 
+  <!-- ============================================================== why -->
+  <section id="why" class="section">
+    <div class="wrap">
+      <div class="max-w-[60ch]">
+        <h2 class="text-h2">{p.whyTitle}</h2>
+        <p class="mt-4 text-[1rem] leading-relaxed text-ink-muted">{p.whyBody}</p>
+      </div>
+
+      <div class="mt-11 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          benefits.map((b) => (
+            <article class="card p-6">
+              <h3 class="font-display text-[1.05rem] font-bold">{b.title}</h3>
+              <p class="mt-2.5 text-[0.92rem] leading-relaxed text-ink-muted">{b.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- ============================================================= steps -->
   <!-- The plan asks for an "infographic style" page: this is the spine of it,
        a numbered route rendered as a vertical track rather than prose. -->
-  <section id="steps" class="section">
+  <section id="steps" class="section bg-cream">
     <div class="wrap">
       <div class="max-w-[54ch]">
         <p class="eyebrow">{p.stepsEyebrow}</p>
         <h2 class="mt-4 text-h2">{p.stepsTitle}</h2>
+        <p class="mt-4 text-[1rem] leading-relaxed text-ink-muted">{p.stepsLead}</p>
+        <p class="mt-3 text-[1rem] leading-relaxed text-ink-muted">{p.stepsBody}</p>
       </div>
 
       <ol class="relative mt-12 grid gap-8">
@@ -59,11 +83,36 @@ const faqs = p.faqs;
         }
       </ol>
 
+      <p class="mt-10 max-w-[58ch] text-[0.94rem] text-ink-muted">{p.stepsNote}</p>
+      <a href={localePath(locale, "sessions")} class="btn btn-primary mt-5">{p.stepsCta}</a>
+
       <!-- The plan asks for photos + short paragraphs on this page. -->
       <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
         <PagePhoto spot="participate-row" index={0} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 33vw, 50vw" />
         <PagePhoto spot="participate-row" index={1} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 33vw, 50vw" />
         <PagePhoto spot="participate-row" index={2} locale={locale} class="aspect-[4/3] max-lg:hidden" sizes="33vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== journey -->
+  <section id="journey" class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <h2 class="text-h2">{p.journeyTitle}</h2>
+        <div class="mt-5 grid max-w-[58ch] gap-4 text-[1rem] leading-relaxed text-ink-muted">
+          <p>{p.journeyBody1}</p>
+          <p>{p.journeyBody2}</p>
+          <p>{p.journeyBody3}</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-h2">{p.internationalTitle}</h2>
+        <div class="mt-5 grid max-w-[58ch] gap-4 text-[1rem] leading-relaxed text-ink-muted">
+          <p>{p.internationalBody1}</p>
+          <p>{p.internationalBody2}</p>
+          <p>{p.internationalBody3}</p>
+        </div>
       </div>
     </div>
   </section>

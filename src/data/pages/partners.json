@@ -1,14 +1,20 @@
 {
   "en": {
-    "title": "Partners and support",
-    "lead": "Sessions cost money: venues, food, accommodation, travel for delegates who could not otherwise come. Partners are the reason participation fees stay low.",
+    "title": "Our partners",
+    "lead": "The activities of EYP Azerbaijan are strengthened by the support and collaboration of organisations that share our commitment to youth development, education and intercultural understanding.",
+    "introTitle": "Building meaningful partnerships",
+    "introBody1": "Through partnerships with educational institutions, public and private organisations, and civil society actors, we work to expand access to meaningful educational opportunities and ensure the sustainable development of our initiatives.",
+    "introBody2": "We value partnerships that create long-term opportunities for young people and contribute to building an engaged, responsible and internationally connected generation.",
     "currentTitle": "Current partners",
     "currentEmpty": "Partner organisations will be listed here.",
     "currentPrincipal": "Principal partners",
     "currentSupporting": "Supporting partners",
     "currentInKind": "In-kind partners",
     "supportEyebrow": "Work with us",
-    "supportTitle": "What partnership looks like",
+    "supportTitle": "Partner with us",
+    "supportBody1": "We welcome collaboration with organisations interested in supporting youth education, leadership development, volunteering and international exchange.",
+    "supportBody2": "Together, we can create impactful educational experiences, support emerging young leaders and expand opportunities for young people in Azerbaijan.",
+    "supportCta": "Become a Partner",
     "supportWays": [
       {
         "title": "Fund a session",
@@ -29,22 +35,32 @@
     ],
     "brochureTitle": "Partnership brochure",
     "brochureBody": "A one-page summary of audience, reach and sponsorship tiers will be available here as a PDF.",
-    "contactCta": "Talk to the board"
+    "schoolsTitle": "For schools and universities",
+    "schoolsBody1": "EYP Azerbaijan offers educational institutions opportunities to introduce their students to non-formal education, youth dialogue and intercultural learning.",
+    "schoolsBody2": "Through information sessions, school and university events, and outreach initiatives, students can gain valuable competencies that complement their formal education while discovering opportunities for national and international participation.",
+    "schoolsBody3": "We encourage schools, universities and educators interested in collaborating with EYP Azerbaijan to get in touch with our team.",
+    "schoolsContactLabel": "Contact"
   },
   "az": {
-    "title": "Tərəfdaşlar və dəstək",
-    "lead": "Sessiyalar xərc tələb edir: məkan, yemək, yerləşmə, başqa cür gələ bilməyəcək deleqatlar üçün yol xərci. İştirak haqqının aşağı qalmasının səbəbi tərəfdaşlardır.",
+    "title": "Tərəfdaşlarımız",
+    "lead": "AGP Azərbaycanın fəaliyyətində gənclərin təhsilinə, şəxsi inkişafına və mədəniyyətlərarası dialoqun təşviqinə önəm verən qurumlarla əməkdaşlıq mühüm yer tutur.",
+    "introTitle": "Tərəfdaşlarımızla əməkdaşlıq",
+    "introBody1": "Təhsil müəssisələri, dövlət qurumları, özəl sektorun nümayəndələri və vətəndaş cəmiyyəti təşkilatları ilə əməkdaşlıq sayəsində daha çox gənci təhsil proqramlarımıza cəlb edir və layihələrimizin davamlılığını təmin edirik.",
+    "introBody2": "Azərbaycan gənclərinin beynəlxalq əlaqələrinin genişlənməsinə, onların ictimai həyatda fəal iştirak edən məsuliyyətli vətəndaş kimi yetişməsinə töhfə verən uzunmüddətli tərəfdaşlıqlara xüsusi önəm veririk.",
     "currentTitle": "Mövcud tərəfdaşlar",
     "currentEmpty": "Tərəfdaş təşkilatlar burada göstəriləcək.",
     "currentPrincipal": "Əsas tərəfdaşlar",
     "currentSupporting": "Dəstəkçi tərəfdaşlar",
     "currentInKind": "Natura şəklində dəstək verənlər",
     "supportEyebrow": "Bizimlə işləyin",
-    "supportTitle": "Tərəfdaşlıq necə görünür",
+    "supportTitle": "Bizimlə əməkdaşlıq edin",
+    "supportBody1": "Gənclərin təhsili, liderlik bacarıqlarının inkişafı, könüllülük və beynəlxalq mübadilə sahələrində təşəbbüslərimizi dəstəkləmək istəyən qurum və təşkilatları əməkdaşlığa dəvət edirik.",
+    "supportBody2": "Birgə səylərimizlə daha çox azərbaycanlı gəncin yararlana biləcəyi təhsil proqramları hazırlaya və gənc liderlərin təşəbbüslərinə dəstək göstərə bilərik.",
+    "supportCta": "Tərəfdaşımız olun",
     "supportWays": [
       {
         "title": "Sessiyanı maliyyələşdirin",
-        "body": "Regional və ya autriç sessiyasının xərclərini qarşılayın və bir neçə yüz şagirdə, müəllimə və valideynə çatın."
+        "body": "Regional və ya əhatələndirmə sessiyasının xərclərini qarşılayın və bir neçə yüz şagirdə, müəllimə və valideynə çatın."
       },
       {
         "title": "Bizə məkan verin",
@@ -52,7 +68,7 @@
       },
       {
         "title": "İştirakı dəstəkləyin",
-        "body": "Başqa cür müraciət etməyəcək deleqatların iştirak haqqını ödəyin. Ünvanlı, ucuz və sponsorun edə biləcəyi ən təsirli iş."
+        "body": "Başqa cür müraciət etməyəcək nümayəndəların iştirak haqqını ödəyin. Ünvanlı, ucuz və sponsorun edə biləcəyi ən təsirli iş."
       },
       {
         "title": "Təcrübənizi paylaşın",
@@ -61,6 +77,10 @@
     ],
     "brochureTitle": "Tərəfdaşlıq broşürü",
     "brochureBody": "Auditoriya, əhatə dairəsi və sponsorluq paketlərinin bir səhifəlik icmalı burada PDF şəklində əlçatan olacaq.",
-    "contactCta": "İdarə heyəti ilə danışın"
+    "schoolsTitle": "Məktəblər və universitetlər üçün",
+    "schoolsBody1": "AGP Azərbaycan məktəb və universitetlərlə əməkdaşlıq çərçivəsində şagird və tələbələrin qeyri-formal təhsilə cəlb olunmasına, onlar arasında fikir mübadiləsinin və mədəniyyətlərarası dialoqun təşviqinə xüsusi önəm verir.",
+    "schoolsBody2": "Təşkil etdiyimiz məlumat görüşləri, məktəb, universitet və əhatələndirmə sessiyaları şagird və tələbələrə aldıqları təhsili praktiki bilik və bacarıqlarla zənginləşdirmək, eləcə də ölkə daxilində və xaricdə iştirak edə biləcəkləri proqramlarla yaxından tanış olmaq imkanı verir.",
+    "schoolsBody3": "AGP Azərbaycanla əməkdaşlıq etmək istəyən məktəb və universitet nümayəndələrini, eləcə də təhsil işçilərini bizimlə əlaqə saxlamağa dəvət edirik.",
+    "schoolsContactLabel": "Əlaqə"
   }
 }

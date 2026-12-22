@@ -2,9 +2,9 @@
 title: "Shamkir - 6th Outreach Weekend of EYP Azerbaijan"
 theme: "Outreach weekend of EYP Azerbaijan in Shamkir"
 summary: "The 6th Outreach Weekend of EYP Azerbaijan was held in Shamkir on 17-18 December 2022."
-titleAz: "Şəmkir - EYP Azerbaijan-ın 6-cı Autriç Həftəsonu"
-themeAz: "EYP Azerbaijan-ın Şəmkirdə keçirilən autriç həftəsonu"
-summaryAz: "EYP Azerbaijan-ın 6-cı Autriç Həftəsonu 17–18 dekabr 2022 tarixində Şəmkirdə keçirildi."
+titleAz: "Şəmkir - AGP Azərbaycanın 6-cı Əhatələndirmə Həftəsonu"
+themeAz: "AGP Azərbaycanın Şəmkirdə keçirilən əhatələndirmə həftəsonu"
+summaryAz: "AGP Azərbaycanın 6-cı Əhatələndirmə Həftəsonu 17–18 dekabr 2022 tarixində Şəmkirdə keçirildi."
 venue: "Shamkir"
 venueAz: "Şəmkir"
 startDate: 2022-12-17

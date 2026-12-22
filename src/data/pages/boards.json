@@ -13,11 +13,11 @@
     "linkedinLabel": "LinkedIn profile"
   },
   "az": {
-    "executiveTitle": "İcraiyyə İdarə Heyəti",
+    "executiveTitle": "İdarə Heyəti",
     "executiveLead": "Üzvlər tərəfindən seçilir; strategiya, maliyyə və illik proqrama cavabdehdir. İstənilən üzvünə birbaşa yaza bilərsiniz.",
     "supervisoryTitle": "Nəzarət Şurası",
-    "supervisoryLead": "İcraiyyə İdarə Heyətindən müstəqildir. Onun qərarlarını və maliyyəsini nəzərdən keçirir və Ümumi Yığıncaqda üzvlərə hesabat verir.",
-    "emptyExecutive": "İcraiyyə İdarə Heyətinin üzvləri hələ dərc olunmayıb.",
+    "supervisoryLead": "İdarə Heyətindən müstəqildir. Onun qərarlarını və maliyyəsini nəzərdən keçirir və Baş Assambleyada üzvlərə hesabat verir.",
+    "emptyExecutive": "İdarə Heyətinin üzvləri hələ dərc olunmayıb.",
     "emptySupervisory": "Nəzarət Şurasının üzvləri hələ dərc olunmayıb.",
     "termLabel": "Səlahiyyət müddəti",
     "yearsLabel": "İllər üzrə heyət",

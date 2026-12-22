@@ -2,29 +2,76 @@
   "en": {
     "title": "About us",
     "lead": "A volunteer organisation, a governance structure, and the people who keep both running.",
-    "missionEyebrow": "Mission",
-    "missionTitle": "Learning to argue — and to listen",
-    "missionBody1": "EYP Azerbaijan gives people aged 14 to 28 a structured place to argue about European and international affairs — through committee work, written resolutions, floor debate, and a vote.",
-    "missionBody2": "We are not an advocacy group and we take no side on the topics we debate. What we offer is a format that makes you research a position, hear the strongest objection to it, and decide in public what you actually think.",
-    "missionBody3": "Everything we run is organised by volunteers, most of whom are only a few years older than the delegates in the room. That is not a cost-saving measure. It is the reason the room feels survivable to a sixteen-year-old.",
+    "eypEyebrow": "About us",
+    "eypTitle": "What is the European Youth Parliament?",
+    "eypBody1": "Founded in 1987, the European Youth Parliament (EYP) is an independent, non-partisan educational programme that connects young people across Europe through dialogue, intercultural exchange and non-formal education.",
+    "eypBody2": "Present in 40+ countries, the EYP provides young people with opportunities to explore contemporary political, social, economic and environmental challenges in an inclusive learning environment.",
+    "eypBody3": "Through parliamentary-style debates, collaborative projects and volunteer-led educational activities, participants develop their own perspectives, learn to appreciate different viewpoints and strengthen the skills necessary to participate actively in society.",
+    "eypBody4": "The international network operates under the umbrella of the Schwarzkopf Foundation Young Europe.",
+    "aboutTitle": "About EYP Azerbaijan",
+    "aboutBody1": "Established in 2011, the European Youth Parliament Azerbaijan serves as the National Committee of the European Youth Parliament in Azerbaijan.",
+    "aboutBody2": "Our organisation is dedicated to expanding educational and international opportunities for young people, encouraging them to think critically, express themselves confidently and engage with the challenges shaping the world around them.",
+    "aboutBody3": "Through national conferences, international events, school and university sessions, training programmes and outreach initiatives, EYP Azerbaijan brings together young people from diverse backgrounds and provides them with opportunities to develop valuable skills beyond the traditional classroom.",
+    "aboutBody4": "As a volunteer-driven organisation, we believe that young people are not only beneficiaries of educational opportunities but also capable of creating them. Our members actively contribute to the development of the organisation by managing projects, organising events and supporting the growth of future generations of participants.",
+    "aboutBody5": "Our connection to the international EYP network allows us to bring different perspectives to Azerbaijan while enabling Azerbaijani youth to contribute to discussions and initiatives beyond national borders.",
+    "missionEyebrow": "Our mission",
+    "missionBody": "To empower young people in Azerbaijan through non-formal education, intercultural dialogue and meaningful participation, equipping them with the knowledge, confidence and skills to become active, responsible and open-minded members of society.",
+    "visionEyebrow": "Our vision",
+    "visionBody": "A generation of engaged young individuals who embrace diversity, think independently, collaborate across borders and contribute positively to their communities and the wider world.",
+    "objectivesTitle": "Our objectives",
+    "objectivesLead": "Through our educational activities and community initiatives, we aim to:",
+    "objectives": [
+      {
+        "body": "Promote active citizenship and meaningful youth participation in society."
+      },
+      {
+        "body": "Raise awareness of global political, economic, social and environmental issues."
+      },
+      {
+        "body": "Encourage independent thinking, constructive dialogue and informed decision-making."
+      },
+      {
+        "body": "Provide accessible opportunities for personal, academic and professional development."
+      },
+      {
+        "body": "Strengthen intercultural understanding and mutual respect among young people from different backgrounds."
+      },
+      {
+        "body": "Connect Azerbaijani youth with international educational and volunteering opportunities."
+      },
+      {
+        "body": "Foster a culture of youth leadership, responsibility and collaboration."
+      },
+      {
+        "body": "Develop cooperation with educational institutions, youth organisations and other partners."
+      }
+    ],
     "valuesEyebrow": "What we hold to",
-    "valuesTitle": "Four commitments",
+    "valuesTitle": "Our values",
     "values": [
       {
-        "title": "Non-partisan",
-        "body": "No party affiliation, no political mandate, no house position on the topics we debate."
+        "title": "Inclusion and Diversity",
+        "body": "We value different identities, experiences and perspectives, striving to create an environment where every individual feels respected and heard."
       },
       {
-        "title": "Youth-run",
-        "body": "Planned, chaired and delivered by young volunteers, with adults in support rather than in charge."
+        "title": "Open Dialogue",
+        "body": "We encourage the free and respectful exchange of ideas, recognising that meaningful learning begins with listening to others."
       },
       {
-        "title": "Open beyond Baku",
-        "body": "Ability is spread evenly across the country and opportunity is not. Outreach sessions exist to narrow that gap."
+        "title": "Learning and Growth",
+        "body": "We believe that education extends beyond the classroom and that every experience offers an opportunity to develop."
       },
       {
-        "title": "Accountable",
-        "body": "An elected Executive Board, a Supervisory Board that checks it, and published accounts."
+        "title": "Collaboration",
+        "body": "We believe that working together across differences leads to stronger ideas, deeper understanding and shared progress."
+      },
+      {
+        "title": "Independence and Non-partisanship",
+        "body": "We encourage participants to form their own opinions without promoting any political party or predetermined political position."
+      },
+      {
+        "title": "Youth Empowerment",
+        "body": "We trust young people to take initiative, assume responsibility and play an active role in shaping their futures."
       }
     ],
     "glance": [
@@ -41,10 +88,49 @@
         "label": "Run by volunteers"
       }
     ],
+    "structureEyebrow": "Our organisational structure",
+    "structureTitle": "How we are organised",
+    "structureBody1": "EYP Azerbaijan is built upon the initiative, commitment and collaboration of its volunteers. Our organisational structure enables young people to actively participate in decision-making, manage projects and contribute to the long-term development of the organisation.",
+    "structureBody2": "Through the work of the Executive Board, departments and wider volunteer community, EYP Azerbaijan coordinates educational activities, develops partnerships, supports its members and maintains its connection with the international EYP network.",
+    "structureExecTitle": "The Executive Board",
+    "structureExecBody1": "The Executive Board oversees the strategic direction, organisational development and ongoing operations of EYP Azerbaijan.",
+    "structureExecBody2": "Each Board member is responsible for a specific portfolio and works collaboratively with other Board members and volunteers to ensure the effective implementation of the organisation's activities and objectives.",
+    "structureExecBody3": "By entrusting young people with leadership responsibilities, EYP Azerbaijan creates opportunities for practical experience in organisational management, decision-making and teamwork.",
     "boardEyebrow": "The people",
     "boardTitle": "Who runs EYP Azerbaijan",
     "boardBody": "Two elected bodies, both made up of volunteers. You can write to either of them directly.",
     "boardFullPage": "Full page",
+    "departmentsTitle": "Our departments and portfolios",
+    "departments": [
+      {
+        "title": "National Coordination",
+        "body": "Coordinates national activities and supports the planning, implementation and development of EYP Azerbaijan's educational events and projects."
+      },
+      {
+        "title": "Human Resources",
+        "body": "Supports the recruitment and integration of members and volunteers, fosters their development and contributes to a positive organisational environment."
+      },
+      {
+        "title": "Outreach & Inclusion",
+        "body": "Works to expand access to EYP opportunities in rural areas of Azerbaijan, engage new communities and promote diversity and inclusion across the organisation's activities."
+      },
+      {
+        "title": "Fundraising & Cooperations",
+        "body": "Builds relationships with partners and sponsors, identifies funding opportunities and supports the sustainable development of the organisation."
+      },
+      {
+        "title": "Public Relations",
+        "body": "Manages the organisation's public image, external communications, social media presence and dissemination of information."
+      },
+      {
+        "title": "International Relations",
+        "body": "Maintains connections with the wider EYP network and facilitates international participation and cooperation opportunities for members."
+      },
+      {
+        "title": "Members Coordination",
+        "body": "Strengthens communication within the member community, encourages continued engagement and supports members throughout their EYP journeys."
+      }
+    ],
     "historyEyebrow": "History",
     "historyTitle": "EYP Azerbaijan so far",
     "milestones": [
@@ -75,10 +161,28 @@
       }
     ],
     "networkEyebrow": "The wider network",
-    "networkTitle": "Where we sit",
-    "networkBody1": "The European Youth Parliament is active in around 40 countries. Each National Committee is an independent organisation responsible for its own finances, programme and volunteers, operating under shared network standards.",
-    "networkBody2": "The network is supported by the Schwarzkopf Foundation, which hosts the International Office in Berlin. Membership is what allows our delegates to apply to sessions hosted by other National Committees, and what brings delegates from abroad to ours.",
-    "networkCta": "EYP International",
+    "networkTitle": "The international EYP network",
+    "networkBody1": "The European Youth Parliament operates through a network of national organisations and international governance bodies that work together to maintain its educational mission and support the development of the programme.",
+    "networkBody2": "Membership is what allows our delegates to apply to sessions hosted by other National Committees, and what brings delegates from abroad to ours.",
+    "networkBodies": [
+      {
+        "title": "National Committees (NCs)",
+        "body": "National Committees are the organisations responsible for implementing EYP activities within their respective countries. They organise educational events, manage national volunteer communities, support participants and facilitate international opportunities. EYP Azerbaijan represents Azerbaijan within this international network."
+      },
+      {
+        "title": "Governing Body (GB)",
+        "body": "The Governing Body is the international leadership body of the European Youth Parliament. It guides the strategic development of the network, contributes to its policies and oversees key international activities, including International Sessions. Working with National Committees and other members of the network, it contributes to maintaining the quality, sustainability and safety of EYP activities."
+      },
+      {
+        "title": "Board of National Committees (BNC)",
+        "body": "The Board of National Committees brings together representatives of National Committees from across the network. It enables national organisations to participate in international decision-making, exchange knowledge and contribute to the development of EYP policies and strategies."
+      },
+      {
+        "title": "International Office (IO)",
+        "body": "Based in Berlin and hosted by the Schwarzkopf Foundation Young Europe, the International Office provides administrative, organisational and strategic support to the EYP network. It works closely with international governance bodies and National Committees to facilitate cooperation and ensure the continuity and development of the programme."
+      }
+    ],
+    "networkCta": "Discover the International Network (eyp.org)",
     "governanceEyebrow": "Governance",
     "governanceTitle": "How decisions get made",
     "governanceBody": "Members elect the Executive Board, which runs the organisation day to day. The Supervisory Board checks its work and reports back to the membership. Statutes and annual reports are published so that both can be held to them.",
@@ -88,71 +192,157 @@
   "az": {
     "title": "Haqqımızda",
     "lead": "Könüllü təşkilat, idarəetmə strukturu və hər ikisini işlək saxlayan insanlar.",
-    "missionEyebrow": "Missiya",
-    "missionTitle": "Mübahisə etməyi — və dinləməyi öyrənmək",
-    "missionBody1": "EYP Azerbaijan 14–28 yaş arası insanlara Avropa və beynəlxalq məsələləri müzakirə etmək üçün strukturlaşdırılmış məkan verir — komitə işi, yazılı qətnamələr, açıq debat və səsvermə vasitəsilə.",
-    "missionBody2": "Biz təbliğat qrupu deyilik və müzakirə etdiyimiz mövzularda heç bir tərəfi tutmuruq. Təklif etdiyimiz format sizi mövqeyinizi araşdırmağa, ona qarşı ən güclü etirazı dinləməyə və nə düşündüyünüzü açıq şəkildə bəyan etməyə məcbur edir.",
-    "missionBody3": "Keçirdiyimiz hər şey könüllülər tərəfindən təşkil olunur və onların çoxu deleqatlardan cəmi bir neçə yaş böyükdür. Bu, xərcə qənaət üsulu deyil. Məhz buna görə on altı yaşlı bir gənc üçün otaq qorxulu görünmür.",
+    "eypEyebrow": "Haqqımızda",
+    "eypTitle": "Avropa Gənclər Parlamenti (AGP) haqqında",
+    "eypBody1": "Avropa Gənclər Parlamenti (AGP) Avropanın 40-dan artıq ölkəsindən olan gəncləri bir araya gətirən, onlar arasında açıq fikir mübadiləsini və mədəniyyətlərarası dialoqu təşviq edən müstəqil qeyri-formal təhsil proqramıdır. AGP heç bir siyasi partiyaya bağlı deyil.",
+    "eypBody2": "1987-ci ildə təsis olunduğu gündən etibarən Avropa Gənclər Parlamenti müxtəlif ölkələrdən olan gənclərə dövrümüzün aktual sosial, iqtisadi, siyasi və ekoloji problemlərini birgə müzakirə etmək və onların həllinə dair təkliflər irəli sürmək imkanı yaratmışdır.",
+    "eypBody3": "Parlament debatlarında, birgə layihələrdə və könüllülərin təşkil etdikləri maarifləndirici tədbirlərdə iştirak edən gənclər müzakirə olunan məsələlərə dair öz mövqelərini formalaşdırır, fərqli fikirlərə hörmətlə yanaşmağı öyrənir və ictimai həyatda fəal iştirak üçün zəruri bacarıqlara yiyələnirlər.",
+    "eypBody4": "AGP-nin beynəlxalq şəbəkəsi “Schwarzkopf Foundation Young Europe” fondunun himayəsi altında fəaliyyət göstərir.",
+    "aboutTitle": "AGP Azərbaycan haqqında",
+    "aboutBody1": "“Avropa Gənclər Parlamenti – Azərbaycan” İctimai Birliyi isə 2011-ci ildə təsis olunmuşdur. Həmin ildən etibarən birlik Avropa Gənclər Parlamentinin Azərbaycandakı Milli Komitəsi kimi fəaliyyət göstərir.",
+    "aboutBody2": "AGP Azərbaycanın əsas məqsədi gənclərin ölkə daxilində və xaricdə təhsil imkanlarını genişləndirmək, onları cəmiyyəti düşündürən məsələlərə tənqidi yanaşmağa və öz mövqelərini inamla ifadə etməyə təşviq etməkdir.",
+    "aboutBody3": "Birliyimizin təşkil etdiyi milli konfranslar, beynəlxalq tədbirlər, məktəb və universitet sessiyaları, təlim proqramları, eləcə də bölgələrdə keçirdiyimiz əhatələndirmə sessiyaları müxtəlif sosial və mədəni mühitlərdən olan gəncləri bir araya gətirir. İştirakçılar burada məktəb və universitetlərdə əldə etdikləri bilikləri təcrübədə tətbiq etmək və yeni bacarıqlara yiyələnmək imkanı qazanırlar.",
+    "aboutBody4": "Birliyimizin fəaliyyəti könüllülük prinsipinə əsaslanır. Gənclərimiz həm təhsil imkanlarından yararlanır, həm də öz həmyaşıdları üçün belə imkanlar yaradırlar. Onlar layihələrə rəhbərlik edir, tədbirlər təşkil edir və qazandıqları təcrübəni yeni iştirakçılarla bölüşürlər.",
+    "aboutBody5": "Beynəlxalq AGP şəbəkəsi ilə sıx əməkdaşlığımız bir tərəfdən ölkəmizdə keçirilən müzakirələrdə müxtəlif baxışların təmsil olunmasına, digər tərəfdən isə Azərbaycan gənclərinin beynəlxalq müstəvidə söz sahibi olmasına və birgə təşəbbüslərdə iştirakına şərait yaradır.",
+    "missionEyebrow": "Missiyamız",
+    "missionBody": "Missiyamız qeyri-formal təhsil və mədəniyyətlərarası dialoq vasitəsilə Azərbaycan gənclərinin bilik və bacarıqlarını inkişaf etdirmək, özlərinə inamını artırmaq və ictimai həyatda fəal iştirakına şərait yaratmaqdır. Bu yolla gənclərin məsuliyyətli və fərqli fikirlərə açıq vətəndaşlar kimi yetişməsinə töhfə verməyə çalışırıq.",
+    "visionEyebrow": "Gələcəyə baxışımız",
+    "visionBody": "Biz gələcəyimizi geniş dünyagörüşünə malik, müstəqil düşünən, mədəni müxtəlifliyə hörmətlə yanaşan və digər ölkələrdən olan həmyaşıdları ilə əməkdaşlıq edərək həm ölkəmizin, həm də dünyanın inkişafına töhfə verən gənclərlə bağlayırıq.",
+    "objectivesTitle": "Məqsədlərimiz",
+    "objectivesLead": "Təhsil və maarifləndirmə sahəsində əsas məqsədlərimiz aşağıdakılardır.",
+    "objectives": [
+      {
+        "body": "Fəal vətəndaşlığı təşviq etmək, gənclərin ictimai həyatda iştirakını genişləndirmək."
+      },
+      {
+        "body": "Gəncləri dünyada baş verən ictimai-siyasi və iqtisadi proseslər, eləcə də qlobal ekoloji problemlər barədə məlumatlandırmaq."
+      },
+      {
+        "body": "Gəncləri müstəqil düşünməyə, konstruktiv dialoq aparmağa və əsaslandırılmış qərarlar qəbul etməyə təşviq etmək."
+      },
+      {
+        "body": "Şəxsi, akademik və peşəkar inkişaf imkanlarını bütün gənclər üçün əlçatan etmək."
+      },
+      {
+        "body": "Gənclər arasında mədəniyyətlərarası anlaşmanı və qarşılıqlı hörməti möhkəmləndirmək."
+      },
+      {
+        "body": "Gənclərin beynəlxalq təhsil və könüllülük proqramlarında iştirakına şərait yaratmaq."
+      },
+      {
+        "body": "Gənclərdə liderlik bacarıqlarını, məsuliyyət hissini və əməkdaşlıq mədəniyyətini inkişaf etdirmək."
+      },
+      {
+        "body": "Təhsil müəssisələri, gənclər təşkilatları və digər tərəfdaşlarla əməkdaşlığı genişləndirmək."
+      }
+    ],
     "valuesEyebrow": "Sadiq olduğumuz prinsiplər",
-    "valuesTitle": "Dörd öhdəlik",
+    "valuesTitle": "Dəyərlərimiz",
     "values": [
       {
-        "title": "Bitərəflik",
-        "body": "Partiya mənsubiyyəti yoxdur, siyasi mandat yoxdur, müzakirə etdiyimiz mövzularda rəsmi mövqeyimiz yoxdur."
+        "title": "İnklüzivlik və müxtəliflik",
+        "body": "Mənşəyindən, həyat təcrübəsindən və dünyagörüşündən asılı olmayaraq, hər bir gəncin fikrini sərbəst ifadə edə bildiyi və mövqeyinə hörmətlə yanaşıldığı bir mühit yaratmağa çalışırıq."
       },
       {
-        "title": "Gənclər tərəfindən idarə olunma",
-        "body": "Gənc könüllülər tərəfindən planlaşdırılır, idarə olunur və həyata keçirilir; böyüklər rəhbər deyil, dəstək rolundadır."
+        "title": "Açıq dialoq",
+        "body": "Fərqli mövqelərə hörmətlə yanaşmağı və qarşı tərəfi dinləməyi səmərəli fikir mübadiləsinin başlıca şərtləri hesab edirik."
       },
       {
-        "title": "Bakıdan kənara açıqlıq",
-        "body": "Bacarıq ölkə üzrə bərabər paylanıb, imkan isə yox. Autriç sessiyaları məhz bu fərqi azaltmaq üçündür."
+        "title": "Davamlı öyrənmə",
+        "body": "Təhsilin məktəb və universitetlə məhdudlaşmadığına, hər yeni təcrübənin gənclərin inkişafına töhfə verdiyinə inanırıq."
       },
       {
-        "title": "Hesabatlılıq",
-        "body": "Seçilmiş İcraiyyə İdarə Heyəti, onu yoxlayan Nəzarət Şurası və dərc olunan maliyyə hesabatları."
+        "title": "Əməkdaşlıq",
+        "body": "Müxtəlif baxışlara malik gənclərin birgə fəaliyyəti qarşılıqlı anlaşmaya, yeni ideyaların meydana gəlməsinə və ortaq məqsədlərə nail olunmasına zəmin yaradır."
+      },
+      {
+        "title": "Müstəqillik və siyasi bitərəflik",
+        "body": "İştirakçıların müzakirə olunan məsələlərə dair öz mövqelərini müstəqil şəkildə formalaşdırmalarına şərait yaradırıq. AGP heç bir siyasi partiyanı və ya konkret siyasi mövqeyi təbliğ etmir."
+      },
+      {
+        "title": "Gənclərin təşəbbüslərinin dəstəklənməsi",
+        "body": "Gənclərə etimad göstərir, onları təşəbbüs irəli sürməyə, məsuliyyət götürməyə və öz gələcəkləri ilə bağlı qərarların qəbulunda fəal iştirak etməyə təşviq edirik."
       }
     ],
     "glance": [
       {
         "value": "14–28",
-        "label": "Deleqatlarımızın yaş aralığı"
+        "label": "Nümayəndələrimizin yaş aralığı"
       },
       {
         "value": "~40",
-        "label": "EYP şəbəkəsindəki ölkələr"
+        "label": "AGP şəbəkəsindəki ölkələr"
       },
       {
         "value": "100%",
         "label": "Könüllülər tərəfindən idarə olunur"
       }
     ],
+    "structureEyebrow": "Təşkilatın strukturu",
+    "structureTitle": "AGP Azərbaycanın idarə olunması",
+    "structureBody1": "AGP Azərbaycanın fəaliyyəti könüllülərimizin təşəbbüsünə, əzmkarlığına və birgə əməyinə əsaslanır. Gənclər layihələrə rəhbərlik edir, birliyin idarə olunması ilə bağlı qərarların qəbulunda yaxından iştirak edir və bununla da təşkilatın uzunmüddətli inkişafına töhfə verirlər.",
+    "structureBody2": "İdarə Heyəti, müvafiq şöbələr və könüllülər birgə fəaliyyət göstərərək maarifləndirici tədbirlərimizi təşkil edir, üzvlərimizə dəstək verir, tərəfdaşlarımız və AGP-nin beynəlxalq şəbəkəsi ilə əlaqələrimizi genişləndirirlər.",
+    "structureExecTitle": "İdarə Heyəti",
+    "structureExecBody1": "İdarə Heyəti AGP Azərbaycanın strateji inkişaf istiqamətlərini müəyyənləşdirir, təşkilati məsələlərin həllinə və birliyin cari fəaliyyətinə nəzarət edir.",
+    "structureExecBody2": "İdarə Heyətinin hər bir üzvü müəyyən fəaliyyət istiqamətinə cavabdehdir. Üzvlər birliyin qarşıya qoyduğu məqsədlərə nail olmaq və layihələri uğurla həyata keçirmək üçün həm bir-biri ilə, həm də könüllülərlə sıx əməkdaşlıq edirlər.",
+    "structureExecBody3": "Gənclərin rəhbər vəzifələrə cəlb olunması onlara təşkilatın idarə edilməsi, qərarların qəbulu və komanda işi sahəsində praktiki təcrübə qazanmaq imkanı verir.",
     "boardEyebrow": "İnsanlar",
-    "boardTitle": "EYP Azerbaijan-ı kim idarə edir",
+    "boardTitle": "AGP Azərbaycanı kim idarə edir",
     "boardBody": "Hər ikisi könüllülərdən ibarət iki seçkili orqan. Onların hər birinə birbaşa yaza bilərsiniz.",
     "boardFullPage": "Tam səhifə",
+    "departmentsTitle": "Şöbələr və fəaliyyət istiqamətləri",
+    "departments": [
+      {
+        "title": "Milli koordinasiya",
+        "body": "Ölkə miqyasında fəaliyyətimizi əlaqələndirir, təhsil layihələrimizin hazırlanmasına, həyata keçirilməsinə və təkmilləşdirilməsinə dəstək göstərir."
+      },
+      {
+        "title": "İnsan resursları",
+        "body": "Üzvlərin və könüllülərin təşkilata cəlb olunmasına, kollektivə uyğunlaşmasına və inkişafına dəstək göstərir, birliyin daxilində sağlam iş mühitinin qorunmasına çalışır."
+      },
+      {
+        "title": "Əhatələndirmə və inklüzivlik",
+        "body": "Azərbaycanın müxtəlif bölgələrində, xüsusilə kənd yerlərində yaşayan gəncləri AGP-nin fəaliyyətinə cəlb edir, yerli icmalarla əlaqələr qurur və bütün gənclər üçün bərabər iştirak imkanlarının yaradılmasına çalışır."
+      },
+      {
+        "title": "Maliyyə vəsaitlərinin cəlbi və tərəfdaşlıq",
+        "body": "Tərəfdaşlar və sponsorlarla əməkdaşlıq əlaqələri qurur, birliyin davamlı inkişafı üçün zəruri maliyyə mənbələrini araşdırır."
+      },
+      {
+        "title": "İctimaiyyətlə əlaqələr",
+        "body": "Birliyin fəaliyyətini işıqlandırır, ictimaiyyətlə əlaqələri və rəsmi sosial media hesablarını idarə edir, təşkilatın nüfuzunun möhkəmlənməsinə töhfə verir."
+      },
+      {
+        "title": "Beynəlxalq əlaqələr",
+        "body": "AGP-nin beynəlxalq şəbəkəsi ilə əlaqələri inkişaf etdirir, üzvlərimizin beynəlxalq tədbirlərdə iştirakına və xarici tərəfdaşlarla əməkdaşlığına şərait yaradır."
+      },
+      {
+        "title": "Üzvlərlə iş",
+        "body": "Üzvlərimiz arasında əlaqələri möhkəmləndirir, onların birliyin fəaliyyətində mütəmadi iştirakını təşviq edir və üzvlük müddəti ərzində onlara dəstək göstərir."
+      }
+    ],
     "historyEyebrow": "Tarixçə",
-    "historyTitle": "EYP Azerbaijan bu günə qədər",
+    "historyTitle": "AGP Azərbaycan bu günə qədər",
     "milestones": [
       {
         "year": "2011",
         "title": "Tanınmış Milli Komitə",
-        "body": "EYP Azerbaijan Avropa Gənclər Parlamenti şəbəkəsinin tam tanınmış Milli Komitəsi oldu. O vaxtdan bəri ölkə üzrə sessiyalar, forumlar, təlim düşərgələri və autriç tədbirləri daxil olmaqla təxminən 80 tədbir təşkil edib."
+        "body": "AGP Azərbaycan Avropa Gənclər Parlamenti şəbəkəsinin tam tanınmış Milli Komitəsi oldu. O vaxtdan bəri ölkə üzrə sessiyalar, forumlar, təlim düşərgələri və əhatələndirmə tədbirləri daxil olmaqla təxminən 80 tədbir təşkil edib."
       },
       {
         "year": "2014",
         "title": "İlk beynəlxalq gənclər forumu",
-        "body": "EYP Azerbaijan-ın 1-ci Beynəlxalq Gənclər Forumu olan Ganja'14 Gəncədə keçirildi."
+        "body": "AGP Azərbaycanın 1-ci Beynəlxalq Gənclər Forumu olan Ganja'14 Gəncədə keçirildi."
       },
       {
         "year": "2018",
         "title": "Qarabağ Beynəlxalq Forumu",
-        "body": "EYP Azerbaijan-ın 3-cü Beynəlxalq Forumu olan GARABAGH'18 Bərdədə keçirildi."
+        "body": "AGP Azərbaycanın 3-cü Beynəlxalq Forumu olan GARABAGH'18 Bərdədə keçirildi."
       },
       {
         "year": "2020",
         "title": "İlk rəqəmsal sessiya",
-        "body": "EYP Azerbaijan-ın 1-ci Rəqəmsal Sessiyası olan RESTART onlayn formatda keçirildi."
+        "body": "AGP Azərbaycanın 1-ci Rəqəmsal Sessiyası olan RESTART onlayn formatda keçirildi."
       },
       {
         "year": "2023",
@@ -161,13 +351,31 @@
       }
     ],
     "networkEyebrow": "Geniş şəbəkə",
-    "networkTitle": "Şəbəkədəki yerimiz",
-    "networkBody1": "Avropa Gənclər Parlamenti təxminən 40 ölkədə fəaliyyət göstərir. Hər Milli Komitə öz maliyyəsinə, proqramına və könüllülərinə cavabdeh olan müstəqil təşkilatdır və ümumi şəbəkə standartları çərçivəsində işləyir.",
-    "networkBody2": "Şəbəkəni Berlində Beynəlxalq Ofisə ev sahibliyi edən Schwarzkopf Fondu dəstəkləyir. Bu üzvlük deleqatlarımıza digər Milli Komitələrin sessiyalarına müraciət etmək imkanı verir və xarici deleqatları bizim sessiyalarımıza gətirir.",
-    "networkCta": "EYP International",
+    "networkTitle": "AGP-nin beynəlxalq şəbəkəsi",
+    "networkBody1": "Avropa Gənclər Parlamentinin beynəlxalq şəbəkəsi müxtəlif ölkələrdə fəaliyyət göstərən milli təşkilatları və beynəlxalq idarəetmə orqanlarını özündə birləşdirir. Bu qurumlar AGP-nin təhsil sahəsində qarşıya qoyduğu məqsədlərin həyata keçirilməsi və proqramın inkişafı istiqamətində birgə fəaliyyət göstərirlər.",
+    "networkBody2": "Bu üzvlük nümayəndələrimizə digər Milli Komitələrin sessiyalarına müraciət etmək imkanı verir və xarici nümayəndələri bizim sessiyalarımıza gətirir.",
+    "networkBodies": [
+      {
+        "title": "Milli komitələr (NC)",
+        "body": "Milli komitələr təmsil etdikləri ölkələrdə AGP-nin fəaliyyətini təşkil edir, könüllülərin işini əlaqələndirir, maarifləndirici tədbirlər keçirir və gənclərin beynəlxalq proqramlarda iştirakına dəstək verirlər. Ölkəmizi bu şəbəkədə AGP Azərbaycan təmsil edir."
+      },
+      {
+        "title": "İdarəetmə Şurası (GB)",
+        "body": "İdarəetmə Şurası Avropa Gənclər Parlamentinin beynəlxalq səviyyədə fəaliyyətinə rəhbərlik edən orqandır. Şura şəbəkənin strateji inkişaf istiqamətlərini müəyyənləşdirir, fəaliyyət qaydalarının hazırlanmasında iştirak edir, beynəlxalq sessiyaların və digər mühüm tədbirlərin keçirilməsinə nəzarət edir. Milli komitələr və şəbəkənin digər üzvləri ilə birgə proqramların keyfiyyətinin, davamlılığının və iştirakçıların təhlükəsizliyinin təmin olunmasına çalışır."
+      },
+      {
+        "title": "Milli Komitələr Şurası (BNC)",
+        "body": "Milli Komitələr Şurası AGP şəbəkəsinə daxil olan milli komitələrin nümayəndələrini bir araya gətirir. Milli təşkilatlar Şura vasitəsilə təcrübə mübadiləsi aparır, beynəlxalq səviyyədə qərarların qəbulunda, AGP-nin fəaliyyət prinsiplərinin və strategiyasının hazırlanmasında iştirak edirlər."
+      },
+      {
+        "title": "Beynəlxalq Ofis (IO)",
+        "body": "Berlində “Schwarzkopf Foundation Young Europe” fondunun nəzdində fəaliyyət göstərən Beynəlxalq Ofis AGP şəbəkəsinə inzibati, təşkilati və strateji dəstək göstərir. Ofis proqramın davamlı inkişafını təmin etmək məqsədilə milli komitələr və beynəlxalq idarəetmə orqanları ilə sıx əlaqə saxlayır, onların birgə fəaliyyətini əlaqələndirir."
+      }
+    ],
+    "networkCta": "Beynəlxalq şəbəkə haqqında (eyp.org)",
     "governanceEyebrow": "İdarəetmə",
     "governanceTitle": "Qərarlar necə qəbul olunur",
-    "governanceBody": "Üzvlər təşkilatı gündəlik idarə edən İcraiyyə İdarə Heyətini seçir. Nəzarət Şurası onun işini yoxlayır və üzvlərə hesabat verir. Nizamnamə və illik hesabatlar dərc olunur ki, hər ikisi onlara uyğun hərəkət etməyə görə məsuliyyət daşısın.",
+    "governanceBody": "Üzvlər təşkilatı gündəlik idarə edən İdarə Heyətini seçir. Nəzarət Şurası onun işini yoxlayır və üzvlərə hesabat verir. Nizamnamə və illik hesabatlar dərc olunur ki, hər ikisi onlara uyğun hərəkət etməyə görə məsuliyyət daşısın.",
     "documentsTitle": "Sənədlər",
     "documentsBody": "Nizamnamə, illik hesabatlar və maliyyə icmalları burada PDF şəklində dərc olunacaq."
   }

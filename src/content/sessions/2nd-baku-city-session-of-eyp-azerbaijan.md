@@ -7,11 +7,11 @@ startDate: "2026-12-24"
 endDate: "2026-12-27"
 status: announced
 outreach: false
-titleAz: EYP Azerbaijan-ın 2-ci Bakı Şəhər Sessiyası
+titleAz: AGP Azərbaycanın 2-ci Bakı Şəhər Sessiyası
 themeAz: Keçmişimizdə köklənmişik. Bu gün birləşmişik
-summaryAz: EYP Azerbaijan-ın 2-ci Bakı Şəhər Sessiyası 24–27 dekabr 2026-cı ildə gəncləri bir araya gətirərək müasir Avropa problemlərini müzakirə edəcək.
+summaryAz: AGP Azərbaycanın 2-ci Bakı Şəhər Sessiyası 24–27 dekabr 2026-cı ildə gəncləri bir araya gətirərək müasir Avropa problemlərini müzakirə edəcək.
 bodyAz: |-
-  “Keçmişimizdə köklənmişik. Bu gün birləşmişik” şüarı ilə EYP Azerbaijan-ın 2-ci Bakı Şəhər Sessiyası 24–27 dekabr 2026-cı ildə keçiriləcək. Sessiya gəncləri fikir mübadiləsi etmək, bacarıqlarını inkişaf etdirmək və müasir Avropa problemlərini müzakirə etmək üçün bir araya gətirməyi hədəfləyir.
+  “Keçmişimizdə köklənmişik. Bu gün birləşmişik” şüarı ilə AGP Azərbaycanın 2-ci Bakı Şəhər Sessiyası 24–27 dekabr 2026-cı ildə keçiriləcək. Sessiya gəncləri fikir mübadiləsi etmək, bacarıqlarını inkişaf etdirmək və müasir Avropa problemlərini müzakirə etmək üçün bir araya gətirməyi hədəfləyir.
 
   Keçmişin dərslərini bu günün imkanları ilə əlaqələndirməklə sessiya əməkdaşlığı, qarşılıqlı anlaşmanı və gələcəyin formalaşdırılmasına dair ortaq məsuliyyət hissini təşviq etməyə çalışacaq.
 venueAz: Bakı

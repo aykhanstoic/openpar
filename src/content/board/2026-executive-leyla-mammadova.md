@@ -1,6 +1,7 @@
 ---
 name: "Leyla Mammadova"
 role: "Board Member on Fundraising & Cooperations"
+roleAz: "İdarə Heyətinin üzvü, maliyyə vəsaitlərinin cəlbi və tərəfdaşlıq"
 group: executive
 order: 5
 term: "2026–2027"

@@ -21,7 +21,7 @@ import legalPage from "../data/pages/legal.json";
  * site quietly rotting behind the English one.
  *
  * NEEDS NATIVE REVIEW before launch. The translation is complete and
- * idiomatic, but EYP-specific vocabulary (Ümumi Yığıncaq, qətnamə, komanda
+ * idiomatic, but EYP-specific vocabulary (Baş Assambleya, qətnamə, komanda
  * qurma) should be checked against the terminology the committee already
  * uses with schools, so the website and the participant packs agree.
  */

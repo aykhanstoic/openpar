@@ -1,6 +1,7 @@
 ---
 name: "Jerennil Soylu"
 role: "Board Member on Human Resources"
+roleAz: "İdarə Heyətinin üzvü, insan resursları"
 group: executive
 order: 3
 term: "2026–2027"

@@ -2,10 +2,10 @@
 title: "BASES: 2nd International Summer Training Camp of EYP Azerbaijan"
 theme: "Summer training camp of EYP Azerbaijan in Quba"
 summary: "The 2nd International Summer Training Camp of EYP Azerbaijan was held in Quba on 15-19 August 2018 to build training skills among alumni and EYPers from across Europe."
-titleAz: "BASES: EYP Azerbaijan-ın 2-ci Beynəlxalq Yay Təlim Düşərgəsi"
-themeAz: "EYP Azerbaijan-ın Qubada keçirilən yay təlim düşərgəsi"
-summaryAz: "EYP Azerbaijan-ın 2-ci Beynəlxalq Yay Təlim Düşərgəsi 15–19 avqust 2018 tarixlərində Qubada, məzunlar və Avropanın hər yerindən EYP üzvləri arasında təlim bacarıqlarını inkişaf etdirmək məqsədilə keçirildi."
-bodyAz: "EYP Azerbaijan-ın 2-ci Yay Təlim Düşərgəsi 15–19 avqust 2018 tarixlərində Qubada keçirildi. Bu, EYP Azerbaijan-da təlim mədəniyyətini inkişaf etdirmək təşəbbüsü idi və EYP Azerbaijan-ın fəal məzunlarını və Avropanın hər yerindən EYP üzvlərini bir araya gətirmək məqsədi daşıyırdı.\n\nDüşərgə EYP üzvlərinin EYP tədbirlərində iştirak üçün lazım olan bacarıqlarını üç sahədə gücləndirməyi qarşıya məqsəd qoymuşdu: sədrlik, təşkilatçılıq və media. O, məzunların inkişafı və potensialın gücləndirilməsi tədbiri kimi nəzərdə tutulmuşdu, Azərbaycanda və xaricdə keçirilən EYP tədbirlərində daha ixtisaslı rəsmi şəxslərin yetişməsinə xidmət edirdi və həm təcrübəli iştirakçılar, həm də EYP təcrübəsi az olanlar üçün açıq idi."
+titleAz: "BASES: AGP Azərbaycanın 2-ci Beynəlxalq Yay Təlim Düşərgəsi"
+themeAz: "AGP Azərbaycanın Qubada keçirilən yay təlim düşərgəsi"
+summaryAz: "AGP Azərbaycanın 2-ci Beynəlxalq Yay Təlim Düşərgəsi 15–19 avqust 2018 tarixlərində Qubada, məzunlar və Avropanın hər yerindən AGP üzvləri arasında təlim bacarıqlarını inkişaf etdirmək məqsədilə keçirildi."
+bodyAz: "AGP Azərbaycanın 2-ci Yay Təlim Düşərgəsi 15–19 avqust 2018 tarixlərində Qubada keçirildi. Bu, AGP Azərbaycanda təlim mədəniyyətini inkişaf etdirmək təşəbbüsü idi və AGP Azərbaycanın fəal məzunlarını və Avropanın hər yerindən AGP üzvlərini bir araya gətirmək məqsədi daşıyırdı.\n\nDüşərgə AGP üzvlərinin AGP tədbirlərində iştirak üçün lazım olan bacarıqlarını üç sahədə gücləndirməyi qarşıya məqsəd qoymuşdu: sədrlik, təşkilatçılıq və media. O, məzunların inkişafı və potensialın gücləndirilməsi tədbiri kimi nəzərdə tutulmuşdu, Azərbaycanda və xaricdə keçirilən AGP tədbirlərində daha ixtisaslı rəsmi şəxslərin yetişməsinə xidmət edirdi və həm təcrübəli iştirakçılar, həm də AGP təcrübəsi az olanlar üçün açıq idi."
 venue: "Quba"
 startDate: 2018-08-15
 endDate: 2018-08-19
