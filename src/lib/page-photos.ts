@@ -1,6 +1,7 @@
 /**
  * Photo spots on the content pages. A spot stays off the page until its first
- * photo is uploaded in /admin/photos.
+ * photo is uploaded in /admin/photos, except home-hero, which shows a
+ * placeholder until then.
  *
  * Data: src/data/photos.json, `{ "<spot>": [ { "file": "pages/x.jpg",
  * "alt": { "en": "...", "az": "..." } } | null, ... ] }`. Files live in
@@ -17,6 +18,7 @@ export interface PhotoSpot {
 }
 
 export const PHOTO_SPOTS: PhotoSpot[] = [
+  { id: "home-hero", label: "Home page — main photo", description: "The large photo next to the headline at the top of the home page.", count: 1, path: "" },
   { id: "home-gallery", label: "Home page — gallery", description: "The four photos under \"What a session looks like\".", count: 4, path: "" },
   { id: "about-mission", label: "About us — mission", description: "The photo next to the mission text.", count: 1, path: "about" },
   { id: "participate-row", label: "Get involved — photo row", description: "The row of photos under the five steps (the third is hidden on phones).", count: 3, path: "participate" },

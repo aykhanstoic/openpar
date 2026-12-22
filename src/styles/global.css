@@ -268,19 +268,6 @@
     box-shadow: var(--shadow-lift);
   }
 
-  /* --- Session emblems ---------------------------------------------------
-     Drawn by the sessions' own teams, most on white and in every ratio, so
-     each sits whole on a white square. */
-  .emblem-link {
-    display: block;
-    background: #fff;
-    padding: 8%;
-    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .emblem-link:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
-  }
-
   /* --- Badges ---------------------------------------------------------- */
   .badge {
     display: inline-flex;

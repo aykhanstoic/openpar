@@ -1,6 +1,5 @@
 ---
 import { getCollection, getEntry } from "astro:content";
-import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import SessionCard from "../../components/SessionCard.astro";
 import NewsCard from "../../components/NewsCard.astro";
@@ -19,26 +18,6 @@ const t = useTranslations(locale);
 /* Next session = the soonest one that has not finished yet, open calls first. */
 const sessions = await getCollection("sessions");
 const nextSession = upcomingSessions(sessions, locale)[0];
-
-/* The hero's emblems, picked to look good together. One that is unpublished
-   or loses its image simply drops out. */
-const emblems = [
-  "baku-the-13th-outreach-session",
-  "lankaran-the-12th-outreach-session-of-eyp-azerbaijan",
-  "11th-national-selection-conference-of-eyp-azerbaijan",
-  "10th-university-session-of-eyp-azerbaijan",
-  "6th-summer-training-camp-of-eyp-azerbaijan",
-  "10th-national-selection-conference-of-eyp-azerbaijan",
-  "sabirabad-8th-outreach-session-of-eyp-azerbaijan",
-  "8th-university-session-of-eyp-azerbaijan",
-  "tovuz-7th-outreach-weekend-of-eyp-azerbaijan",
-  "shamkir-6th-outreach-weekend-of-eyp-azerbaijan",
-  "theia-7th-university-selection-session-of-eyp-azerbaijan",
-  "5th-summer-training-camp-of-eyp-azerbaijan",
-].flatMap((id) => {
-  const d = sessions.find((s) => s.id === id)?.data;
-  return d?.cover && !d.draft && showsIn(d, locale) ? [{ id, cover: d.cover, title: sessionText(d, locale).title }] : [];
-});
 
 const galleryPhotos = filledSlots(photos as PhotosFile, "home-gallery");
 
@@ -63,7 +42,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
 
 <Base locale={locale} title={t.nav.home} bareTitle>
   <!-- ================================================================ hero -->
-  <!-- The headline beside the emblems our own members drew for their sessions. -->
+  <!-- The headline beside one photo, uploaded in /admin/photos. -->
   <section class="overflow-hidden bg-sky">
     <div class="wrap grid gap-12 pb-14 pt-10 lg:grid-cols-[1fr_1.12fr] lg:items-center lg:gap-14 lg:pb-20 lg:pt-12">
       <div>
@@ -85,20 +64,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
         </div>
       </div>
 
-      <div class="flex items-center gap-8">
-        <Buta class="pointer-events-none hidden w-[170px] shrink-0 rotate-[62deg] text-buta-light xl:block" stroke={1.8} />
-        <ul class="grid flex-1 grid-cols-4 gap-2 sm:gap-3">
-          {
-            emblems.map(({ id, cover, title }) => (
-              <li>
-                <a href={localePath(locale, `sessions/${id}`)} class="emblem-link">
-                  <Image src={cover} alt={title} widths={[160, 320]} sizes="(min-width: 1024px) 140px, 23vw" loading="eager" class="aspect-square w-full object-contain" />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+      <PagePhoto spot="home-hero" index={0} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 50vw, 100vw" eager />
     </div>
   </section>
 

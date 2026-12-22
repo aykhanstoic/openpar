@@ -18,9 +18,11 @@ interface Props {
   /** Aspect ratio and layout classes, e.g. "aspect-[4/3]". */
   class?: string;
   sizes?: string;
+  /** Load straight away: for a photo at the top of a page. */
+  eager?: boolean;
 }
 
-const { spot, index, locale, class: className, sizes = "(min-width: 1024px) 25vw, 50vw" } = Astro.props;
+const { spot, index, locale, class: className, sizes = "(min-width: 1024px) 25vw, 50vw", eager = false } = Astro.props;
 const t = useTranslations(locale);
 
 const files = import.meta.glob<ImageMetadata>("../assets/uploads/pages/*.{jpg,png}", { eager: true, import: "default" });
@@ -36,6 +38,8 @@ if (entry && !image) console.warn(`[photos] ${spot}[${index}] points at a missin
       alt={entry.alt[locale]}
       widths={[480, 800, 1200]}
       sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
       class:list={["w-full rounded-card object-cover", className]}
     />
   ) : (

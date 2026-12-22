@@ -69,7 +69,8 @@ Members log in at `/admin` with one shared password (no GitHub account) and can 
   photo (sessions, news), a portrait (board) or a logo (partners).
 - **Page photos** (`/admin/photos`): the photo spots on Home, About us and Get involved
   (`src/lib/page-photos.ts`, data in `src/data/photos.json`). Each needs a description in both
-  languages (the alt text). A spot without a photo shows the dashed placeholder.
+  languages (the alt text). The home page's main photo
+  shows a dashed placeholder until one is uploaded; the other spots stay hidden.
 
 Photos: the browser shrinks big ones before sending (`public/admin-photos.js`; Vercel caps a
 request at 4.5 MB), then the server re-encodes every upload with sharp (`src/lib/admin/images.ts`):
