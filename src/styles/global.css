@@ -32,7 +32,7 @@
 
   /* Buta motif pairings (EYP abstract-buta guide): tonal indigo on light
      backgrounds, ice blue on dark. Decoration only. */
-  --color-buta-light: #3B408E;
+  --color-buta-light: #7585C2;
   --color-buta-dark:  #B6DDF2;
 
   /* Legacy token names — aliases into the new palette. */
