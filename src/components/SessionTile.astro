@@ -20,12 +20,12 @@ const href = localePath(locale, `sessions/${session.id}`);
 
 <article class="group relative">
   {/* Decorative: the title right below says what the session is. */}
-  <div class="grid aspect-square place-items-center bg-white p-[8%]">
+  <div class="bg-white p-[8%]">
     {
       d.cover ? (
-        <Image src={d.cover} alt="" widths={[240, 480]} sizes="(min-width: 1024px) 200px, 45vw" class="h-full w-full object-contain" />
+        <Image src={d.cover} alt="" widths={[240, 480]} sizes="(min-width: 1024px) 200px, 45vw" class="aspect-square w-full object-contain" />
       ) : (
-        <img src="/logo.png" alt="" width="542" height="412" loading="lazy" class="h-auto w-4/5" />
+        <img src="/logo.png" alt="" width="542" height="412" loading="lazy" class="aspect-square w-full object-contain p-[8%]" />
       )
     }
   </div>
