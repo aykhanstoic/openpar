@@ -7,23 +7,15 @@ import PagePhoto from "../../components/PagePhoto.astro";
 import Buta from "../../components/Buta.astro";
 import HeroStars from "../../components/HeroStars.astro";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
-import { currentStatus, hasEnded, sessionText, showsIn } from "../../lib/sessions";
+import { sessionText, showsIn, upcomingSessions } from "../../lib/sessions";
 
 export { getStaticPaths } from "../../i18n/paths";
 
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 
-/* Next session = the soonest one that has not finished yet, open calls first
-   so an open call is never buried under a merely-announced later session. */
-const now = new Date();
-const upcoming = (await getCollection("sessions", ({ data }) => !data.draft && showsIn(data, locale) && !hasEnded(data, now)))
-  .sort((a, b) => {
-    const openA = currentStatus(a.data, now) === "call-open" ? 0 : 1;
-    const openB = currentStatus(b.data, now) === "call-open" ? 0 : 1;
-    return openA - openB || a.data.startDate.valueOf() - b.data.startDate.valueOf();
-  });
-const nextSession = upcoming[0];
+/* Next session = the soonest one that has not finished yet, open calls first. */
+const nextSession = upcomingSessions(await getCollection("sessions"), locale)[0];
 
 const posts = (await getCollection("news", ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())

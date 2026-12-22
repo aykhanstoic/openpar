@@ -50,3 +50,11 @@ export function sessionText(d: SessionData, locale: Locale) {
 export function azBody(d: SessionData, locale: Locale): string | undefined {
   return locale === "az" && d.bodyAz?.trim() ? d.bodyAz : undefined;
 }
+
+/** Sessions still to come (or running) on `locale`'s pages: open calls first, so an open call is never buried under a merely announced later session, then by date. */
+export function upcomingSessions<T extends { data: SessionData }>(all: T[], locale: Locale, now: Date = new Date()): T[] {
+  const openFirst = (s: T) => (currentStatus(s.data, now) === "call-open" ? 0 : 1);
+  return all
+    .filter(({ data }) => !data.draft && showsIn(data, locale) && !hasEnded(data, now))
+    .sort((a, b) => openFirst(a) - openFirst(b) || a.data.startDate.valueOf() - b.data.startDate.valueOf());
+}
