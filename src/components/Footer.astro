@@ -7,7 +7,6 @@ import {
   localePath,
   type Locale,
 } from "../i18n/ui";
-import Buta from "./Buta.astro";
 import sitePage from "../data/pages/site.json";
 
 interface Props {
@@ -24,11 +23,7 @@ const partners = (await getCollection("partners")).sort(
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative isolate mt-auto overflow-hidden bg-deep text-white/80">
-  <Buta
-    class="pointer-events-none absolute -bottom-24 -right-16 -z-10 h-[420px] w-auto text-buta-dark/30"
-    stroke={1.8}
-  />
+<footer class="mt-auto bg-deep text-white/80">
   <!-- Newsletter -->
   <section class="border-b border-white/15">
     <div class="wrap section-sm grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">

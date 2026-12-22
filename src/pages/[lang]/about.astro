@@ -180,14 +180,14 @@ const sectionLinks = [
         <h2 class="mt-3 text-h2">{a.structureTitle}</h2>
       </div>
 
-      <div class="mt-6 grid gap-5 lg:grid-cols-2">
-        <div class="card p-6">
+      <div class="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
+        <div>
           <p class="text-[0.98rem] leading-relaxed">{a.structureBody1}</p>
           <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.structureBody2}</p>
         </div>
-        <div class="card p-6">
+        <div>
           <h3 class="font-display text-[1.35rem] font-bold">{a.structureExecTitle}</h3>
-          <p class="mt-4 text-[0.98rem] leading-relaxed">{a.structureExecBody1}</p>
+          <p class="mt-3 text-[0.98rem] leading-relaxed">{a.structureExecBody1}</p>
           <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.structureExecBody2}</p>
           <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.structureExecBody3}</p>
         </div>
@@ -225,13 +225,13 @@ const sectionLinks = [
   <!-- ======================================================= departments -->
   <section id="departments" class="about-sec border-t border-line bg-cream">
     <div class="wrap">
-      <h2 class="text-h2">{a.departmentsTitle}</h2>
-
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- The heading takes two of nine cells, so seven departments fill the grid. -->
+      <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 class="text-h2 sm:col-span-2">{a.departmentsTitle}</h2>
         {
           departments.map((d) => (
-            <div class="card border-t-2 border-t-sun p-5">
-              <h3 class="font-display text-[1.1rem] font-bold">{d.title}</h3>
+            <div class="border-t-2 border-deep pt-4">
+              <h3 class="font-display text-[1.2rem] font-bold">{d.title}</h3>
               <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-muted">{d.body}</p>
             </div>
           ))
@@ -283,10 +283,10 @@ const sectionLinks = [
         </a>
       </div>
 
-      <div class="grid content-start gap-4">
+      <div class="divide-y divide-line border-y border-line lg:self-start">
         {
           networkBodies.map((b) => (
-            <div class="card p-6">
+            <div class="py-5">
               <h3 class="font-display text-[1.2rem] font-bold">{b.title}</h3>
               <p class="mt-2 text-[0.96rem] leading-relaxed text-ink-muted">{b.body}</p>
             </div>
@@ -299,13 +299,12 @@ const sectionLinks = [
   <!-- ========================================================== governance -->
   <section class="about-sec">
     <div class="wrap">
-      <div class="card max-w-[72ch] p-6">
-        <h2 class="font-display text-[1.5rem] font-bold">{a.governanceTitle}</h2>
-        <p class="mt-4 text-[0.98rem] leading-relaxed text-ink-muted">{a.governanceBody}</p>
-
-        <div class="mt-5 border-t border-line pt-5">
-          <h3 class="font-display text-[1rem] font-bold">{a.documentsTitle}</h3>
-          <p class="mt-2 text-[0.92rem] leading-relaxed text-ink-muted">{a.documentsBody}</p>
+      <div class="grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
+        <h2 class="text-h2">{a.governanceTitle}</h2>
+        <div>
+          <p class="text-[1.05rem] leading-relaxed">{a.governanceBody}</p>
+          <h3 class="mt-6 font-display text-[1.2rem] font-bold">{a.documentsTitle}</h3>
+          <p class="mt-2 text-[0.98rem] leading-relaxed text-ink-muted">{a.documentsBody}</p>
         </div>
       </div>
     </div>

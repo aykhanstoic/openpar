@@ -51,16 +51,16 @@ const nots = t.whatIsEyp.nots;
 
   <!-- ============================================================== events -->
   <section id="events" class="section bg-cream">
-    <div class="wrap">
-      <h2 class="max-w-[56ch] text-h2">{t.whatIsEyp.eventsTitle}</h2>
+    <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-14">
+      <h2 class="text-h2 lg:sticky lg:top-32 lg:self-start">{t.whatIsEyp.eventsTitle}</h2>
 
-      <div class="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div class="divide-y divide-line border-y border-line">
         {
           t.whatIsEyp.events.map((event) => (
-            <article class="card p-6">
-              <h3 class="font-display text-[1.15rem] font-bold">{event.name}</h3>
-              <p class="mt-2.5 text-[0.92rem] leading-relaxed text-ink-muted">{event.body}</p>
-            </article>
+            <div class="grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-8">
+              <h3 class="font-display text-[1.15rem] font-bold leading-snug text-deep">{event.name}</h3>
+              <p class="text-[1rem] leading-relaxed text-ink-muted">{event.body}</p>
+            </div>
           ))
         }
       </div>
@@ -80,7 +80,7 @@ const nots = t.whatIsEyp.nots;
         </div>
       </div>
 
-      <div class="mt-20 max-w-[56ch]">
+      <div class="mt-16 max-w-[56ch]">
         <p class="eyebrow">{t.whatIsEyp.formatEyebrow}</p>
         <h2 class="mt-4 text-h2">{t.whatIsEyp.formatTitle}</h2>
         <p class="mt-4 text-[1rem] text-ink-muted">{t.whatIsEyp.formatNote}</p>
@@ -102,7 +102,7 @@ const nots = t.whatIsEyp.nots;
                 <span class="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-full border-2 border-deep bg-white font-display text-[1.5rem] font-bold text-deep">
                   {i + 1}
                 </span>
-                <span class="rounded-full bg-amber-050 px-3 py-1 font-display text-[0.68rem] font-bold uppercase tracking-[0.1em] text-amber-700">
+                <span class="bg-white pr-3 font-display text-[1rem] font-bold text-deep">
                   {phase.when}
                 </span>
               </div>
@@ -116,9 +116,9 @@ const nots = t.whatIsEyp.nots;
         }
       </ol>
 
-      <div class="mt-16 max-w-[68ch] border-l-[3px] border-amber pl-5">
-        <h3 class="font-display text-[1.15rem] font-bold">{t.whatIsEyp.beyondTitle}</h3>
-        <div class="mt-3 grid gap-3 text-[0.95rem] leading-relaxed text-ink-muted">
+      <div class="mt-14 grid gap-4 border-t border-line pt-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <h3 class="text-[1.6rem]">{t.whatIsEyp.beyondTitle}</h3>
+        <div class="grid gap-3 text-[0.95rem] leading-relaxed text-ink-muted">
           {lines(t.whatIsEyp.beyondBody).map((p) => <p>{p}</p>)}
         </div>
       </div>
@@ -212,14 +212,12 @@ const nots = t.whatIsEyp.nots;
         <p class="eyebrow">{t.whatIsEyp.notEyebrow}</p>
         <h2 class="mt-4 text-h2">{t.whatIsEyp.notTitle}</h2>
 
-        <ul class="mt-7 grid gap-5">
+        <ul class="mt-6 divide-y divide-line border-y border-line">
           {
             nots.map((item) => (
-              <li class="flex gap-4 border-l-[3px] border-amber pl-5">
-                <div>
-                  <h3 class="font-display text-[1.05rem] font-bold">{item.title}</h3>
-                  <p class="mt-1.5 text-[0.93rem] leading-relaxed text-ink-muted">{item.body}</p>
-                </div>
+              <li class="py-4">
+                <h3 class="font-display text-[1.1rem] font-bold">{item.title}</h3>
+                <p class="mt-1 text-[0.97rem] leading-relaxed text-ink-muted">{item.body}</p>
               </li>
             ))
           }

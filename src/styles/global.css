@@ -148,8 +148,8 @@
     padding-inline: clamp(1rem, 3.5vw, 2rem);
   }
 
-  /* The reference spaces modules ~100px apart. */
-  .section { padding-block: clamp(3rem, 7vw, 6rem); }
+  /* A step tighter than the reference's ~100px, so pages read as one piece. */
+  .section { padding-block: clamp(2.75rem, 5.2vw, 4.5rem); }
   .section-sm { padding-block: clamp(2rem, 4vw, 3rem); }
 
   /* --- Slanted band ------------------------------------------------------
