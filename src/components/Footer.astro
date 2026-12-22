@@ -32,8 +32,8 @@ const showNewsletter = false;
   <section class="border-b border-white/15">
     <div class="wrap section-sm grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
       <div>
-        <p class="eyebrow eyebrow-invert text-[1.4rem]">{t.footer.newsletterTitle}</p>
-        <p class="mt-3 max-w-[46ch] text-[1.05rem] text-white/80">
+        <p class="eyebrow eyebrow-invert text-h3">{t.footer.newsletterTitle}</p>
+        <p class="mt-3 max-w-[42ch] text-body text-white/80">
           {t.footer.newsletterBody}
         </p>
       </div>
@@ -47,21 +47,21 @@ const showNewsletter = false;
             type="email"
             required
             placeholder={t.footer.newsletterPlaceholder}
-            class="w-full border border-white/30 bg-white/10 px-4 py-3 text-[0.95rem] text-white placeholder:text-white/45 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/60"
+            class="w-full border border-white/30 bg-white/10 px-4 py-3 text-small text-white placeholder:text-white/45 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/60"
           />
           <button type="submit" class="btn btn-on-dark shrink-0">
             {t.footer.newsletterButton}
           </button>
         </div>
 
-        <label class="flex items-start gap-2.5 text-[0.8rem] text-white/65">
+        <label class="flex items-start gap-2 text-note text-white/65">
           <input type="checkbox" required class="mt-1 accent-white" />
           <span>{t.footer.newsletterConsent}</span>
         </label>
 
         {/* Double opt-in is a requirement from the plan, not a nicety. */}
-        <p class="text-[0.78rem] text-white/55">{t.footer.newsletterDoubleOptIn}</p>
-        <p data-form-status class="text-[0.82rem] font-semibold text-white" aria-live="polite"></p>
+        <p class="text-note text-white/55">{t.footer.newsletterDoubleOptIn}</p>
+        <p data-form-status class="text-note font-semibold text-white" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -71,12 +71,12 @@ const showNewsletter = false;
   {
     partners.length > 0 && (
       <section class="border-b border-white/15">
-        <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-5 py-7">
-          <span class="font-display text-[0.95rem] font-bold text-white/60">
+        <div class="wrap flex flex-wrap items-center gap-x-10 gap-y-4 py-6">
+          <span class="font-display text-small font-bold text-white/60">
             {t.home.partnersEyebrow}
           </span>
           {partners.map((p) => (
-            <span class="text-[0.95rem] font-medium text-white/75">{p.data.name}</span>
+            <span class="text-small font-medium text-white/75">{p.data.name}</span>
           ))}
         </div>
       </section>
@@ -84,20 +84,20 @@ const showNewsletter = false;
   }
 
   <!-- Link columns -->
-  <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
+  <div class="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
     <div>
-      <p class="font-display text-[1.3rem] font-bold leading-tight text-white">{t.site.name}</p>
+      <p class="font-display text-h3 font-bold leading-tight text-white">{t.site.name}</p>
       <div class="rule-amber mt-4"></div>
-      <p class="mt-3 max-w-[38ch] text-[1rem] leading-relaxed text-white/75">
+      <p class="mt-3 max-w-[42ch] text-body leading-relaxed text-white/75">
         {t.footer.about}
       </p>
     </div>
 
     <div>
-      <h2 class="font-display text-[1.05rem] font-bold text-white">
+      <h2 class="font-display text-body font-bold text-white">
         {t.footer.orgTitle}
       </h2>
-      <ul class="mt-4 grid gap-2.5 text-[1rem]">
+      <ul class="mt-4 grid gap-2 text-body">
         {footerOrgNav.map((item) => (
           <li>
             <a href={localePath(locale, item.path)} class="text-white/75 hover:text-white">
@@ -109,10 +109,10 @@ const showNewsletter = false;
     </div>
 
     <div>
-      <h2 class="font-display text-[1.05rem] font-bold text-white">
+      <h2 class="font-display text-body font-bold text-white">
         {t.footer.involvedTitle}
       </h2>
-      <ul class="mt-4 grid gap-2.5 text-[1rem]">
+      <ul class="mt-4 grid gap-2 text-body">
         {footerInvolvedNav.map((item) => (
           <li>
             <a href={localePath(locale, item.path)} class="text-white/75 hover:text-white">
@@ -124,10 +124,10 @@ const showNewsletter = false;
     </div>
 
     <div>
-      <h2 class="font-display text-[1.05rem] font-bold text-white">
+      <h2 class="font-display text-body font-bold text-white">
         {t.footer.networkTitle}
       </h2>
-      <ul class="mt-4 grid gap-2.5 text-[1rem]">
+      <ul class="mt-4 grid gap-2 text-body">
         <li>
           <a href={sitePage.links.eypInternational} target="_blank" rel="noopener noreferrer" class="text-white/75 hover:text-white">
             {t.footer.eypInternational}
@@ -163,7 +163,7 @@ const showNewsletter = false;
   </div>
 
   <div class="border-t border-white/15">
-    <div class="wrap flex flex-wrap justify-between gap-3 py-6 text-[0.78rem] text-white/55">
+    <div class="wrap flex flex-wrap justify-between gap-3 py-6 text-note text-white/55">
       <span>&copy; {year} {t.site.name}. {t.footer.rights}</span>
       <span>{t.footer.builtBy}</span>
     </div>

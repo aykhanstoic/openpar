@@ -38,11 +38,11 @@ const nots = t.whatIsEyp.nots;
 
   <!-- ========================================================== activities -->
   <section id="activities" class="section">
-    <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
       <div>
         <h2 class="text-h2">{t.whatIsEyp.activitiesTitle}</h2>
       </div>
-      <div class="grid gap-4 text-[1.02rem] leading-relaxed">
+      <div class="grid gap-4 text-body leading-relaxed">
         {lines(t.whatIsEyp.activitiesBody).map((p) => <p>{p}</p>)}
       </div>
     </div>
@@ -50,15 +50,15 @@ const nots = t.whatIsEyp.nots;
 
   <!-- ============================================================== events -->
   <section id="events" class="section bg-cream">
-    <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-14">
+    <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
       <h2 class="text-h2 lg:sticky lg:top-32 lg:self-start">{t.whatIsEyp.eventsTitle}</h2>
 
       <div class="divide-y divide-line border-y border-line">
         {
           t.whatIsEyp.events.map((event) => (
-            <div class="grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-8">
-              <h3 class="font-display text-[1.15rem] font-bold leading-snug text-deep">{event.name}</h3>
-              <p class="text-[1rem] leading-relaxed">{event.body}</p>
+            <div class="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-8">
+              <h3 class="font-display text-lead font-bold leading-snug text-deep">{event.name}</h3>
+              <p class="text-body leading-relaxed">{event.body}</p>
             </div>
           ))
         }
@@ -69,18 +69,18 @@ const nots = t.whatIsEyp.nots;
   <!-- ============================================================ format -->
   <section id="format" class="section">
     <div class="wrap">
-      <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
         <div>
           <h2 class="text-h2">{t.whatIsEyp.sessionTitle}</h2>
         </div>
-        <div class="grid gap-4 text-[1.02rem] leading-relaxed">
+        <div class="grid gap-4 text-body leading-relaxed">
           {lines(t.whatIsEyp.sessionBody).map((p) => <p>{p}</p>)}
         </div>
       </div>
 
-      <div class="mt-16 max-w-[56ch]">
+      <div class="mt-12 max-w-[60ch]">
         <h2 class="text-h2">{t.whatIsEyp.formatTitle}</h2>
-        <p class="mt-4 text-[1rem] text-ink-muted">{t.whatIsEyp.formatNote}</p>
+        <p class="mt-4 text-body text-ink-muted">{t.whatIsEyp.formatNote}</p>
       </div>
 
       <!-- Three phases as a connected sequence, not three loose cards. -->
@@ -96,16 +96,16 @@ const nots = t.whatIsEyp.nots;
           phases.map((phase, i) => (
             <li class="relative">
               <div class="flex items-center gap-3">
-                <span class="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-full border-2 border-deep bg-white font-display text-[1.5rem] font-bold text-deep">
+                <span class="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-full border-2 border-deep bg-white font-display text-h3 font-bold text-deep">
                   {i + 1}
                 </span>
-                <span class="bg-white pr-3 font-display text-[1rem] font-bold text-deep">
+                <span class="bg-white pr-3 font-display text-body font-bold text-deep">
                   {phase.when}
                 </span>
               </div>
 
-              <h3 class="mt-5 font-display text-[1.3rem] font-bold">{phase.name}</h3>
-              <div class="mt-3 grid gap-3 text-[0.95rem] leading-relaxed">
+              <h3 class="mt-4 font-display text-h3 font-bold">{phase.name}</h3>
+              <div class="mt-3 grid gap-3 text-body leading-relaxed">
                 {phase.body.map((p) => <p>{p}</p>)}
               </div>
             </li>
@@ -113,9 +113,9 @@ const nots = t.whatIsEyp.nots;
         }
       </ol>
 
-      <div class="mt-14 grid gap-4 border-t border-line pt-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <h3 class="text-[1.6rem]">{t.whatIsEyp.beyondTitle}</h3>
-        <div class="grid gap-3 text-[0.95rem] leading-relaxed">
+      <div class="mt-12 grid gap-4 border-t border-line pt-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
+        <h3 class="text-h3">{t.whatIsEyp.beyondTitle}</h3>
+        <div class="grid gap-3 text-body leading-relaxed">
           {lines(t.whatIsEyp.beyondBody).map((p) => <p>{p}</p>)}
         </div>
       </div>
@@ -125,12 +125,12 @@ const nots = t.whatIsEyp.nots;
   <!-- ============================================================= roles -->
   <section id="roles" class="section bg-cream">
     <div class="wrap">
-      <div class="max-w-[56ch]">
+      <div class="max-w-[60ch]">
         <h2 class="text-h2">{t.whatIsEyp.rolesTitle}</h2>
-        <p class="mt-4 text-[1rem] leading-relaxed">{t.whatIsEyp.rolesLead}</p>
+        <p class="mt-4 text-body leading-relaxed">{t.whatIsEyp.rolesLead}</p>
       </div>
 
-      <div class="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {
           roles.map((role) => (
             <article
@@ -141,7 +141,7 @@ const nots = t.whatIsEyp.nots;
             >
               <h3
                 class:list={[
-                  "font-display text-[1.15rem] font-bold",
+                  "font-display text-h3 font-bold",
                   role.primary && "text-white",
                 ]}
               >
@@ -149,7 +149,7 @@ const nots = t.whatIsEyp.nots;
               </h3>
               <p
                 class:list={[
-                  "mt-2.5 text-[0.92rem] leading-relaxed",
+                  "mt-2 text-body leading-relaxed",
                   role.primary ? "text-white/80" : "text-ink-muted",
                 ]}
               >
@@ -158,12 +158,12 @@ const nots = t.whatIsEyp.nots;
               {role.subRoles.length > 0 && (
                 <ul
                   class:list={[
-                    "mt-4 grid gap-2.5 text-[0.9rem] leading-relaxed",
+                    "mt-4 grid gap-2 text-body leading-relaxed",
                     role.primary ? "text-white/80" : "text-ink-muted",
                   ]}
                 >
                   {role.subRoles.map((sub) => (
-                    <li class="flex gap-2.5">
+                    <li class="flex gap-2">
                       <span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
                       <span>
                         {sub.label && (
@@ -186,10 +186,10 @@ const nots = t.whatIsEyp.nots;
 
   <!-- =========================================================== who/not -->
   <section id="eligibility" class="section">
-    <div class="wrap grid gap-14 lg:grid-cols-2">
+    <div class="wrap grid gap-12 lg:grid-cols-2">
       <div>
         <h2 class="text-h2">{t.whatIsEyp.whoTitle}</h2>
-        <p class="mt-5 max-w-[52ch] text-[1.02rem] leading-relaxed">
+        <p class="mt-4 max-w-[60ch] text-body leading-relaxed">
           {t.whatIsEyp.whoBody}
         </p>
 
@@ -210,8 +210,8 @@ const nots = t.whatIsEyp.nots;
           {
             nots.map((item) => (
               <li class="py-4">
-                <h3 class="font-display text-[1.1rem] font-bold">{item.title}</h3>
-                <p class="mt-1 text-[0.97rem] leading-relaxed">{item.body}</p>
+                <h3 class="font-display text-h3 font-bold">{item.title}</h3>
+                <p class="mt-1 text-body leading-relaxed">{item.body}</p>
               </li>
             ))
           }

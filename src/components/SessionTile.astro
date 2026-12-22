@@ -29,9 +29,9 @@ const href = localePath(locale, `sessions/${session.id}`);
       )
     }
   </div>
-  <h4 class="mt-3 font-display text-[1.02rem] font-bold leading-tight group-hover:underline">
+  <h4 class="mt-3 font-display text-body font-bold leading-tight group-hover:underline">
     <a href={href} class="after:absolute after:inset-0">{title}</a>
   </h4>
-  <p class="mt-1.5 text-[0.9rem] leading-snug text-ink-muted">{formatDateRange(d.startDate, d.endDate, locale)}</p>
+  <p class="mt-2 text-small leading-snug text-ink-muted">{formatDateRange(d.startDate, d.endDate, locale)}</p>
   {status !== "completed" && <span class="badge badge-announced mt-2">{t.status[status]}</span>}
 </article>

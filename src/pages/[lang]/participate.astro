@@ -33,15 +33,15 @@ const faqs = p.faqs;
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{p.whyTitle}</h2>
-        <p class="mt-4 text-[1rem] leading-relaxed">{p.whyBody}</p>
+        <p class="mt-4 text-body leading-relaxed">{p.whyBody}</p>
       </div>
 
-      <div class="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {
           benefits.map((b) => (
             <article class="border-t-2 border-deep pt-4">
-              <h3 class="font-display text-[1.2rem] font-bold">{b.title}</h3>
-              <p class="mt-2 text-[0.97rem] leading-relaxed">{b.body}</p>
+              <h3 class="font-display text-h3 font-bold">{b.title}</h3>
+              <p class="mt-2 text-body leading-relaxed">{b.body}</p>
             </article>
           ))
         }
@@ -54,13 +54,13 @@ const faqs = p.faqs;
        a numbered route rendered as a vertical track rather than prose. -->
   <section id="steps" class="section bg-cream">
     <div class="wrap">
-      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
-      <div class="max-w-[54ch] lg:sticky lg:top-32 lg:self-start">
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-12">
+      <div class="max-w-[60ch] lg:sticky lg:top-32 lg:self-start">
         <h2 class="text-h2">{p.stepsTitle}</h2>
-        <p class="mt-4 text-[1rem] leading-relaxed">{p.stepsLead}</p>
-        <p class="mt-3 text-[1rem] leading-relaxed">{p.stepsBody}</p>
-        <p class="mt-6 text-[0.94rem] text-ink-muted">{p.stepsNote}</p>
-        <a href={localePath(locale, "sessions")} class="btn btn-primary mt-5">{p.stepsCta}</a>
+        <p class="mt-4 text-body leading-relaxed">{p.stepsLead}</p>
+        <p class="mt-4 text-body leading-relaxed">{p.stepsBody}</p>
+        <p class="mt-6 text-small text-ink-muted">{p.stepsNote}</p>
+        <a href={localePath(locale, "sessions")} class="btn btn-primary mt-6">{p.stepsCta}</a>
       </div>
 
       <ol class="relative grid content-start gap-8">
@@ -73,13 +73,13 @@ const faqs = p.faqs;
 
         {
           steps.map((step, i) => (
-            <li class="relative grid grid-cols-[48px_1fr] items-start gap-5 md:grid-cols-[56px_1fr] md:gap-7">
-              <span class="z-10 grid h-12 w-12 place-items-center rounded-full bg-deep font-display text-[1.05rem] font-bold text-white md:h-14 md:w-14 md:text-[1.2rem]">
+            <li class="relative grid grid-cols-[48px_1fr] items-start gap-4 md:grid-cols-[56px_1fr] md:gap-6">
+              <span class="z-10 grid h-12 w-12 place-items-center rounded-full bg-deep font-display text-body font-bold text-white md:h-14 md:w-14 md:text-lead">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div class="pt-1.5 md:pt-3">
-                <h3 class="font-display text-[1.15rem] font-bold md:text-[1.3rem]">{step.title}</h3>
-                <p class="mt-2 max-w-[58ch] text-[0.96rem] leading-relaxed">
+                <h3 class="font-display text-h3 font-bold">{step.title}</h3>
+                <p class="mt-2 max-w-[60ch] text-body leading-relaxed">
                   {step.body}
                 </p>
               </div>
@@ -103,10 +103,10 @@ const faqs = p.faqs;
 
   <!-- ====================================================== journey -->
   <section id="journey" class="section">
-    <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-14">
+    <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-12">
       <div>
         <h2 class="text-h2">{p.journeyTitle}</h2>
-        <div class="mt-5 grid max-w-[58ch] gap-4 text-[1rem] leading-relaxed">
+        <div class="mt-4 grid max-w-[60ch] gap-4 text-body leading-relaxed">
           <p>{p.journeyBody1}</p>
           <p>{p.journeyBody2}</p>
           <p>{p.journeyBody3}</p>
@@ -114,7 +114,7 @@ const faqs = p.faqs;
       </div>
       <div>
         <h2 class="text-h2">{p.internationalTitle}</h2>
-        <div class="mt-5 grid max-w-[58ch] gap-4 text-[1rem] leading-relaxed">
+        <div class="mt-4 grid max-w-[60ch] gap-4 text-body leading-relaxed">
           <p>{p.internationalBody1}</p>
           <p>{p.internationalBody2}</p>
           <p>{p.internationalBody3}</p>
@@ -126,24 +126,24 @@ const faqs = p.faqs;
   <!-- ========================================================= audiences -->
   <section id="routes" class="section bg-cream">
     <div class="wrap">
-      <div class="max-w-[52ch]">
+      <div class="max-w-[60ch]">
         <h2 class="text-h2">{p.audiencesTitle}</h2>
       </div>
 
-      <div class="mt-11 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {
           audiences.map((a) => (
             <article
               id={a.id}
               class:list={[
-                "card card-hover justify-between scroll-mt-24 p-7",
+                "card card-hover justify-between scroll-mt-24 p-6",
                 a.accent && "border-deep bg-deep text-white",
               ]}
             >
               <div>
                 <h3
                   class:list={[
-                    "font-display text-[1.2rem] font-bold",
+                    "font-display text-h3 font-bold",
                     a.accent && "text-white",
                   ]}
                 >
@@ -151,7 +151,7 @@ const faqs = p.faqs;
                 </h3>
                 <p
                   class:list={[
-                    "mt-3 text-[0.94rem] leading-relaxed",
+                    "mt-3 text-body leading-relaxed",
                     a.accent ? "text-white/80" : "text-ink-muted",
                   ]}
                 >
@@ -161,7 +161,7 @@ const faqs = p.faqs;
 
               <a
                 href={localePath(locale, a.href)}
-                class:list={["link-arrow mt-7", a.accent && "text-white"]}
+                class:list={["link-arrow mt-6", a.accent && "text-white"]}
               >
                 {a.cta}
               </a>
@@ -179,12 +179,12 @@ const faqs = p.faqs;
 
       <!-- Native disclosure elements: keyboard-accessible and findable by
            in-page search without any JavaScript. -->
-      <div class="mt-9 border-t border-line">
+      <div class="mt-10 border-t border-line">
         {
           faqs.map((faq) => (
             <details class="group border-b border-line">
               <summary
-                class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-[1.02rem] font-semibold hover:text-deep"
+                class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-body font-semibold hover:text-deep"
               >
                 {faq.q}
                 <svg
@@ -202,7 +202,7 @@ const faqs = p.faqs;
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </summary>
-              <p class="max-w-[70ch] pb-6 text-[0.95rem] leading-relaxed">
+              <p class="max-w-[60ch] pb-6 text-body leading-relaxed">
                 {faq.a}
               </p>
             </details>

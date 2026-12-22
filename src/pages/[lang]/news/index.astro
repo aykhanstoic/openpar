@@ -34,7 +34,7 @@ const hasForeign = posts.some((p) => p.data.lang !== locale);
     <div class="wrap">
       {
         hasForeign && (
-          <p class="todo mb-9 max-w-[72ch]">{t.news.otherLanguageNote}</p>
+          <p class="todo mb-10 max-w-[60ch]">{t.news.otherLanguageNote}</p>
         )
       }
 
@@ -46,7 +46,7 @@ const hasForeign = posts.some((p) => p.data.lang !== locale);
             ))}
           </div>
         ) : (
-          <p class="max-w-[52ch] text-[1rem] text-ink-muted">{t.news.empty}</p>
+          <p class="max-w-[60ch] text-body text-ink-muted">{t.news.empty}</p>
         )
       }
     </div>

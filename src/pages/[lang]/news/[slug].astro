@@ -34,7 +34,7 @@ const isForeign = d.lang !== locale;
 
   <section class="section">
     <div class="wrap-narrow">
-      <div class="flex flex-wrap items-center gap-2 text-[0.95rem] text-ink-muted">
+      <div class="flex flex-wrap items-center gap-2 text-small text-ink-muted">
         <time datetime={d.date.toISOString()}>{formatDate(d.date, locale)}</time>
         {
           isForeign && (
@@ -58,7 +58,7 @@ const isForeign = d.lang !== locale;
 
       {
         relatedSession && (
-          <p class="mt-10 text-[1rem]">
+          <p class="mt-10 text-body">
             <span class="font-semibold">{t.news.relatedSession}:</span>{" "}
             <a href={localePath(locale, `sessions/${relatedSession.id}`)} class="text-deep hover:underline">
               {sessionText(relatedSession.data, locale).title}

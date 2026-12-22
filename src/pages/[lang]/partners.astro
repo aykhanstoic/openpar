@@ -35,7 +35,7 @@ const schoolsEmail = contactPage.links.schoolsEmail;
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{pt.introTitle}</h2>
-        <div class="mt-5 grid gap-4 text-[1rem] leading-relaxed">
+        <div class="mt-4 grid gap-4 text-body leading-relaxed">
           <p>{pt.introBody1}</p>
           <p>{pt.introBody2}</p>
         </div>
@@ -51,9 +51,9 @@ const schoolsEmail = contactPage.links.schoolsEmail;
       {
         partners.length > 0 ? (
           tiers.map((g) => (
-            <div class="mt-9">
-              <h3 class="font-display text-[1.15rem] font-bold">{g.title}</h3>
-              <ul class="mt-5 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+            <div class="mt-10">
+              <h3 class="font-display text-h3 font-bold">{g.title}</h3>
+              <ul class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {g.partners.map((p) => {
                   const inner = p.data.logo ? (
                     <Image
@@ -64,7 +64,7 @@ const schoolsEmail = contactPage.links.schoolsEmail;
                       class="max-h-14 w-auto object-contain"
                     />
                   ) : (
-                    <span class="text-center font-display text-[0.95rem] font-bold text-ink-muted">
+                    <span class="text-center font-display text-small font-bold text-ink-muted">
                       {p.data.name}
                     </span>
                   );
@@ -89,7 +89,7 @@ const schoolsEmail = contactPage.links.schoolsEmail;
             </div>
           ))
         ) : (
-          <p class="mt-6 max-w-[52ch] text-[1rem] text-ink-muted">{pt.currentEmpty}</p>
+          <p class="mt-6 max-w-[60ch] text-body text-ink-muted">{pt.currentEmpty}</p>
         )
       }
     </div>
@@ -100,25 +100,25 @@ const schoolsEmail = contactPage.links.schoolsEmail;
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{pt.supportTitle}</h2>
-        <p class="mt-4 text-[1rem] leading-relaxed">{pt.supportBody1}</p>
-        <p class="mt-3 text-[1rem] leading-relaxed">{pt.supportBody2}</p>
+        <p class="mt-4 text-body leading-relaxed">{pt.supportBody1}</p>
+        <p class="mt-4 text-body leading-relaxed">{pt.supportBody2}</p>
       </div>
 
-      <div class="mt-11 grid gap-6 md:grid-cols-2">
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
         {
           ways.map((w) => (
-            <article class="card p-7">
-              <h3 class="font-display text-[1.15rem] font-bold">{w.title}</h3>
-              <p class="mt-2.5 text-[0.94rem] leading-relaxed">{w.body}</p>
+            <article class="card p-6">
+              <h3 class="font-display text-h3 font-bold">{w.title}</h3>
+              <p class="mt-2 text-body leading-relaxed">{w.body}</p>
             </article>
           ))
         }
       </div>
 
       <div class="mt-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-        <div class="card p-7">
-          <h3 class="font-display text-[1.1rem] font-bold">{pt.brochureTitle}</h3>
-          <p class="mt-2.5 text-[0.94rem] leading-relaxed">{pt.brochureBody}</p>
+        <div class="card p-6">
+          <h3 class="font-display text-h3 font-bold">{pt.brochureTitle}</h3>
+          <p class="mt-2 text-body leading-relaxed">{pt.brochureBody}</p>
         </div>
 
         <a href={localePath(locale, "contact")} class="btn btn-primary justify-self-start">
@@ -133,12 +133,12 @@ const schoolsEmail = contactPage.links.schoolsEmail;
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{pt.schoolsTitle}</h2>
-        <div class="mt-5 grid gap-4 text-[1rem] leading-relaxed">
+        <div class="mt-4 grid gap-4 text-body leading-relaxed">
           <p>{pt.schoolsBody1}</p>
           <p>{pt.schoolsBody2}</p>
           <p>{pt.schoolsBody3}</p>
         </div>
-        <p class="mt-6 text-[1rem]">
+        <p class="mt-6 text-body">
           <span class="font-semibold">{pt.schoolsContactLabel}:</span>
           <a href={`mailto:${schoolsEmail}`} class="ml-1 font-semibold text-deep underline underline-offset-4">{schoolsEmail}</a>
         </p>

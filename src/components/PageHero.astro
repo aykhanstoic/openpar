@@ -15,8 +15,8 @@ const t = useTranslations(locale);
 ---
 
 <section class="bg-sky">
-  <div class="wrap flex min-h-[280px] flex-col pb-12 pt-6 lg:pb-14">
-    <nav class="text-[0.92rem] text-ink-muted" aria-label="Breadcrumb">
+  <div class="wrap pb-12 pt-6">
+    <nav class="text-small text-ink-muted" aria-label="Breadcrumb">
       <a href={localePath(locale)} class="hover:text-deep">{t.nav.home}</a>
       {
         parent && (
@@ -32,7 +32,7 @@ const t = useTranslations(locale);
       <span class="text-ink" aria-current="page">{title}</span>
     </nav>
 
-    <h1 class="mt-auto max-w-[24ch] pt-10 text-h1 text-deep">{keepOrdinals(title)}</h1>
-    {lead && <p class="mt-4 max-w-[62ch] text-[1.2rem] leading-relaxed text-ink">{lead}</p>}
+    <h1 class="max-w-[24ch] pt-10 text-h1 text-deep">{keepOrdinals(title)}</h1>
+    {lead && <p class="mt-4 max-w-[60ch] text-lead leading-relaxed text-ink">{lead}</p>}
   </div>
 </section>

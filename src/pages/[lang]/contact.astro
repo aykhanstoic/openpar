@@ -44,7 +44,7 @@ const before = [
       <div>
         <h2 class="text-h2">{c.directTitle}</h2>
 
-        <ul class="mt-9 grid gap-4 sm:grid-cols-2">
+        <ul class="mt-10 grid gap-6 sm:grid-cols-2">
           {
             contacts.map((item, i) => (
               <li class:list={[i === 0 && "sm:col-span-2"]}>
@@ -52,9 +52,9 @@ const before = [
                   href={`mailto:${item.email}`}
                   class="card card-hover group flex h-full flex-col p-6"
                 >
-                  <h3 class="font-display text-[1.08rem] font-bold">{item.label}</h3>
-                  <p class="mt-2 flex-1 text-[0.92rem] leading-relaxed">{item.body}</p>
-                  <span class="mt-4 break-all text-[0.95rem] font-semibold text-deep group-hover:underline">
+                  <h3 class="font-display text-h3 font-bold">{item.label}</h3>
+                  <p class="mt-2 flex-1 text-body leading-relaxed">{item.body}</p>
+                  <span class="mt-4 break-all text-small font-semibold text-deep group-hover:underline">
                     {item.email}
                   </span>
                 </a>
@@ -67,14 +67,14 @@ const before = [
 
       <!-- Sidebar -->
       <aside class="grid gap-6">
-        <div class="card bg-deep-050/60 p-7">
-          <h2 class="font-display text-[1.15rem] font-bold">{c.beforeTitle}</h2>
-          <p class="mt-2 text-[0.92rem] leading-relaxed">{c.beforeBody}</p>
-          <ul class="mt-5 grid gap-3">
+        <div class="card bg-deep-050/60 p-6">
+          <h2 class="font-display text-h3 font-bold">{c.beforeTitle}</h2>
+          <p class="mt-2 text-body leading-relaxed">{c.beforeBody}</p>
+          <ul class="mt-4 grid gap-3">
             {
               before.map((link) => (
                 <li>
-                  <a href={localePath(locale, link.path)} class="link-arrow text-[0.95rem]">
+                  <a href={localePath(locale, link.path)} class="link-arrow text-small">
                     {link.label}
                   </a>
                 </li>
@@ -83,14 +83,14 @@ const before = [
           </ul>
         </div>
 
-        <div class="card p-7">
-          <h2 class="font-display text-[1.05rem] font-bold">{c.socialTitle}</h2>
-          <p class="mt-2 text-[0.92rem] leading-relaxed">{c.socialBody}</p>
+        <div class="card p-6">
+          <h2 class="font-display text-h3 font-bold">{c.socialTitle}</h2>
+          <p class="mt-2 text-body leading-relaxed">{c.socialBody}</p>
           {social.length > 0 && (
-            <ul class="mt-5 grid gap-3">
+            <ul class="mt-4 grid gap-3">
               {social.map((s) => (
                 <li>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" class="link-arrow text-[0.95rem]">{s.name}</a>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" class="link-arrow text-small">{s.name}</a>
                 </li>
               ))}
             </ul>

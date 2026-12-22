@@ -44,17 +44,17 @@ const activities = [1, 2, 3, 4].map((n) => ({
   <!-- ================================================================ hero -->
   <!-- The headline beside one photo, uploaded in /admin/photos. -->
   <section class="overflow-hidden bg-sky">
-    <div class="wrap grid gap-12 pb-14 pt-10 lg:grid-cols-[1fr_1.12fr] lg:items-center lg:gap-14 lg:pb-20 lg:pt-12">
+    <div class="wrap grid gap-12 pb-12 pt-10 lg:grid-cols-[1fr_1.12fr] lg:items-center lg:gap-12 lg:pb-16 lg:pt-12">
       <div>
         <h1 class="text-hero text-deep">
           {t.home.title}<br />{t.home.titleAccent}
         </h1>
 
-        <p class="mt-6 max-w-[42ch] text-[1.15rem] leading-relaxed text-ink lg:text-[1.3rem]">
+        <p class="mt-6 max-w-[42ch] text-lead leading-relaxed text-ink">
           {t.home.lead}
         </p>
 
-        <div class="mt-9 flex flex-wrap items-center gap-x-9 gap-y-5">
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <a href={localePath(locale, "participate")} class="btn btn-primary btn-lg">
             {t.home.ctaPrimary}
           </a>
@@ -71,19 +71,19 @@ const activities = [1, 2, 3, 4].map((n) => ({
   <!-- ==================================================== upcoming events -->
   <section class="section">
     <div class="wrap">
-      <div class="grid gap-x-14 gap-y-5 lg:grid-cols-[0.85fr_1.15fr]">
+      <div class="grid gap-x-12 gap-y-4 lg:grid-cols-[0.85fr_1.15fr]">
         <h2 class="text-h2">{t.home.nextSessionLabel}</h2>
         <div>
-          <p class="max-w-[68ch] text-[1.05rem] leading-relaxed">{t.home.nextSessionIntro}</p>
+          <p class="max-w-[60ch] text-body leading-relaxed">{t.home.nextSessionIntro}</p>
           <a href={localePath(locale, "sessions")} class="link-arrow mt-4">{t.nav.sessions}</a>
         </div>
       </div>
-      <div class="mt-9">
+      <div class="mt-10">
         {
           nextSession ? (
             <SessionCard session={nextSession} locale={locale} />
           ) : (
-            <p class="border-t-2 border-deep pt-5 text-[1.05rem]">{t.home.nextSessionNone}</p>
+            <p class="border-t-2 border-deep pt-4 text-body">{t.home.nextSessionNone}</p>
           )
         }
       </div>
@@ -97,7 +97,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
       {
         stats.map((s) => (
           <div>
-            <p class="font-display text-[2.6rem] font-extrabold leading-none tracking-tight text-deep lg:text-[3.2rem]">
+            <p class="font-display text-figure font-extrabold leading-none tracking-tight text-deep">
               {s.value}
             </p>
             <div class="rule-amber mt-4"></div>
@@ -116,10 +116,10 @@ const activities = [1, 2, 3, 4].map((n) => ({
         <div class="rule-amber mt-6"></div>
       </div>
 
-      <div class="grid gap-6">
-        <p class="text-[1.05rem] leading-relaxed">{t.home.whatBody1}</p>
-        <p class="text-[1.05rem] leading-relaxed">{t.home.whatBody2}</p>
-        <p class="text-[1.05rem] leading-relaxed">{t.home.whatBody3}</p>
+      <div class="grid gap-4">
+        <p class="text-body leading-relaxed">{t.home.whatBody1}</p>
+        <p class="text-body leading-relaxed">{t.home.whatBody2}</p>
+        <p class="text-body leading-relaxed">{t.home.whatBody3}</p>
         <a href={localePath(locale, "what-is-eyp")} class="link-arrow mt-1">
           {t.home.whatCta}
         </a>
@@ -130,13 +130,13 @@ const activities = [1, 2, 3, 4].map((n) => ({
   <!-- ======================================================== what we do -->
   <section class="section bg-cream">
     <div class="wrap">
-      <h2 class="max-w-[52ch] text-h2">{t.home.activityTitle}</h2>
-      <div class="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 class="max-w-[60ch] text-h2">{t.home.activityTitle}</h2>
+      <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {
           activities.map((a) => (
-            <article class="border-t-2 border-deep pt-5">
+            <article class="border-t-2 border-deep pt-4">
               <h3 class="text-h3">{a.title}</h3>
-              <p class="mt-2.5 text-[1rem] leading-relaxed">{a.body}</p>
+              <p class="mt-2 text-body leading-relaxed">{a.body}</p>
             </article>
           ))
         }
@@ -147,7 +147,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
   <!-- ============================================================== join -->
   <section class="section">
     <div class="wrap">
-      <div class="relative isolate overflow-hidden bg-deep p-9 text-white lg:p-12">
+      <div class="relative isolate overflow-hidden bg-deep p-8 text-white lg:p-10">
         <!-- The ornament fills the half the text leaves empty; no room for it below xl. -->
         <Buta
           class="pointer-events-none absolute -right-10 top-1/2 -z-10 hidden h-[125%] w-auto -translate-y-1/2 text-buta-dark/60 xl:block"
@@ -155,7 +155,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
         />
         <h2 class="text-h2 text-white">{t.home.joinTitle}</h2>
         <p class="mt-4 max-w-[60ch] leading-relaxed text-white/80">{t.home.joinBody1}</p>
-        <p class="mt-3 max-w-[60ch] leading-relaxed text-white/80">{t.home.joinBody2}</p>
+        <p class="mt-4 max-w-[60ch] leading-relaxed text-white/80">{t.home.joinBody2}</p>
         <a href={localePath(locale, "participate")} class="btn btn-on-dark mt-8 self-start">
           {t.home.joinCta}
         </a>
@@ -166,19 +166,19 @@ const activities = [1, 2, 3, 4].map((n) => ({
   <!-- ============================================================= routes -->
   <section class="section bg-cream">
     <div class="wrap">
-      <div class="max-w-[52ch]">
+      <div class="max-w-[60ch]">
         <h2 class="text-h2">{t.home.routesTitle}</h2>
       </div>
 
-      <div class="mt-9 grid gap-x-14 gap-y-10 md:grid-cols-2">
+      <div class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
         {
           [
             { title: t.home.routeNewTitle, body: t.home.routeNewBody, cta: t.home.routeNewCta, href: "what-is-eyp" },
             { title: t.home.routeMemberTitle, body: t.home.routeMemberBody, cta: t.home.routeMemberCta, href: "sessions" },
           ].map((r) => (
-            <article class="flex flex-col items-start border-t-2 border-deep pt-5">
-              <h3 class="text-[1.6rem]">{r.title}</h3>
-              <p class="mb-5 mt-2.5 max-w-[52ch] leading-relaxed">{r.body}</p>
+            <article class="flex flex-col items-start border-t-2 border-deep pt-4">
+              <h3 class="text-h3">{r.title}</h3>
+              <p class="mb-4 mt-2 max-w-[60ch] leading-relaxed">{r.body}</p>
               <a href={localePath(locale, r.href)} class="link-arrow mt-auto">
                 {r.cta}
               </a>
