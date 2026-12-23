@@ -355,12 +355,23 @@ const GROUP_TITLES: Record<string, string> = {
   who: "Who can take part",
 };
 
+/** Where the same key means something else on one page: "<page>:<group>". */
+const PAGE_GROUP_TITLES: Record<string, string> = {
+  "home:what": "Who we are",
+  "about:eyp": "What is the EYP",
+  "about:about": "About EYP Azerbaijan",
+  "boards:linkedin": "LinkedIn label",
+};
+
 const TOP_KEYS = new Set(["title", "titleAccent", "lead", "ctaPrimary", "ctaSecondary", "warningTitle", "warningBody"]);
 
 /** "missionBody2" → ["mission", "Body", "2"] */
 const splitKey = (k: string) => k.match(/[A-Z]?[a-z]+|\d+|[A-Z]+(?![a-z])/g) ?? [k];
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Words with their own capitals, inside a label. */
+const names = (s: string) => s.replace(/\b(eyp|faq)\b/gi, (w) => w.toUpperCase()).replace(/\blinkedin\b/gi, "LinkedIn");
 
 function groupOf(key: string): string {
   if (TOP_KEYS.has(key)) return "top";
@@ -409,9 +420,9 @@ function labelFor(key: string): string {
   // "roleDelegateName" → "Delegate", "numberCountriesValue" → "Countries"
   if (subject.filter((w) => !/^\d+$/.test(w)).length > 1) subject = subject.slice(1);
 
-  const subj = subject
-    .map((w, i) => (w.toLowerCase() === "faq" ? "FAQ" : i === 0 ? cap(w) : w.toLowerCase()))
-    .join(" ");
+  const subj = names(subject
+    .map((w, i) => (i === 0 ? cap(w) : w.toLowerCase()))
+    .join(" "));
   if (!role.length) return subj;
   const r = role.join(" ").replace(/ (main|second)$/, " ($1)");
   return `${subj} — ${cap(r)}`;
@@ -423,7 +434,7 @@ const asText = (v: Json | undefined) => (typeof v === "string" ? v : v == null ?
 export function formFor(pageId: string, text: PageText): FormGroup[] {
   const groups: FormGroup[] = [];
   const push = (g: string, item: FormItem) => {
-    const title = GROUP_TITLES[g] ?? cap(g);
+    const title = PAGE_GROUP_TITLES[`${pageId}:${g}`] ?? GROUP_TITLES[g] ?? cap(g);
     const last = groups[groups.length - 1];
     if (last && last.title === title) last.items.push(item);
     else {
@@ -458,7 +469,7 @@ export function formFor(pageId: string, text: PageText): FormGroup[] {
       push(group, {
         kind: "text",
         path,
-        label: path.includes(".") ? (key.length <= 3 ? key.toUpperCase() : cap(splitKey(key).join(" ").toLowerCase())) : labelFor(key),
+        label: path.includes(".") ? (key.length <= 3 ? key.toUpperCase() : names(cap(splitKey(key).join(" ").toLowerCase()))) : labelFor(key),
         long: en.length > 70 || azText.length > 70,
         en,
         az: azText,

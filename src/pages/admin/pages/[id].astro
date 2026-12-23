@@ -86,9 +86,28 @@ if (request.method === "POST") {
 const groups = formFor(page.id, text);
 const links = LINKS[page.id] ?? [];
 const box =
-  "mt-1 block w-full rounded border border-line bg-white px-3 py-2 text-base text-ink focus:border-deep focus:outline-none focus:ring-2 focus:ring-deep-050";
-const rows = (a: string, b: string) => Math.min(12, Math.max(2, Math.ceil(Math.max(a.length, b.length) / 60) + 1));
-const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
+  "mt-1 block w-full rounded border border-line bg-white px-3 py-2 text-base text-ink focus:border-deep focus:outline-none focus:ring-2 focus:ring-deep-050 aria-invalid:border-[#B42318]";
+/* Boxes grow with their text; `rows` is for browsers without field-sizing. */
+const area = `${box} field-sizing-content min-h-20`;
+const lines = (s: string) => s.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 34)), 0);
+const rows = (...texts: string[]) => Math.max(3, ...texts.map(lines));
+const slugOf = (path: string) => path.replace(/[^a-zA-Z0-9]/g, "-");
+const errId = (path: string) => `err-${slugOf(path)}`;
+const boxId = (path: string) => `box-${slugOf(path)}`;
+/* Only the language that is wrong turns red, not its neighbour. */
+const invalid = (path: string, value: string) => (errors[path] && (!value.trim() || value.length > MAX_TEXT) ? "true" : undefined);
+/* The first marked box, in the order the form shows them. */
+const firstError = [
+  ...links.map((f) => ({ path: `link::${f.key}`, id: `link::${f.key}` })),
+  ...groups.flatMap((g) =>
+    g.items.flatMap((item) =>
+      item.kind === "text"
+        ? [item.path]
+        : item.items.flatMap((_, i) => item.fields.map((f) => `${item.path}.${i}.${f.key}`)),
+    ),
+  ).map((path) => ({ path, id: boxId(path) })),
+  { path: "editor", id: "editor" },
+].find((x) => errors[x.path]);
 ---
 
 <Admin title={`Text: ${page.label}`} loggedIn>
@@ -109,14 +128,17 @@ const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
     </ul>
   </div>
 
-  <form method="post" class="mt-6 grid gap-6" novalidate>
+  <form id="text" method="post" action="#text" class="mt-6 grid gap-6" novalidate>
     {sha && <input type="hidden" name="sha" value={sha} />}
     {/* Pressing Enter in a box submits with the first button in the form.
         Make that "save", not one of the "Add" buttons further down. */}
     <button type="submit" name="action" value="save" class="sr-only" tabindex="-1" aria-hidden="true">Save</button>
 
     {formError && (
-      <p role="alert" class="rounded border border-[#B42318] bg-white p-3 font-semibold text-[#B42318]">{formError}</p>
+      <p role="alert" class="rounded border border-[#B42318] bg-white p-3 font-semibold text-[#B42318]">
+        {formError}{" "}
+        {firstError && <a href={`#${firstError.id}`} class="underline">{firstError.path === "editor" ? "Go to your name" : "Go to the first one"}</a>}
+      </p>
     )}
 
     {links.length > 0 && (
@@ -134,7 +156,7 @@ const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
                 type={f.kind === "email" ? "email" : "url"}
                 value={text.links?.[f.key] ?? ""}
                 maxlength="300"
-                class={`${box} max-w-xl`}
+                class={`${box} max-w-xl scroll-mt-16`}
                 aria-invalid={errors[name] ? "true" : undefined}
                 aria-describedby={errors[name] ? errId(name) : undefined}
               />
@@ -152,7 +174,7 @@ const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
 
           {g.items.map((item) =>
             item.kind === "text" ? (
-              <div>
+              <div id={boxId(item.path)} class="scroll-mt-4">
                 <p class="font-semibold text-ink" id={`lbl-${item.path}`}>{item.label}</p>
                 <div class="mt-1 grid gap-3 md:grid-cols-2">
                   {(["en", "az"] as const).map((lang) => (
@@ -164,8 +186,8 @@ const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
                           rows={rows(item.en, item.az)}
                           maxlength={MAX_TEXT}
                           lang={lang}
-                          class={box}
-                          aria-invalid={errors[item.path] ? "true" : undefined}
+                          class={area}
+                          aria-invalid={invalid(item.path, item[lang])}
                           aria-describedby={errors[item.path] ? errId(item.path) : undefined}
                         >{item[lang]}</textarea>
                       ) : (
@@ -175,7 +197,7 @@ const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
                           maxlength={MAX_TEXT}
                           lang={lang}
                           class={box}
-                          aria-invalid={errors[item.path] ? "true" : undefined}
+                          aria-invalid={invalid(item.path, item[lang])}
                           aria-describedby={errors[item.path] ? errId(item.path) : undefined}
                         />
                       )}
@@ -189,26 +211,26 @@ const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
                 <input type="hidden" name={`count::${item.path}`} value={item.items.length} />
                 {item.items.length === 0 && <p class="text-ink-muted">No {item.itemLabel.toLowerCase()}s yet. This part of the page stays hidden until you add one.</p>}
                 {item.items.map((it, i) => (
-                  <div class="grid gap-3 rounded border border-line-soft bg-cream p-4">
+                  <div id={i === item.items.length - 1 ? `last-${slugOf(item.path)}` : undefined} class="grid scroll-mt-4 gap-3 rounded border border-line-soft bg-cream p-4">
                     <p class="font-semibold">{item.itemLabel} {i + 1}</p>
                     {item.fields.map((f) => {
                       const path = `${item.path}.${i}.${f.key}`;
                       return (
-                        <div>
+                        <div id={boxId(path)} class="scroll-mt-4">
                           <p class="text-sm font-semibold">{f.label}</p>
                           <div class="mt-1 grid gap-3 md:grid-cols-2">
                             {(["en", "az"] as const).map((lang) => (
                               <label class="block text-sm text-ink-muted">
                                 {lang === "en" ? "English" : "Azerbaijani"}
                                 {f.long ? (
-                                  <textarea name={fieldName(lang, path)} rows="3" maxlength={MAX_TEXT} lang={lang} class={box} aria-invalid={errors[path] ? "true" : undefined}>{it[lang][f.key]}</textarea>
+                                  <textarea name={fieldName(lang, path)} rows={rows(it.en[f.key], it.az[f.key])} maxlength={MAX_TEXT} lang={lang} class={area} aria-invalid={invalid(path, it[lang][f.key])} aria-describedby={errors[path] ? errId(path) : undefined}>{it[lang][f.key]}</textarea>
                                 ) : (
-                                  <input name={fieldName(lang, path)} value={it[lang][f.key]} maxlength={MAX_TEXT} lang={lang} class={box} aria-invalid={errors[path] ? "true" : undefined} />
+                                  <input name={fieldName(lang, path)} value={it[lang][f.key]} maxlength={MAX_TEXT} lang={lang} class={box} aria-invalid={invalid(path, it[lang][f.key])} aria-describedby={errors[path] ? errId(path) : undefined} />
                                 )}
                               </label>
                             ))}
                           </div>
-                          {errors[path] && <p class="mt-1 text-sm font-semibold text-[#B42318]">{errors[path]}</p>}
+                          {errors[path] && <p id={errId(path)} class="mt-1 text-sm font-semibold text-[#B42318]">{errors[path]}</p>}
                         </div>
                       );
                     })}
@@ -218,7 +240,7 @@ const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
                     </label>
                   </div>
                 ))}
-                <button type="submit" name="action" value={`add:${item.path}`} class="justify-self-start rounded border border-deep px-4 py-2 font-semibold text-deep hover:bg-deep-050">
+                <button type="submit" name="action" value={`add:${item.path}`} formaction={`#last-${slugOf(item.path)}`} class="justify-self-start rounded border border-deep px-4 py-2 font-semibold text-deep hover:bg-deep-050">
                   + Add a {item.itemLabel.toLowerCase()}
                 </button>
               </div>
@@ -232,9 +254,9 @@ const errId = (path: string) => `err-${path.replace(/[^a-zA-Z0-9]/g, "-")}`;
       <legend class="px-1 font-display text-lg font-bold text-deep">Save</legend>
       <div>
         <label for="editor" class="block font-semibold">Your name</label>
-        <input id="editor" name="editor" value={editor} maxlength="60" autocomplete="name" class={`${box} max-w-sm`} aria-describedby="editor-hint" aria-invalid={errors.editor ? "true" : undefined} />
+        <input id="editor" name="editor" value={editor} maxlength="60" autocomplete="name" class={`${box} max-w-sm scroll-mt-16`} aria-describedby={errors.editor ? "editor-hint editor-error" : "editor-hint"} aria-invalid={errors.editor ? "true" : undefined} />
         <p id="editor-hint" class="mt-1 text-sm text-ink-muted">Kept in the change history so the board can see who changed what. Not shown on the website.</p>
-        {errors.editor && <p class="mt-1 text-sm font-semibold text-[#B42318]">{errors.editor}</p>}
+        {errors.editor && <p id="editor-error" class="mt-1 text-sm font-semibold text-[#B42318]">{errors.editor}</p>}
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <button type="submit" name="action" value="save" class="btn btn-primary">Save changes</button>

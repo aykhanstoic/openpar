@@ -33,16 +33,24 @@ if (c.body) groupFor(c.body.group).fields.push("body");
 groupFor("Publishing");
 
 const input =
-  "mt-1 block w-full rounded border border-line bg-white px-3 py-2 text-base text-ink focus:border-deep focus:outline-none focus:ring-2 focus:ring-deep-050";
+  "mt-1 block w-full rounded border border-line bg-white px-3 py-2 text-base text-ink focus:border-deep focus:outline-none focus:ring-2 focus:ring-deep-050 scroll-mt-16 aria-invalid:border-[#B42318]";
 const label = "block font-semibold text-ink";
 const hint = "mt-1 text-sm text-ink-muted";
 const err = "mt-1 text-sm font-semibold text-[#B42318]";
 const describedBy = (name: string, hasHint: boolean) =>
   [hasHint ? `${name}-hint` : "", errors[name] ? `${name}-error` : ""].filter(Boolean).join(" ") || undefined;
+/* The first field marked in red, in the order the form shows them. */
+const firstError = [...groups.flatMap((g) => g.fields.map((f) => (f === "body" ? "body" : f.name))), "editor"].find((n) => errors[n]);
+/* Preview the photo the way the site crops it. */
+const thumb = (f: Field) =>
+  f.kind === "logo" ? "w-auto bg-white object-contain p-2"
+  : c.id === "board" ? "w-28 bg-cream object-cover"
+  : c.id === "sessions" ? "w-40 bg-white object-contain"
+  : "w-40 bg-cream object-cover";
 const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter(Boolean));
 ---
 
-<form method="post" enctype="multipart/form-data" class="grid gap-6" novalidate>
+<form id="entry" method="post" action="#entry" enctype="multipart/form-data" class="grid gap-6" novalidate>
   <input type="hidden" name="action" value="save" />
   {sha && <input type="hidden" name="sha" value={sha} />}
 
@@ -52,7 +60,8 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
     ) : (
       Object.keys(errors).length > 0 && (
         <p role="alert" class="rounded border border-[#B42318] bg-white p-3 font-semibold text-[#B42318]">
-          Nothing was saved. Fix the fields marked in red below.
+          Nothing was saved. Fix the fields marked in red below.{" "}
+          {firstError && <a href={`#${firstError === "body" ? "body" : `f-${firstError}`}`} class="underline">Go to the first one</a>}
         </p>
       )
     )
@@ -70,7 +79,7 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
                 <label for="body" class={label}>
                   {c.body!.label} <span class="font-normal text-ink-muted">(optional)</span>
                 </label>
-                <textarea id="body" name="body" rows="12" maxlength="20000" class={input} aria-describedby={describedBy("body", true)}>{values.body}</textarea>
+                <textarea id="body" name="body" rows="12" maxlength="20000" class={`${input} field-sizing-content min-h-72`} aria-invalid={errors.body ? "true" : undefined} aria-describedby={describedBy("body", true)}>{values.body}</textarea>
                 <p id="body-hint" class={hint}>
                   {c.body!.hint} Leave an empty line between paragraphs. A line starting with <code>## </code> becomes a
                   heading, and <code>**words**</code> become bold.
@@ -97,24 +106,24 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
                     <img
                       src={keptPhoto}
                       alt={`Chosen ${f.label.toLowerCase()} (not saved yet)`}
-                      class:list={["h-28 rounded border border-line", f.kind === "logo" ? "w-auto bg-white object-contain p-2" : "w-40 bg-cream object-cover"]}
+                      class:list={["h-28 rounded border border-line", thumb(f)]}
                       data-preview-for={id}
                     />
                   ) : current ? (
                     <img
                       src={`/admin/image?p=${encodeURIComponent(repoPathOfImage(current))}`}
                       alt={`Current ${f.label.toLowerCase()}`}
-                      class:list={["h-28 rounded border border-line", f.kind === "logo" ? "w-auto bg-white object-contain p-2" : "w-40 bg-cream object-cover"]}
+                      class:list={["h-28 rounded border border-line", thumb(f)]}
                       data-preview-for={id}
                     />
                   ) : (
-                    <div class="grid h-28 w-40 place-items-center rounded border-2 border-dashed border-line text-sm text-ink-muted" data-preview-for={id}>
+                    <div class:list={["grid h-28 place-items-center rounded border-2 border-dashed border-line text-center text-sm text-ink-muted", c.id === "board" ? "w-28" : "w-40", f.kind === "logo" || c.id === "sessions" ? "object-contain" : "object-cover"]} data-preview-for={id}>
                       No {f.label.toLowerCase()} yet
                     </div>
                   )}
                   <div class="grid gap-2">
                     <label for={id} class="text-sm font-semibold">{current ? "Replace with a new one" : `Choose a ${f.label.toLowerCase()}`}</label>
-                    <input id={id} name={`${f.name}__file`} type="file" accept={ACCEPT} data-photo={f.kind ?? "photo"} class="max-w-full text-sm file:me-3 file:cursor-pointer file:rounded file:border file:border-solid file:border-deep file:bg-white file:px-4 file:py-2 file:font-semibold file:text-deep hover:file:bg-deep-050" aria-describedby={describedBy(f.name, Boolean(f.hint))} />
+                    <input id={id} name={`${f.name}__file`} type="file" accept={ACCEPT} data-photo={f.kind ?? "photo"} class="max-w-full scroll-mt-40 text-sm file:me-3 file:cursor-pointer file:rounded file:border file:border-solid file:border-deep file:bg-white file:px-4 file:py-2 file:font-semibold file:text-deep hover:file:bg-deep-050" aria-describedby={describedBy(f.name, Boolean(f.hint))} />
                     {(current || keptPhoto) && (
                       <label class="flex items-center gap-2 text-sm">
                         <input type="checkbox" name={`${f.name}__remove`} class="h-4 w-4" /> Remove the {f.label.toLowerCase()}
@@ -147,7 +156,7 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
 
           if (f.type === "checkboxes") {
             return (
-              <fieldset aria-describedby={describedBy(f.name, Boolean(f.hint))}>
+              <fieldset id={id} class="scroll-mt-4" aria-describedby={describedBy(f.name, Boolean(f.hint))}>
                 <legend class={label}>{f.label}</legend>
                 <div class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
                   {[...f.options!, ...[...picked(f.name)].filter((v) => !f.options!.some((o) => o.value === v)).map((v) => ({ value: v, label: v }))].map((o) => (
@@ -176,7 +185,7 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
                   {choices.map((o) => <option value={o.value} selected={values[f.name] === o.value}>{o.label}</option>)}
                 </select>
               ) : f.type === "textarea" ? (
-                <textarea id={id} name={f.name} rows={f.max && f.max > 1000 ? 12 : 3} maxlength={f.max} class={input} aria-describedby={describedBy(f.name, Boolean(f.hint))} aria-invalid={invalid}>{values[f.name]}</textarea>
+                <textarea id={id} name={f.name} rows={f.max && f.max > 1000 ? 12 : 3} maxlength={f.max} class={`${input} field-sizing-content ${f.max && f.max > 1000 ? "min-h-72" : "min-h-24"}`} aria-describedby={describedBy(f.name, Boolean(f.hint))} aria-invalid={invalid}>{values[f.name]}</textarea>
               ) : (
                 <input
                   id={id}

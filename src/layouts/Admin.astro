@@ -43,12 +43,12 @@ Astro.response.headers.set("Referrer-Policy", "same-origin");
     <header class="border-b border-line bg-white">
       <div class="mx-auto flex max-w-3xl items-center gap-4 px-4 py-4">
         <a href="/admin/" class="font-display text-lg font-bold text-deep">EYP Azerbaijan · Editor</a>
-        <a href="/en/" class="ms-auto text-sm text-ink-muted underline hover:text-deep">View site</a>
+        <a href="/en/" class="ms-auto py-1 text-sm text-ink-muted underline hover:text-deep">View site</a>
         {
           loggedIn && (
             <form method="post" action="/admin/">
               <input type="hidden" name="action" value="logout" />
-              <button type="submit" class="text-sm font-semibold text-deep underline">Log out</button>
+              <button type="submit" class="py-1 text-sm font-semibold text-deep underline">Log out</button>
             </form>
           )
         }

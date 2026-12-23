@@ -16,7 +16,6 @@
     var img = document.createElement("img");
     img.alt = "Chosen photo (not saved yet)";
     img.className = slot.className.replace("border-dashed", "").replace("grid", "block");
-    img.style.objectFit = input.dataset.photo === "logo" ? "contain" : "cover";
     img.src = URL.createObjectURL(file);
     img.setAttribute("data-preview-for", input.id);
     slot.replaceWith(img);

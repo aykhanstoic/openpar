@@ -43,7 +43,7 @@ const areas = [
   {
     href: "/admin/pages/",
     title: "Page text",
-    body: `The wording on the ${PAGES.length} pages of the site (About us, What is EYP?, Get involved, Contact...), in English and Azerbaijani.`,
+    body: `The wording on the ${PAGES.filter((p) => p.id !== "site").length} pages of the site (About us, What is EYP?, Get involved, Contact...) and the menu, footer and buttons, in English and Azerbaijani.`,
   },
   {
     href: "/admin/photos",
@@ -114,9 +114,6 @@ const areas = [
             </li>
           ))}
         </ul>
-        <p class="mt-8 text-sm text-ink-muted">
-          Not editable here: the menu, buttons and footer labels. Ask whoever manages the website for those.
-        </p>
       </section>
     )
   }
