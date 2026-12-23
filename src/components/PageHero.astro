@@ -17,12 +17,12 @@ const t = useTranslations(locale);
 <section class="bg-sky">
   <div class="wrap pb-12 pt-6">
     <nav class="text-small text-ink-muted" aria-label="Breadcrumb">
-      <a href={localePath(locale)} class="hover:text-deep">{t.nav.home}</a>
+      <a href={localePath(locale)} class="-my-1 inline-block py-1 hover:text-deep">{t.nav.home}</a>
       {
         parent && (
           <>
             <span class="mx-2 opacity-50">/</span>
-            <a href={localePath(locale, parent.path)} class="hover:text-deep">
+            <a href={localePath(locale, parent.path)} class="-my-1 inline-block py-1 hover:text-deep">
               {parent.label}
             </a>
           </>
