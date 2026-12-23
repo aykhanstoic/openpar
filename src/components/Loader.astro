@@ -1,13 +1,20 @@
 ---
 /**
  * Loading screen: the buta draws itself while the next page, or a save in
- * /admin, is on its way. Hidden unless the wait is long enough to notice, so
- * quick pages never flash it. Sits under the header, which stays usable.
+ * /admin, is on its way. With `intro` it also opens every page: the buta draws
+ * once and the page fades in, all in CSS, so a missing script can never leave
+ * the page covered. Sits under the header, which stays usable.
  */
 import Buta from "./Buta.astro";
+
+interface Props {
+  intro?: boolean;
+}
+
+const { intro = false } = Astro.props;
 ---
 
-<div id="page-loader" class="page-loader" hidden aria-hidden="true">
+<div id="page-loader" class:list={["page-loader", intro && "is-intro"]} hidden={!intro} aria-hidden="true">
   <Buta simple stroke={5} class="page-loader-buta" />
 </div>
 
@@ -44,6 +51,20 @@ import Buta from "./Buta.astro";
   .page-loader :global(path:nth-child(9)) { animation-delay: 0.4s; }
   .page-loader :global(path:nth-child(10)) { animation-delay: 0.45s; }
 
+  /* Opening a page: drawn once in 0.9s, then the page shows through. */
+  .page-loader.is-intro {
+    background: var(--color-sky);
+    pointer-events: none;
+    animation: loader-out 0.2s ease-out 0.9s both;
+  }
+  .page-loader.is-intro :global(path) {
+    animation-name: loader-draw-once;
+    animation-duration: 0.45s;
+    animation-iteration-count: 1;
+  }
+  @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+  @keyframes loader-draw-once { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
   @keyframes loader-in { from { opacity: 0; } }
   @keyframes loader-draw {
     0% { stroke-dashoffset: 1; }
@@ -51,8 +72,9 @@ import Buta from "./Buta.astro";
     95%, 100% { stroke-dashoffset: -1; }
   }
 
-  /* No motion: the finished buta, standing still. */
+  /* No motion: no opening, and a finished buta standing still on slow loads. */
   @media (prefers-reduced-motion: reduce) {
+    .page-loader.is-intro { display: none; }
     .page-loader,
     .page-loader :global(path) { animation: none; }
   }
@@ -66,7 +88,9 @@ import Buta from "./Buta.astro";
   function hide() {
     clearTimeout(showTimer);
     clearTimeout(giveUp);
-    if (loader) loader.hidden = true;
+    if (!loader) return;
+    loader.hidden = true;
+    loader.classList.remove("is-intro");
   }
 
   function start() {
@@ -100,5 +124,12 @@ import Buta from "./Buta.astro";
   });
 
   /* The Back button can bring this page back exactly as it was left. */
-  window.addEventListener("pageshow", hide);
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) hide();
+  });
+
+  /* The opening has faded out. The lines' own animations end here too. */
+  loader?.addEventListener("animationend", (e) => {
+    if (e.target === loader && loader.classList.contains("is-intro")) hide();
+  });
 </script>
