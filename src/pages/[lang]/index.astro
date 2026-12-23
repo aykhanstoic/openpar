@@ -19,6 +19,7 @@ const t = useTranslations(locale);
 const sessions = await getCollection("sessions");
 const nextSession = upcomingSessions(sessions, locale)[0];
 
+const heroPhotos = filledSlots(photos as PhotosFile, "home-hero");
 const galleryPhotos = filledSlots(photos as PhotosFile, "home-gallery");
 
 const posts = (await getCollection("news", ({ data }) => !data.draft))
@@ -42,9 +43,14 @@ const activities = [1, 2, 3, 4].map((n) => ({
 
 <Base locale={locale} title={t.nav.home} bareTitle>
   <!-- ================================================================ hero -->
-  <!-- The headline beside one photo, uploaded in /admin/photos. -->
-  <section class="overflow-hidden bg-sky">
-    <div class="wrap grid gap-12 pb-12 pt-10 lg:grid-cols-[1fr_1.12fr] lg:items-center lg:gap-12 lg:pb-16 lg:pt-12">
+  <!-- The headline over the buta, tonal indigo on light as in the EYP guide.
+       A photo uploaded in /admin/photos sits beside the headline, on top of it. -->
+  <section class="relative isolate overflow-hidden bg-sky">
+    <Buta
+      class="pointer-events-none absolute -bottom-28 -right-20 -z-10 h-72 w-auto text-deep/50 lg:-right-64 lg:bottom-auto lg:top-4 lg:h-[120%] lg:text-deep/70 xl:-right-40"
+      stroke={1}
+    />
+    <div class="wrap grid gap-12 pb-48 pt-10 lg:min-h-[36rem] lg:grid-cols-[1fr_1.12fr] lg:items-center lg:gap-12 lg:pb-16 lg:pt-12">
       <div>
         <h1 class="text-hero text-deep">
           {t.home.title}<br />{t.home.titleAccent}
@@ -64,7 +70,11 @@ const activities = [1, 2, 3, 4].map((n) => ({
         </div>
       </div>
 
-      <PagePhoto spot="home-hero" index={0} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 50vw, 100vw" eager />
+      {
+        heroPhotos.length > 0 && (
+          <PagePhoto spot="home-hero" index={0} locale={locale} class="aspect-[4/3]" sizes="(min-width: 1024px) 50vw, 100vw" eager />
+        )
+      }
     </div>
   </section>
 

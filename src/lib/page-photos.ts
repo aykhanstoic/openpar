@@ -1,7 +1,6 @@
 /**
  * Photo spots on the content pages. A spot stays off the page until its first
- * photo is uploaded in /admin/photos, except home-hero, which shows a
- * placeholder until then.
+ * photo is uploaded in /admin/photos.
  *
  * Data: src/data/photos.json, `{ "<spot>": [ { "file": "pages/x.jpg",
  * "alt": { "en": "...", "az": "..." } } | null, ... ] }`. Files live in
