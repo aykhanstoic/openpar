@@ -17,11 +17,11 @@ const phases = [
   { name: t.whatIsEyp.phase3Name, when: t.whatIsEyp.phase3Duration, body: lines(t.whatIsEyp.phase3Body) },
 ];
 
-/* The first role (delegates) gets the highlighted card. A role's text is its
-   description on the first line, then one line per sub-role ("Title: what they do"). */
-const roles = t.whatIsEyp.roles.map((r, i) => {
+/* A role's text is its description on the first line, then one line per
+   sub-role ("Title: what they do"). */
+const roles = t.whatIsEyp.roles.map((r) => {
   const [intro, ...subRoles] = lines(r.body);
-  return { name: r.name, intro, subRoles: subRoles.map(splitLabel), primary: i === 0 };
+  return { name: r.name, intro, subRoles: subRoles.map(splitLabel) };
 });
 
 /* "President: Leads the team" → label + text; lines without a short label stay whole. */
@@ -130,53 +130,25 @@ const nots = t.whatIsEyp.nots;
         <p class="mt-4 text-body leading-relaxed">{t.whatIsEyp.rolesLead}</p>
       </div>
 
-      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <!-- One row per role: name, what the team does, then who is in it. -->
+      <div class="mt-10 divide-y divide-line border-y border-line">
         {
           roles.map((role) => (
-            <article
-              class:list={[
-                "card p-6",
-                role.primary && "border-deep/25 bg-deep text-white",
-              ]}
-            >
-              <h3
-                class:list={[
-                  "font-display text-h3 font-bold",
-                  role.primary && "text-white",
-                ]}
-              >
-                {role.name}
-              </h3>
-              <p
-                class:list={[
-                  "mt-2 text-body leading-relaxed",
-                  role.primary ? "text-white/80" : "text-ink-muted",
-                ]}
-              >
-                {role.intro}
-              </p>
-              {role.subRoles.length > 0 && (
-                <ul
-                  class:list={[
-                    "mt-4 grid gap-2 text-body leading-relaxed",
-                    role.primary ? "text-white/80" : "text-ink-muted",
-                  ]}
-                >
-                  {role.subRoles.map((sub) => (
-                    <li class="flex gap-2">
-                      <span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
-                      <span>
-                        {sub.label && (
-                          <strong class:list={["font-semibold", role.primary ? "text-white" : "text-ink"]}>
-                            {sub.label}:{" "}
-                          </strong>
-                        )}
+            <article class="grid gap-2 py-8 lg:grid-cols-[1fr_3fr] lg:gap-12">
+              <h3 class="font-display text-h3 font-bold text-deep">{role.name}</h3>
+              <div>
+                <p class="max-w-[75ch] text-body leading-relaxed">{role.intro}</p>
+                {role.subRoles.length > 0 && (
+                  <ul class="mt-6 grid gap-4 text-body leading-relaxed md:grid-cols-3 md:gap-8">
+                    {role.subRoles.map((sub) => (
+                      <li class="text-ink-muted">
+                        {sub.label && <strong class="block font-semibold text-ink">{sub.label}</strong>}
                         {sub.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </article>
           ))
         }
