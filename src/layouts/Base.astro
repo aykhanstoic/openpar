@@ -4,6 +4,7 @@ import "@fontsource-variable/source-sans-3";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Loader from "../components/Loader.astro";
 import { useTranslations, locales, stripLocale, localePath, type Locale } from "../i18n/ui";
 
 interface Props {
@@ -81,5 +82,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://eyp.az");
     </main>
 
     <Footer locale={locale} />
+    <Loader />
   </body>
 </html>
