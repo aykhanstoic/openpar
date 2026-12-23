@@ -96,15 +96,15 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
                   {keptPhoto ? (
                     <img
                       src={keptPhoto}
-                      alt="Chosen photo (not saved yet)"
-                      class:list={["h-28 rounded border border-line bg-cream", f.kind === "logo" ? "w-auto object-contain p-2" : "w-40 object-cover"]}
+                      alt={`Chosen ${f.label.toLowerCase()} (not saved yet)`}
+                      class:list={["h-28 rounded border border-line", f.kind === "logo" ? "w-auto bg-white object-contain p-2" : "w-40 bg-cream object-cover"]}
                       data-preview-for={id}
                     />
                   ) : current ? (
                     <img
                       src={`/admin/image?p=${encodeURIComponent(repoPathOfImage(current))}`}
                       alt={`Current ${f.label.toLowerCase()}`}
-                      class:list={["h-28 rounded border border-line bg-cream", f.kind === "logo" ? "w-auto object-contain p-2" : "w-40 object-cover"]}
+                      class:list={["h-28 rounded border border-line", f.kind === "logo" ? "w-auto bg-white object-contain p-2" : "w-40 bg-cream object-cover"]}
                       data-preview-for={id}
                     />
                   ) : (
@@ -113,7 +113,7 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
                     </div>
                   )}
                   <div class="grid gap-2">
-                    <label for={id} class="text-sm font-semibold">{current ? "Replace with a new one" : "Choose a photo"}</label>
+                    <label for={id} class="text-sm font-semibold">{current ? "Replace with a new one" : `Choose a ${f.label.toLowerCase()}`}</label>
                     <input id={id} name={`${f.name}__file`} type="file" accept={ACCEPT} data-photo={f.kind ?? "photo"} class="text-sm" aria-describedby={describedBy(f.name, Boolean(f.hint))} />
                     {(current || keptPhoto) && (
                       <label class="flex items-center gap-2 text-sm">
@@ -123,7 +123,7 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
                   </div>
                 </div>
                 <p id={`${f.name}-hint`} class={hint}>
-                  {f.hint} JPG, PNG or WebP. Big photos are shrunk automatically, and hidden location data is removed.
+                  {f.hint} {f.kind === "logo" ? "JPG, PNG or WebP." : "JPG, PNG or WebP. Big photos are shrunk automatically, and hidden location data is removed."}
                 </p>
                 {errors[f.name] && <p id={`${f.name}-error`} class={err}>{errors[f.name]}</p>}
               </div>

@@ -55,7 +55,8 @@ async function processBuffer(input: Buffer, kind: ImageKind): Promise<Processed>
   try {
     let img = sharp(input, { failOn: "error" }).rotate();
     if (kind === "logo") {
-      img = img.resize({ width: 800, height: 800, fit: "inside", withoutEnlargement: true });
+      // Empty margins would make the logo look smaller than its neighbours on the page.
+      img = img.trim({ threshold: 12 }).resize({ width: 800, height: 800, fit: "inside", withoutEnlargement: true });
       return { data: await img.png({ compressionLevel: 9 }).toBuffer(), ext: "png" };
     }
     img = img.resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true });

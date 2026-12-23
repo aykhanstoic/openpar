@@ -189,17 +189,20 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     folder: { dir: "src/content/partners", ext: "md" },
     label: "Partners",
     singular: "partner",
-    description: "Organisations shown on the Partners page and in the footer.",
+    description: "Organisations shown on the Partners page.",
     fields: [
-      { group: "The partner", name: "name", label: "Name", type: "text", required: true, max: 120 },
+      { group: "The partner", name: "name", label: "Name (English)", type: "text", required: true, max: 120 },
+      { group: "The partner", name: "nameAz", label: "Name (Azerbaijani)", type: "text", max: 120, hint: "If empty, the English name is shown on the Azerbaijani page." },
       { group: "The partner", name: "url", label: "Website", type: "url" },
-      { group: "The partner", name: "tier", label: "Kind of partner", type: "select", required: true, options: [{ value: "supporting", label: "Supporting partner" }, { value: "principal", label: "Principal partner" }, { value: "in-kind", label: "In-kind partner" }] },
-      { group: "The partner", name: "logo", label: "Logo", type: "image", kind: "logo", hint: "A PNG with a transparent background looks best. Without a logo, the name is shown." },
-      { group: "The partner", name: "order", label: "Position in the list", type: "number", required: true, hint: "Lower numbers are shown first." },
+      { group: "The partner", name: "size", label: "Logo size", type: "select", required: true, options: [{ value: "regular", label: "Regular" }, { value: "large", label: "Large, in the top rows" }], hint: "Large is for the few best-known partners. They come before all the others." },
+      { group: "The partner", name: "logo", label: "Logo", type: "image", kind: "logo", hint: "Shown on white, so use the coloured version, not a white one. Empty space around it is cut off. Without a logo, only the name is shown." },
+      { group: "The partner", name: "order", label: "Position in the list", type: "number", required: true, hint: "Lower numbers are shown first, among logos of the same size. The numbers go up in tens: 15 puts a logo between 10 and 20." },
     ],
     slug: (v) => slugify(v.name),
-    summary: (d) => [String(d.tier ?? "")],
-    sortKey: (d) => String(d.order ?? 50).padStart(4, "0"),
+    summary: (d) => [d.size === "large" ? "Large logo" : "Regular logo", `Position ${d.order ?? 50}`],
+    /* Same order as the page: large logos first, then by position. */
+    sortKey: (d) => `${d.size === "large" ? "a" : "b"}${String(d.order ?? 50).padStart(4, "0")}`,
+    publicPath: () => "partners/",
   },
 };
 

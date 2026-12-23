@@ -353,7 +353,6 @@ const GROUP_TITLES: Record<string, string> = {
   before: "\"Before you write\" box",
   direct: "Who to write to",
   who: "Who can take part",
-  current: "Partner list",
 };
 
 const TOP_KEYS = new Set(["title", "titleAccent", "lead", "ctaPrimary", "ctaSecondary", "warningTitle", "warningBody"]);
@@ -384,9 +383,6 @@ const FULL_LABELS: Record<string, string> = {
   resolutions: "Resolutions booklet link",
   aboutThisSession: "Heading above the description",
   relatedSession: "\"Related session\" label",
-  currentPrincipal: "Heading above principal partners",
-  currentSupporting: "Heading above supporting partners",
-  currentInKind: "Heading above in-kind partners",
   backLabel: "Back link",
   detailBackLabel: "Back link",
   empty: "Text when there are no posts",

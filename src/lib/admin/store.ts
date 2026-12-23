@@ -72,6 +72,10 @@ const idsFrom = (names: string[], folder: Folder) =>
 
 /* ---------------------------------------------------------------- GitHub */
 
+/* File contents by git blob sha. A sha names exactly one content, so this never
+   goes stale; it saves one request per file each time a list is opened. */
+const blobs = new Map<string, string>();
+
 function githubStore(folder: Folder, token: string, repo: string, branch: string): Store {
   const api = `https://api.github.com/repos/${repo}/contents`;
   const headers = {
@@ -126,7 +130,9 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
     if (res.status === 404) return null;
     if (!res.ok) throw await unreadable(res, id);
     const j = (await res.json()) as { content: string; sha: string };
-    return { id, content: Buffer.from(j.content, "base64").toString("utf8"), sha: j.sha };
+    const content = Buffer.from(j.content, "base64").toString("utf8");
+    blobs.set(j.sha, content);
+    return { id, content, sha: j.sha };
   }
 
   async function put(id: string, content: string, message: string, sha?: string) {
@@ -154,9 +160,16 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
       const res = await call(`${api}/${folder.dir}?${ref}`);
       if (res.status === 404) return [];
       if (!res.ok) throw await unreadable(res, folder.dir);
-      const entries = (await res.json()) as { name: string; type: string }[];
+      const entries = (await res.json()) as { name: string; type: string; sha: string }[];
       const ids = idsFrom(entries.filter((e) => e.type === "file").map((e) => e.name), folder);
-      const files = await Promise.all(ids.map(get));
+      const shas = new Map(entries.map((e) => [e.name, e.sha]));
+      const files = await Promise.all(
+        ids.map((id) => {
+          const sha = shas.get(`${id}.${folder.ext}`)!;
+          const content = blobs.get(sha);
+          return content === undefined ? get(id) : { id, content, sha };
+        }),
+      );
       return files.filter((f): f is StoredFile => f !== null);
     },
     create: (id, content, message) => put(id, content, message),

@@ -114,9 +114,11 @@ const partners = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      nameAz: z.string().optional(),
       url: httpsUrl.optional(),
       logo: image().optional(),
-      tier: z.enum(["principal", "supporting", "in-kind"]).default("supporting"),
+      /** Large logos fill the top rows of the Partners page. */
+      size: z.enum(["large", "regular"]).default("regular"),
       order: z.number().default(50),
     }),
 });

@@ -55,8 +55,7 @@
     "routeNewCta": "What is EYP?",
     "routeMemberTitle": "I am a member or alumnus",
     "routeMemberBody": "Open calls for delegates and officials, training rounds, and ways to stay useful to the organisation after you age out.",
-    "routeMemberCta": "Open calls",
-    "partnersEyebrow": "Supported by"
+    "routeMemberCta": "Open calls"
   },
   "az": {
     "title": "Sizin səsiniz.",
@@ -114,7 +113,6 @@
     "routeNewCta": "AGP nədir?",
     "routeMemberTitle": "Üzv və ya məzunam",
     "routeMemberBody": "Nümayəndə və rəsmi şəxs çağırışları, təlim mərhələləri və yaş həddini keçdikdən sonra təşkilata faydalı qalmağın yolları.",
-    "routeMemberCta": "Açıq çağırışlar",
-    "partnersEyebrow": "Dəstəkçilərimiz"
+    "routeMemberCta": "Açıq çağırışlar"
   }
 }
