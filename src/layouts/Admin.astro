@@ -5,7 +5,6 @@
  */
 import "@fontsource-variable/source-sans-3";
 import "../styles/global.css";
-import Loader from "../components/Loader.astro";
 
 interface Props {
   title: string;
@@ -58,6 +57,5 @@ Astro.response.headers.set("Referrer-Policy", "same-origin");
     <main class="mx-auto max-w-3xl px-4 py-8">
       <slot />
     </main>
-    <Loader />
   </body>
 </html>
