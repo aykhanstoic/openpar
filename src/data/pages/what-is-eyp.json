@@ -1,7 +1,6 @@
 {
   "en": {
     "title": "What is EYP?",
-    "lead": "The format is unusual enough that it is worth explaining properly. This page is the whole thing — what a session is, what happens on each day, and who does what.",
     "activitiesEyebrow": "Our activities",
     "activitiesTitle": "Learning beyond the classroom",
     "activitiesBody": "At EYP Azerbaijan, learning is based on experience, participation and collaboration. Our events provide young people with opportunities to explore complex issues, exchange perspectives and develop practical skills in an interactive environment.\nRather than relying on traditional classroom methods, our educational approach encourages participants to take ownership of their learning, work with others and reflect on their experiences.\nFrom their first session as a delegate to taking on leadership and organisational responsibilities, participants can continuously discover new ways to challenge themselves and contribute to the community.",
@@ -41,7 +40,6 @@
     "sessionBody": "Sessions are at the heart of the European Youth Parliament experience. They bring young people together to explore contemporary issues through a participatory educational format inspired by parliamentary procedures.\nDuring a session, participants, known as delegates, are divided into committees and assigned topics related to current societal, political, economic or environmental challenges.\nWith the guidance of experienced facilitators, delegates research their topics, discuss different perspectives and collaboratively develop proposed solutions. These solutions are subsequently presented and debated before the wider assembly.\nAlthough the format draws inspiration from the European Parliament, EYP sessions are educational experiences rather than official political proceedings.",
     "formatEyebrow": "The format",
     "formatTitle": "The three stages of a session",
-    "formatNote": "The order is not decorative. Each phase only works because the one before it happened.",
     "phase1Name": "Teambuilding",
     "phase1Duration": "Day one",
     "phase1Body": "Every session begins with activities designed to help participants get to know one another, establish trust and develop a sense of belonging within their committee.\nThrough interactive games and collaborative challenges, delegates learn to communicate effectively, appreciate different personalities and transform a group of individuals into a cohesive team.",
@@ -84,27 +82,10 @@
     ],
     "whoEyebrow": "Eligibility",
     "whoTitle": "Who can take part",
-    "whoBody": "The EYP works with people aged 14 to 28. Delegate places at most sessions go to secondary school students; chairing, organising and media roles are usually taken by people who have already attended a session as a delegate. You do not need to study politics, and you do not need to have debated before.",
-    "notEyebrow": "Worth being clear about",
-    "notTitle": "What it is not",
-    "nots": [
-      {
-        "title": "Not a competition with a prize",
-        "body": "Selection sessions do pick a delegation for an International Session, but there is no trophy and no ranking of delegates. Most sessions select nobody at all."
-      },
-      {
-        "title": "Not party politics",
-        "body": "The EYP holds no political mandate and endorses no party. You argue a position because you have thought about it, not because an organisation handed it to you."
-      },
-      {
-        "title": "Not a debating club",
-        "body": "There is no scoring, no rebuttal timer, and no winning side. The output is a negotiated document that a majority is willing to vote for."
-      }
-    ]
+    "whoBody": "The EYP works with people aged 14 to 28. Delegate places at most sessions go to secondary school students; chairing, organising and media roles are usually taken by people who have already attended a session as a delegate. You do not need to study politics, and you do not need to have debated before."
   },
   "az": {
     "title": "AGP nədir?",
-    "lead": "Format kifayət qədər qeyri-adidir və düzgün izah olunmağa dəyər. Bu səhifə hər şeyi əhatə edir: sessiya nədir, hər gün nə baş verir və kim nə edir.",
     "activitiesEyebrow": "Fəaliyyətimiz",
     "activitiesTitle": "Qeyri-formal təhsil və təcrübə mübadiləsi",
     "activitiesBody": "AGP Azərbaycanın maarifləndirici tədbirlərində gənclər aktual məsələləri birlikdə araşdırır, müzakirələrdə iştirak edir və öz təcrübələrini həmyaşıdları ilə bölüşürlər.\nQeyri-formal təhsilin bu üsulu iştirakçılara müstəqil araşdırma aparmaq, komanda şəklində çalışmaq və qazandıqları təcrübədən nəticə çıxarmaq imkanı verir.\nİlk dəfə sessiyalarımıza nümayəndə qismində qatılan gənclər sonradan komitə sədri, təşkilatçı və ya komanda rəhbəri kimi fəaliyyətlərini davam etdirə, qazandıqları təcrübəni yeni iştirakçılarla bölüşə bilərlər.",
@@ -144,7 +125,6 @@
     "sessionBody": "Sessiyalar Avropa Gənclər Parlamentinin fəaliyyətinin əsasını təşkil edir. Bu maarifləndirici tədbirlər çərçivəsində gənclər parlamentin iş qaydalarına uyğun olaraq aktual məsələlər ətrafında müzakirələr aparırlar.\nSessiyada nümayəndə qismində iştirak edən gənclər komitələrə bölünürlər. Hər bir komitəyə müzakirə üçün sosial, siyasi, iqtisadi və ya ekoloji məsələlərə dair ayrıca mövzu təqdim olunur.\nTəcrübəli komitə sədrlərinin rəhbərliyi ilə nümayəndələr mövzu üzrə araşdırma aparır, müxtəlif yanaşmaları nəzərdən keçirir və müəyyən etdikləri problemlərin həllinə dair təkliflər hazırlayırlar. Həmin təkliflər daha sonra Baş Assambleyada ümumi müzakirəyə çıxarılır.\nSessiyaların təşkilində Avropa Parlamentinin iş təcrübəsindən istifadə olunsa da, AGP sessiyaları maarifləndirici xarakter daşıyır və bu sessiyalarda rəsmi siyasi qərarlar qəbul edilmir.",
     "formatEyebrow": "Format",
     "formatTitle": "Sessiyanın üç mərhələsi",
-    "formatNote": "Ardıcıllıq təsadüfi deyil. Hər mərhələ yalnız ondan əvvəlki baş tutduğu üçün işləyir.",
     "phase1Name": "Tanışlıq və komanda quruculuğu",
     "phase1Duration": "Birinci gün",
     "phase1Body": "Hər bir sessiya komitə üzvlərinin bir-birini yaxından tanıması və aralarında qarşılıqlı etimadın yaranması məqsədilə təşkil olunan tanışlıq oyunları və qrup məşğələləri ilə başlayır.\nNümayəndələr birgə tapşırıqları yerinə yetirərkən bir-birinin fərdi xüsusiyyətlərini nəzərə almağı, səmərəli ünsiyyət qurmağı və vahid komanda şəklində çalışmağı öyrənirlər.",
@@ -187,22 +167,6 @@
     ],
     "whoEyebrow": "Kimlər iştirak edə bilər",
     "whoTitle": "İştirak şərtləri",
-    "whoBody": "AGP 14–28 yaş arası gənclərlə işləyir. Əksər sessiyalarda nümayəndə yerləri orta məktəb şagirdlərinə verilir; sədrlik, təşkilatçılıq və media rollarını isə adətən artıq nümayəndə kimi sessiyada iştirak etmiş insanlar tutur. Siyasət təhsili almağınız da, əvvəllər debat etməyiniz də tələb olunmur.",
-    "notEyebrow": "Aydın olmalıdır",
-    "notTitle": "Bu nə deyil",
-    "nots": [
-      {
-        "title": "Mükafatlı yarış deyil",
-        "body": "Seçim sessiyaları Beynəlxalq Sessiya üçün nümayəndə heyəti seçir, lakin kubok yoxdur və nümayəndələr sıralanmır. Sessiyaların çoxunda ümumiyyətlə heç kim seçilmir."
-      },
-      {
-        "title": "Partiya siyasəti deyil",
-        "body": "AGP siyasi mandat daşımır və heç bir partiyanı dəstəkləmir. Mövqeyi ona görə müdafiə edirsiniz ki, onun üzərində düşünmüsünüz — təşkilat sizə onu verdiyi üçün yox."
-      },
-      {
-        "title": "Debat klubu deyil",
-        "body": "Xal sistemi, cavab taymeri və qalib tərəf yoxdur. Nəticə çoxluğun səs verməyə hazır olduğu razılaşdırılmış sənəddir."
-      }
-    ]
+    "whoBody": "AGP 14–28 yaş arası gənclərlə işləyir. Əksər sessiyalarda nümayəndə yerləri orta məktəb şagirdlərinə verilir; sədrlik, təşkilatçılıq və media rollarını isə adətən artıq nümayəndə kimi sessiyada iştirak etmiş insanlar tutur. Siyasət təhsili almağınız da, əvvəllər debat etməyiniz də tələb olunmur."
   }
 }

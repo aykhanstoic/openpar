@@ -23,7 +23,7 @@ export interface PageInfo {
 
 export const PAGES: PageInfo[] = [
   { id: "home", label: "Home page", description: "The first page visitors see.", path: "" },
-  { id: "what-is-eyp", label: "What is EYP?", description: "The session format, roles and who can take part.", path: "what-is-eyp" },
+  { id: "what-is-eyp", label: "What is EYP?", description: "The session format, roles and who can take part. The explanation of EYP at the top is edited under About us.", path: "what-is-eyp" },
   { id: "about", label: "About us", description: "About EYP, mission, values, structure, departments, history and network.", path: "about" },
   { id: "participate", label: "Get involved", description: "How to take part, routes for each audience, FAQ.", path: "participate" },
   { id: "sessions", label: "Sessions page", description: "Headings and notes around the list of sessions.", path: "sessions" },
@@ -163,14 +163,6 @@ export const LISTS: Record<string, { label: string; item: string; fields: { key:
     item: "Role",
     fields: [
       { key: "name", label: "Name" },
-      { key: "body", label: "Text", long: true },
-    ],
-  },
-  "what-is-eyp:nots": {
-    label: "What it is not",
-    item: "Point",
-    fields: [
-      { key: "title", label: "Heading" },
       { key: "body", label: "Text", long: true },
     ],
   },
@@ -320,8 +312,6 @@ const GROUP_TITLES: Record<string, string> = {
   what: "What is the EYP",
   faq: "Frequently asked questions",
   faqs: "Frequently asked questions",
-  nots: "What it is not",
-  not: "What it is not",
   s: "Policy sections",
   next: "Next session box",
   glance: "Numbers",

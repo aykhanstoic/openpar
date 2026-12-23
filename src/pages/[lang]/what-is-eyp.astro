@@ -30,11 +30,23 @@ function splitLabel(line: string) {
   return m ? { label: m[1], text: m[2] } : { label: "", text: line };
 }
 
-const nots = t.whatIsEyp.nots;
+/* The explanation of EYP is the About page's text, so it is edited in one place. */
+const about = t.about;
 ---
 
-<Base locale={locale} title={t.whatIsEyp.title} description={t.whatIsEyp.lead}>
-  <PageHero locale={locale} title={t.whatIsEyp.title} lead={t.whatIsEyp.lead} />
+<Base locale={locale} title={t.whatIsEyp.title} description={about.eypBody1}>
+  <PageHero locale={locale} title={t.whatIsEyp.title} lead={about.eypBody1} />
+
+  <!-- =============================================================== EYP -->
+  <section class="section-sm border-b border-line">
+    <div class="wrap">
+      <div class="grid max-w-[75ch] gap-4 text-body leading-relaxed">
+        <p>{about.eypBody2}</p>
+        <p>{about.eypBody3}</p>
+        <p>{about.eypBody4}</p>
+      </div>
+    </div>
+  </section>
 
   <!-- ========================================================== activities -->
   <section id="activities" class="section">
@@ -80,7 +92,6 @@ const nots = t.whatIsEyp.nots;
 
       <div class="mt-12 max-w-[60ch]">
         <h2 class="text-h2">{t.whatIsEyp.formatTitle}</h2>
-        <p class="mt-4 text-body text-ink-muted">{t.whatIsEyp.formatNote}</p>
       </div>
 
       <!-- Three phases as a connected sequence, not three loose cards. -->
@@ -156,14 +167,14 @@ const nots = t.whatIsEyp.nots;
     </div>
   </section>
 
-  <!-- =========================================================== who/not -->
+  <!-- =============================================================== who -->
   <section id="eligibility" class="section">
-    <div class="wrap grid gap-12 lg:grid-cols-2">
+    <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
       <div>
         <h2 class="text-h2">{t.whatIsEyp.whoTitle}</h2>
-        <p class="mt-4 max-w-[60ch] text-body leading-relaxed">
-          {t.whatIsEyp.whoBody}
-        </p>
+      </div>
+      <div>
+        <p class="text-body leading-relaxed">{t.whatIsEyp.whoBody}</p>
 
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={localePath(locale, "participate")} class="btn btn-primary">
@@ -173,21 +184,6 @@ const nots = t.whatIsEyp.nots;
             {t.nav.sessions}
           </a>
         </div>
-      </div>
-
-      <div>
-        <h2 class="text-h2">{t.whatIsEyp.notTitle}</h2>
-
-        <ul class="mt-6 divide-y divide-line border-y border-line">
-          {
-            nots.map((item) => (
-              <li class="py-4">
-                <h3 class="font-display text-h3 font-bold">{item.title}</h3>
-                <p class="mt-1 text-body leading-relaxed">{item.body}</p>
-              </li>
-            ))
-          }
-        </ul>
       </div>
     </div>
   </section>

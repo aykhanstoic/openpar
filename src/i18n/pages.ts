@@ -19,7 +19,7 @@ export interface PageMeta {
 export function pagesFor(t: Dict): PageMeta[] {
   return [
     { slug: "home", path: "", title: t.site.name, description: t.site.description },
-    { slug: "what-is-eyp", path: "what-is-eyp", title: t.whatIsEyp.title, description: t.whatIsEyp.lead },
+    { slug: "what-is-eyp", path: "what-is-eyp", title: t.whatIsEyp.title, description: t.about.eypBody1 },
     { slug: "participate", path: "participate", title: t.participate.title, description: t.participate.lead },
     { slug: "sessions", path: "sessions", title: t.sessions.title, description: t.site.description },
     { slug: "news", path: "news", title: t.news.title, description: t.news.lead },
