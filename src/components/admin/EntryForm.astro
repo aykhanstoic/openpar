@@ -114,7 +114,7 @@ const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter
                   )}
                   <div class="grid gap-2">
                     <label for={id} class="text-sm font-semibold">{current ? "Replace with a new one" : `Choose a ${f.label.toLowerCase()}`}</label>
-                    <input id={id} name={`${f.name}__file`} type="file" accept={ACCEPT} data-photo={f.kind ?? "photo"} class="text-sm" aria-describedby={describedBy(f.name, Boolean(f.hint))} />
+                    <input id={id} name={`${f.name}__file`} type="file" accept={ACCEPT} data-photo={f.kind ?? "photo"} class="max-w-full text-sm file:me-3 file:cursor-pointer file:rounded file:border file:border-solid file:border-deep file:bg-white file:px-4 file:py-2 file:font-semibold file:text-deep hover:file:bg-deep-050" aria-describedby={describedBy(f.name, Boolean(f.hint))} />
                     {(current || keptPhoto) && (
                       <label class="flex items-center gap-2 text-sm">
                         <input type="checkbox" name={`${f.name}__remove`} class="h-4 w-4" /> Remove the {f.label.toLowerCase()}
