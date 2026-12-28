@@ -28,31 +28,10 @@ const faqs = p.faqs;
 <Base locale={locale} title={p.title} description={p.lead}>
   <PageHero locale={locale} title={p.title} lead={p.lead} />
 
-  <!-- ============================================================== why -->
-  <section id="why" class="section">
-    <div class="wrap">
-      <div class="max-w-[60ch]">
-        <h2 class="text-h2">{p.whyTitle}</h2>
-        <p class="mt-4 text-body leading-relaxed">{p.whyBody}</p>
-      </div>
-
-      <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          benefits.map((b) => (
-            <article class="border-t-2 border-deep pt-4">
-              <h3 class="font-display text-h3 font-bold">{b.title}</h3>
-              <p class="mt-2 text-body leading-relaxed">{b.body}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <!-- ============================================================= steps -->
   <!-- The plan asks for an "infographic style" page: this is the spine of it,
        a numbered route rendered as a vertical track rather than prose. -->
-  <section id="steps" class="section bg-cream">
+  <section id="steps" class="section">
     <div class="wrap">
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-12">
       <div class="max-w-[60ch] lg:sticky lg:top-32 lg:self-start">
@@ -98,6 +77,27 @@ const faqs = p.faqs;
           </div>
         )
       }
+    </div>
+  </section>
+
+  <!-- ============================================================== why -->
+  <section id="why" class="section bg-cream">
+    <div class="wrap">
+      <div class="max-w-[60ch]">
+        <h2 class="text-h2">{p.whyTitle}</h2>
+        <p class="mt-4 text-body leading-relaxed">{p.whyBody}</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 lg:grid-cols-4">
+        {
+          benefits.map((b) => (
+            <article class="border-t-2 border-deep pt-4">
+              <h3 class="font-display text-h3 font-bold">{b.title}</h3>
+              <p class="mt-2 text-body leading-relaxed">{b.body}</p>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 
