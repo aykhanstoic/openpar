@@ -1,7 +1,7 @@
 ---
 name: "Elmira Aliyeva"
 role: "Supervisory Board Member"
-roleAz: "Nəzarət Şurasının üzvü"
+roleAz: "Müşahidə Şurasının üzvü"
 group: supervisory
 order: 3
 term: "2023–2025"

@@ -1,7 +1,7 @@
 ---
 name: "Madina Alizada"
 role: "Board Member on Members Coordination"
-roleAz: "İdarə Heyətinin üzvü, üzvlərlə iş"
+roleAz: "Üzvlərlə iş üzrə İdarə Heyətinin üzvü"
 group: executive
 order: 8
 term: "2026–2027"

@@ -1,7 +1,7 @@
 ---
 name: Alim Asgarov
 role: President
-roleAz: Sədr
+roleAz: "Prezident"
 group: executive
 order: 1
 photo: ../../assets/uploads/board/2026-executive-alim-asgarov-jsuyvl.jpg

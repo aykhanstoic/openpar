@@ -1,7 +1,7 @@
 ---
 name: "Nubar Rafiyeva"
 role: "Board Member on Public Relations"
-roleAz: "İdarə Heyətinin üzvü, ictimaiyyətlə əlaqələr"
+roleAz: "İctimaiyyətlə əlaqələr üzrə İdarə Heyətinin üzvü"
 group: executive
 order: 6
 term: "2026–2027"

@@ -1,7 +1,7 @@
 ---
 name: "Rafael Hajibayli"
 role: "Supervisory Board Member"
-roleAz: "Nəzarət Şurasının üzvü"
+roleAz: "Müşahidə Şurasının üzvü"
 group: supervisory
 order: 1
 term: "2021–2023"

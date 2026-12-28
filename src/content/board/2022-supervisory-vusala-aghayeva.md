@@ -1,7 +1,7 @@
 ---
 name: "Vusala Aghayeva"
 role: "Supervisory Board Member"
-roleAz: "Nəzarət Şurasının üzvü"
+roleAz: "Müşahidə Şurasının üzvü"
 group: supervisory
 order: 3
 term: "2021–2023"

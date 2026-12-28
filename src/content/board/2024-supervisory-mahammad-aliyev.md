@@ -1,7 +1,7 @@
 ---
 name: "Mahammad Aliyev"
 role: "Supervisory Board Member"
-roleAz: "Nəzarət Şurasının üzvü"
+roleAz: "Müşahidə Şurasının üzvü"
 group: supervisory
 order: 2
 term: "2023–2025"

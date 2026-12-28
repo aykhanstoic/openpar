@@ -1,7 +1,7 @@
 ---
 name: "Sevda Mansurova"
 role: "Supervisory Board Member"
-roleAz: "Nəzarət Şurasının üzvü"
+roleAz: "Müşahidə Şurasının üzvü"
 group: supervisory
 order: 1
 term: "2023–2025"
