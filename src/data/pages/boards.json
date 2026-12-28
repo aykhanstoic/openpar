@@ -1,9 +1,9 @@
 {
   "en": {
     "executiveTitle": "Executive Board",
-    "executiveLead": "Elected by the membership, responsible for strategy, finances and the annual programme. You can write to any of them directly.",
+    "executiveLead": "The Executive Board, elected by the members of the Union's National Committee, is responsible for determining the organisation's strategic development directions, managing its day-to-day activities, using financial resources efficiently and implementing the annual action plan.",
     "supervisoryTitle": "Supervisory Board",
-    "supervisoryLead": "Independent of the Executive Board. Reviews its decisions and finances, and reports to the membership at the General Assembly.",
+    "supervisoryLead": "The Supervisory Board is an elected body that operates independently of the Executive Board. It oversees the compliance of the Union's activities with the Statute and internal rules, the decisions adopted by the Executive Board and the Union's financial activities, contributes to upholding the principles of transparency and accountability, and reports to the General Assembly.",
     "emptyExecutive": "Executive Board members have not been published yet.",
     "emptySupervisory": "Supervisory Board members have not been published yet.",
     "termLabel": "Term",
@@ -14,11 +14,11 @@
   },
   "az": {
     "executiveTitle": "İdarə Heyəti",
-    "executiveLead": "Üzvlər tərəfindən seçilir; strategiya, maliyyə və illik proqrama cavabdehdir. İstənilən üzvünə birbaşa yaza bilərsiniz.",
-    "supervisoryTitle": "Nəzarət Şurası",
-    "supervisoryLead": "İdarə Heyətindən müstəqildir. Onun qərarlarını və maliyyəsini nəzərdən keçirir və Baş Assambleyada üzvlərə hesabat verir.",
+    "executiveLead": "Birliyin milli komitə üzvləri tərəfindən seçilən İdarə Heyəti təşkilatın strateji inkişaf istiqamətlərinin müəyyənləşdirilməsinə, cari fəaliyyətinin idarə olunmasına, maliyyə resurslarının səmərəli istifadəsinə və illik fəaliyyət planının həyata keçirilməsinə cavabdehdir.",
+    "supervisoryTitle": "Müşahidə Şurası",
+    "supervisoryLead": "Müşahidə Şurası İdarə Heyətindən müstəqil fəaliyyət göstərən seçkili orqandır. Şura Birliyin fəaliyyətinin Nizamnaməyə və daxili qaydalara uyğunluğuna, İdarə Heyətinin qəbul etdiyi qərarlara və maliyyə fəaliyyətinə nəzarət edir, şəffaflıq və hesabatlılıq prinsiplərinin qorunmasına töhfə verir və Baş Assambleya qarşısında hesabat verir.",
     "emptyExecutive": "İdarə Heyətinin üzvləri hələ dərc olunmayıb.",
-    "emptySupervisory": "Nəzarət Şurasının üzvləri hələ dərc olunmayıb.",
+    "emptySupervisory": "Müşahidə Şurasının üzvləri hələ dərc olunmayıb.",
     "termLabel": "Səlahiyyət müddəti",
     "yearsLabel": "İllər üzrə heyət",
     "currentLabel": "Hazırkı",

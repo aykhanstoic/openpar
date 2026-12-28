@@ -1,7 +1,7 @@
 {
   "en": {
     "title": "Sessions",
-    "upcomingTitle": "Upcoming and open",
+    "upcomingTitle": "Upcoming sessions and open calls",
     "pastTitle": "Past sessions",
     "emptyUpcoming": "No sessions are currently announced.",
     "emptyPast": "No past sessions have been published yet.",
@@ -21,8 +21,8 @@
   },
   "az": {
     "title": "Sessiyalar",
-    "upcomingTitle": "Qarşıdakı və açıq",
-    "pastTitle": "Keçmiş sessiyalar",
+    "upcomingTitle": "Qarşıdan gələn sessiyalar və açıq müraciətlər",
+    "pastTitle": "Keçirilmiş sessiyalar",
     "emptyUpcoming": "Hazırda elan olunmuş sessiya yoxdur.",
     "emptyPast": "Hələ keçmiş sessiya dərc olunmayıb.",
     "outreachLabel": "Əhatələndirmə sessiyası",
