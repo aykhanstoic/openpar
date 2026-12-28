@@ -171,18 +171,6 @@
   .section { padding-block: clamp(2.75rem, 5.2vw, 4.5rem); }
   .section-sm { padding-block: clamp(2rem, 4vw, 3rem); }
 
-  /* --- Small bold label --- */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-display);
-    font-size: var(--text-body);
-    font-weight: 700;
-    color: var(--color-deep);
-  }
-  .eyebrow-invert { color: #fff; }
-
   /* --- Buttons ----------------------------------------------------------
      `.btn-primary` / `.btn-amber` / `.btn-on-dark` are the reference's
      "stacked" button: a faintly skewed face over a yellow offset. Both
