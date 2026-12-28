@@ -46,7 +46,7 @@
   --font-display: "Source Sans 3 Variable", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  --text-hero: clamp(3rem, 6vw, 5.5rem);
+  --text-hero: clamp(2.3rem, 4.5vw, 4rem);
   --text-h1:   clamp(2.4rem, 4.6vw, 4rem);
   --text-h2:   clamp(1.85rem, 3vw, 2.75rem);
   --text-h3:   1.3rem;
@@ -126,9 +126,6 @@
 
   :lang(az) h1,
   :lang(az) h2 { letter-spacing: 0; }
-
-  /* The Azerbaijani headline is half as long again as the English one. */
-  :lang(az) { --text-hero: clamp(2.3rem, 4.5vw, 4rem); }
 
   p { text-wrap: pretty; }
 
