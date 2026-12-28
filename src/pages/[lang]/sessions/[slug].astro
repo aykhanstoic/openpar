@@ -73,7 +73,7 @@ const canApply = status === "call-open" && Boolean(d.applyUrl);
         )}
       </div>
 
-      <aside class="card p-6">
+      <aside class="card p-6 max-lg:order-first">
         <div class="mb-4 flex flex-wrap items-center gap-2">
           <span class:list={["badge", badgeClass]}>{t.status[status]}</span>
           {d.type && <span class="badge badge-done">{t.sessions.types[d.type]}</span>}
