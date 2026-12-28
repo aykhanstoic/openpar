@@ -9,6 +9,9 @@ import { middleware as i18n } from "astro:i18n";
 const localeRouting = i18n({ prefixDefaultLocale: true, redirectToDefaultLocale: true });
 
 export const onRequest = defineMiddleware((context, next) => {
+  /* Every image is made at build time. Left open, the resizing endpoint lets
+     anyone make the server produce huge images. The dev server needs it. */
+  if (import.meta.env.PROD && context.routePattern === "/_image") return new Response("Not found", { status: 404 });
   const p = context.url.pathname;
   if (p === "/admin" || p.startsWith("/admin/")) return next();
   return localeRouting(context, next);
