@@ -1,60 +1,60 @@
 {
   "en": {
     "title": "Alumni",
-    "lead": "The network does not expire when you turn 29. Alumni chair, train, fund, advise, and vouch for us to people who have never heard of the EYP.",
+    "lead": "Ties with the European Youth Parliament continue even after the period of active membership has ended. Our alumni contribute to the Union's continued development by sharing the knowledge and experience they have gained with a new generation of participants, supporting various initiatives and creating opportunities for cooperation.",
     "waysEyebrow": "Ways to stay involved",
-    "waysTitle": "What alumni actually do here",
+    "waysTitle": "Ways for alumni to take part",
     "ways": [
       {
-        "title": "Train the next officials",
-        "body": "Run chairing and media training rounds for members moving from delegate to organiser."
+        "title": "Mentoring and training",
+        "body": "Supporting the development of the knowledge and skills of a new generation of participants, taking part in training programmes and sharing professional experience."
       },
       {
-        "title": "Sit on a jury",
-        "body": "Observe committee work at selection sessions and help choose the international delegation."
+        "title": "Taking part in juries",
+        "body": "Contributing to the assessment of participants' performance at the relevant sessions and to the process of selecting international delegations."
       },
       {
-        "title": "Open doors",
-        "body": "Introduce us to schools, funders, embassies and employers. This is the single most useful thing alumni do."
+        "title": "Cooperation and partnership",
+        "body": "Creating new partnership opportunities through professional contacts and supporting the expansion of cooperation with educational institutions, companies and other organisations."
       },
       {
-        "title": "Support the organisation",
-        "body": "Supporting membership and donations keep participation fees low enough that money is not the deciding factor."
+        "title": "Organisational and financial support",
+        "body": "Supporting the Union's projects, its awareness-raising initiatives and the creation of accessible participation opportunities for young people."
       }
     ],
-    "testimonialsTitle": "In their words",
-    "testimonialsBody": "Alumni testimonials with names, session and year will be published here.",
-    "ctaTitle": "Been to a session?",
-    "ctaBody": "Tell us where you ended up. We keep a register so we can ask the right people for the right favours.",
-    "ctaButton": "Get back in touch"
+    "testimonialsTitle": "Our alumni's stories",
+    "testimonialsBody": "Take a closer look at our alumni's EYP experience, their paths of personal and professional development, and the impact the organisation has had on their lives.",
+    "ctaTitle": "Join our alumni network",
+    "ctaBody": "Have you previously taken part in the activities of EYP Azerbaijan? Reconnect with us, become part of our alumni network and contribute to our future initiatives.",
+    "ctaButton": "Get in touch with us"
   },
   "az": {
     "title": "Məzunlar",
-    "lead": "29 yaşınız tamam olanda şəbəkə bitmir. Məzunlar sədrlik edir, təlim keçirir, maliyyə dəstəyi verir, məsləhət verir və AGP-ni heç eşitməmiş insanlara bizi tövsiyə edir.",
+    "lead": "Avropa Gənclər Parlamenti ilə əlaqələr fəal üzvlük müddəti başa çatdıqdan sonra da davam edir. Məzunlarımız qazandıqları bilik və təcrübəni yeni nəsil iştirakçılarla bölüşərək, müxtəlif təşəbbüsləri dəstəkləyərək və əməkdaşlıq imkanları yaradaraq Birliyin davamlı inkişafına töhfə verirlər.",
     "waysEyebrow": "İştirak yolları",
-    "waysTitle": "Məzunlar burada əslində nə edir",
+    "waysTitle": "Məzunların iştirak imkanları",
     "ways": [
       {
-        "title": "Növbəti rəsmi şəxsləri hazırlayın",
-        "body": "Nümayəndəlikdən təşkilatçılığa keçən üzvlər üçün sədrlik və media təlimləri keçirin."
+        "title": "Mentorluq və təlimçilik",
+        "body": "Yeni nəsil iştirakçıların bilik və bacarıqlarının inkişafına dəstək göstərmək, təlim proqramlarında iştirak etmək və peşəkar təcrübəni bölüşmək."
       },
       {
-        "title": "Münsiflər heyətində iştirak edin",
-        "body": "Seçim sessiyalarında komitə işini müşahidə edin və beynəlxalq nümayəndə heyətinin seçilməsinə kömək edin."
+        "title": "Münsiflər heyətində iştirak",
+        "body": "Müvafiq sessiyalarda iştirakçıların fəaliyyətinin qiymətləndirilməsinə və beynəlxalq nümayəndə heyətlərinin seçim prosesinə töhfə vermək."
       },
       {
-        "title": "Qapılar açın",
-        "body": "Bizi məktəblərlə, maliyyə mənbələri ilə, səfirliklərlə və işəgötürənlərlə tanış edin. Məzunların gördüyü ən faydalı iş budur."
+        "title": "Əməkdaşlıq və tərəfdaşlıq",
+        "body": "Peşəkar əlaqələr vasitəsilə yeni tərəfdaşlıq imkanları yaratmaq, təhsil müəssisələri, şirkətlər və digər təşkilatlarla əməkdaşlığın genişləndirilməsinə dəstək göstərmək."
       },
       {
-        "title": "Təşkilatı dəstəkləyin",
-        "body": "Dəstəkçi üzvlük və ianələr iştirak haqqını elə səviyyədə saxlayır ki, pul həlledici amil olmasın."
+        "title": "Təşkilati və maliyyə dəstəyi",
+        "body": "Birliyin layihələrinə, maarifləndirici təşəbbüslərinə və gənclər üçün əlçatan iştirak imkanlarının yaradılmasına dəstək göstərmək."
       }
     ],
-    "testimonialsTitle": "Onların dili ilə",
-    "testimonialsBody": "Məzunların adı, sessiyası və ili ilə birlikdə rəyləri burada dərc olunacaq.",
-    "ctaTitle": "Sessiyada olmusunuz?",
-    "ctaBody": "İndi harada olduğunuzu bizə bildirin. Doğru adamlardan doğru köməyi istəyə bilmək üçün reyestr aparırıq.",
-    "ctaButton": "Yenidən əlaqə saxlayın"
+    "testimonialsTitle": "Məzunlarımızın hekayələri",
+    "testimonialsBody": "Məzunlarımızın AGP təcrübəsi, şəxsi və peşəkar inkişaf yolları, eləcə də təşkilatın onların həyatına təsiri ilə yaxından tanış olun.",
+    "ctaTitle": "Məzunlar şəbəkəmizə qoşulun",
+    "ctaBody": "Əvvəllər AGP Azərbaycanın fəaliyyətində iştirak etmisiniz? Bizimlə yenidən əlaqə qurun, məzunlar şəbəkəmizin bir parçası olun və gələcək təşəbbüslərimizə töhfə verin.",
+    "ctaButton": "Bizimlə əlaqə saxlayın"
   }
 }
