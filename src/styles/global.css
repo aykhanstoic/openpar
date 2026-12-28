@@ -363,7 +363,7 @@
      Anything wearing this is unverified content that must be replaced
      before launch. */
   .todo {
-    border-left: 4px solid var(--color-sun);
+    border: 1px solid var(--color-sun);
     background: #FFFAE6;
     padding: 0.8rem 1.1rem;
     font-size: var(--text-small);
