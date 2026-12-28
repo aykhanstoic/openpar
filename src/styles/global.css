@@ -88,6 +88,9 @@
   /* The phone menu is open (Header.astro): the page behind it stays put. */
   html.menu-open { overflow: hidden; }
 
+  /* The page's side padding, for .wrap and for bands that bleed out of it. */
+  :root { --pad-page: clamp(1rem, 3.4vw, 2.7rem); }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -154,14 +157,14 @@
     width: 100%;
     max-width: var(--container-page);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 3.4vw, 2.7rem);
+    padding-inline: var(--pad-page);
   }
 
   .wrap-narrow {
     width: 100%;
     max-width: 780px;
     margin-inline: auto;
-    padding-inline: clamp(1rem, 3.4vw, 2.7rem);
+    padding-inline: var(--pad-page);
   }
 
   /* A step tighter than the reference's ~100px, so pages read as one piece. */
@@ -333,20 +336,6 @@
   .prose-eyp li::marker { color: var(--color-deep); }
   .prose-eyp strong { font-weight: 700; }
 
-  /* --- A row that scrolls sideways -----------------------------------------
-     No scrollbar; the far edge fades, so an item cut off there reads as
-     "more this way", and the end padding lets the last item clear the fade. */
-  .scroll-row {
-    display: flex;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-    padding-inline-end: 2.5rem;
-    scroll-padding-inline-end: 2.5rem;
-    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
-  }
-  .scroll-row::-webkit-scrollbar { display: none; }
-
   /* --- Placeholder marker ------------------------------------------------
      Anything wearing this is unverified content that must be replaced
      before launch. */
@@ -372,6 +361,20 @@
 /* ==========================================================================
    Utilities
    ========================================================================== */
+
+/* A row that scrolls sideways. No scrollbar; the far edge fades, so an item
+   cut off there reads as "more this way", and the end padding lets the last
+   item clear the fade. */
+@utility scroll-row {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  padding-inline-end: 2.5rem;
+  scroll-padding-inline-end: 2.5rem;
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  &::-webkit-scrollbar { display: none; }
+}
 
 @layer utilities {
   .text-balance { text-wrap: balance; }

@@ -119,13 +119,13 @@ const hasOutreach = all.some((s) => s.data.outreach);
       {
         past.length > 0 ? (
           <div class="mt-6 lg:mt-16 lg:grid lg:grid-cols-[3rem_1fr] lg:gap-x-8">
-            <nav aria-labelledby="past-title" class="lg:sticky lg:top-24 lg:self-start xl:top-36">
-              <ul class="flex flex-wrap gap-x-4 lg:block">
+            <nav aria-labelledby="past-title" class="year-strip lg:sticky lg:top-24 lg:self-start xl:top-36">
+              <ul class="max-lg:scroll-row max-lg:gap-x-5 lg:block" data-year-strip>
                 {[...pastByYear.keys()].map((year) => (
                   <li>
                     <a
                       href={`#y${year}`}
-                      class="inline-block py-2 text-body tabular-nums leading-tight text-ink-muted hover:text-deep hover:underline aria-[current]:font-bold aria-[current]:text-deep lg:py-1"
+                      class="inline-block py-2 text-body tabular-nums leading-tight text-ink-muted hover:text-deep hover:underline aria-[current]:font-bold aria-[current]:text-deep max-lg:py-2.5 max-lg:focus-visible:-outline-offset-3 lg:py-1"
                     >
                       {year}
                     </a>
@@ -142,7 +142,7 @@ const hasOutreach = all.some((s) => s.data.outreach);
                   <div
                     id={`y${year}`}
                     data-year
-                    class="mt-10 grid gap-x-8 gap-y-4 border-t-2 border-deep pt-4 lg:mt-0 lg:grid-cols-[12.5rem_1fr] lg:border-0 lg:pb-16 lg:pt-0"
+                    class="mt-10 grid gap-x-8 gap-y-4 border-t-2 border-deep pt-4 max-lg:scroll-mt-32 lg:mt-0 lg:grid-cols-[12.5rem_1fr] lg:border-0 lg:pb-16 lg:pt-0"
                   >
                     <h3 class="text-h2 leading-none tabular-nums text-deep lg:sticky lg:top-24 lg:self-start lg:text-day lg:leading-none xl:top-36">
                       {year}
@@ -183,22 +183,24 @@ const hasOutreach = all.some((s) => s.data.outreach);
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
 
-  /* Mark the year being walked through in the list beside it. */
-  mm.add("(min-width: 1024px)", () => {
-    const years = gsap.utils.toArray<HTMLElement>("[data-year]");
-    const links = years.map((y) => document.querySelector(`a[href="#${y.id}"]`));
-    years.forEach((year, i) => {
-      ScrollTrigger.create({
-        trigger: year,
-        start: "top 40%",
-        end: "bottom 40%",
-        onToggle: ({ isActive }) => {
-          if (isActive) links[i]?.setAttribute("aria-current", "true");
-          else links[i]?.removeAttribute("aria-current");
-        },
-      });
+  /* Mark the year being walked through in the list of years. On a small
+     screen that list is one row that scrolls sideways: keep the year in it. */
+  const strip = document.querySelector<HTMLElement>("[data-year-strip]");
+  gsap.utils.toArray<HTMLElement>("[data-year]").forEach((year) => {
+    const link = document.querySelector<HTMLElement>(`a[href="#${year.id}"]`);
+    if (!link) return;
+    ScrollTrigger.create({
+      trigger: year,
+      start: "top 40%",
+      end: "bottom 40%",
+      onToggle: ({ isActive }) => {
+        if (!isActive) return link.removeAttribute("aria-current");
+        link.setAttribute("aria-current", "true");
+        if (strip && strip.scrollWidth > strip.clientWidth) {
+          strip.scrollLeft += link.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - link.offsetWidth) / 2;
+        }
+      },
     });
-    return () => links.forEach((a) => a?.removeAttribute("aria-current"));
   });
 
   /* The walk: artwork grows as it arrives, and the right side passes faster. */
@@ -220,3 +222,19 @@ const hasOutreach = all.some((s) => s.data.outreach);
     });
   });
 </script>
+
+<style>
+  /* Below lg the years are a strip that stays under the header (64px once
+     the page has scrolled) and runs the full width of the screen. */
+  @media (max-width: 1023.98px) {
+    .year-strip {
+      position: sticky;
+      top: 64px;
+      z-index: 30;
+      margin-inline: calc(-1 * var(--pad-page));
+      padding-inline: var(--pad-page);
+      background: var(--color-cream);
+      border-bottom: 1px solid var(--color-line);
+    }
+  }
+</style>
