@@ -336,6 +336,41 @@
   .prose-eyp li::marker { color: var(--color-deep); }
   .prose-eyp strong { font-weight: 700; }
 
+  /* --- Section strip ------------------------------------------------------
+     A page's own sections as one row (SectionNav.astro). It sticks under the
+     fixed header, which settles at 64px (100px from 1280px) once the page has
+     scrolled; z-index stays below the header's 50. The sections after it
+     stop clear of both. */
+  .section-nav {
+    position: sticky;
+    top: 64px;
+    z-index: 40;
+    height: 3rem;
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .section-nav-list {
+    align-items: center;
+    gap: 1.75rem;
+    height: 3rem;
+  }
+  .section-nav-link {
+    display: block;
+    padding-block: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--text-small);
+    font-weight: 700;
+    color: var(--color-deep);
+  }
+  /* Inside the link: the scrolling list would clip a ring drawn around it. */
+  .section-nav-link:focus-visible { outline-offset: -3px; }
+  .section-nav ~ section { scroll-margin-top: calc(64px + 3rem); }
+
+  @media (min-width: 1280px) {
+    .section-nav { top: 100px; }
+    .section-nav ~ section { scroll-margin-top: calc(100px + 3rem); }
+  }
+
   /* --- Placeholder marker ------------------------------------------------
      Anything wearing this is unverified content that must be replaced
      before launch. */

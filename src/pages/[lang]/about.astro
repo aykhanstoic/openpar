@@ -6,6 +6,7 @@ import photos from "../../data/photos.json";
 import { filledSlots, type PhotosFile } from "../../lib/page-photos";
 import BoardGrid from "../../components/BoardGrid.astro";
 import Buta from "../../components/Buta.astro";
+import SectionNav from "../../components/SectionNav.astro";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
 import sitePage from "../../data/pages/site.json";
 
@@ -56,21 +57,7 @@ const sectionLinks = [
 <Base locale={locale} title={a.title} description={a.lead}>
   <PageHero locale={locale} title={a.title} lead={a.lead} />
 
-  <nav class="about-nav" aria-label={a.title}>
-    <div class="wrap">
-      <ul class="about-nav-list">
-        {
-          sectionLinks.map((l) => (
-            <li>
-              <a href={`#${l.id}`} class="about-nav-link">
-                {l.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </nav>
+  <SectionNav label={a.title} links={sectionLinks} />
 
   <!-- ========================================================== at a glance -->
   <section class="border-b border-line">
@@ -87,7 +74,7 @@ const sectionLinks = [
   </section>
 
   <!-- ============================================================== EYP -->
-  <section class="about-sec section-sm">
+  <section class="section-sm">
     <div class="wrap grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
       <div>
         <h2 class="text-h2">{a.eypTitle}</h2>
@@ -102,7 +89,7 @@ const sectionLinks = [
   </section>
 
   <!-- ============================================== about EYP Azerbaijan -->
-  <section class="about-sec section-sm border-t border-line">
+  <section class="section-sm border-t border-line">
     <div class:list={["wrap grid gap-6 lg:gap-12", hasPhoto ? "lg:grid-cols-2 lg:items-center" : "lg:grid-cols-[1fr_1.5fr]"]}>
       <div class:list={[!hasPhoto && "contents"]}>
         <h2 class="text-h2">{a.aboutTitle}</h2>
@@ -120,7 +107,7 @@ const sectionLinks = [
   </section>
 
   <!-- ================================================== mission + vision -->
-  <section id="mission" class="about-sec section-sm border-t border-line bg-cream">
+  <section id="mission" class="section-sm border-t border-line bg-cream">
     <div class="wrap grid gap-8 lg:grid-cols-2 lg:gap-12">
       <div class="border-t-2 border-sun pt-4">
         <h2 class="eyebrow">{a.missionEyebrow}</h2>
@@ -134,7 +121,7 @@ const sectionLinks = [
   </section>
 
   <!-- ========================================================= objectives -->
-  <section id="objectives" class="about-sec section-sm">
+  <section id="objectives" class="section-sm">
     <div class="wrap grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
       <div>
         <h2 class="text-h2">{a.objectivesTitle}</h2>
@@ -152,7 +139,7 @@ const sectionLinks = [
   </section>
 
   <!-- ============================================================ values -->
-  <section id="values" class="about-sec section-sm relative isolate overflow-hidden bg-deep text-white">
+  <section id="values" class="section-sm relative isolate overflow-hidden bg-deep text-white">
     <Buta
       class="pointer-events-none absolute -top-20 -left-16 -z-10 hidden h-[380px] w-auto text-buta-dark/30 lg:block"
       stroke={1.8}
@@ -176,7 +163,7 @@ const sectionLinks = [
   </section>
 
   <!-- ========================================================== structure -->
-  <section id="structure" class="about-sec section-sm">
+  <section id="structure" class="section-sm">
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{a.structureTitle}</h2>
@@ -198,7 +185,7 @@ const sectionLinks = [
   </section>
 
   <!-- ============================================================= board -->
-  <section id="board" class="about-sec section-sm border-t border-line">
+  <section id="board" class="section-sm border-t border-line">
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{a.boardTitle}</h2>
@@ -225,7 +212,7 @@ const sectionLinks = [
   </section>
 
   <!-- ======================================================= departments -->
-  <section id="departments" class="about-sec section-sm border-t border-line bg-cream">
+  <section id="departments" class="section-sm border-t border-line bg-cream">
     <div class="wrap">
       <!-- The heading takes two of nine cells, so seven departments fill the grid. -->
       <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -245,7 +232,7 @@ const sectionLinks = [
   <!-- ========================================================== history -->
   {
     a.milestones.length > 0 && (
-      <section id="history" class="about-sec section-sm border-t border-line">
+      <section id="history" class="section-sm border-t border-line">
         <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
           <h2 class="text-h2">{a.historyTitle}</h2>
 
@@ -268,7 +255,7 @@ const sectionLinks = [
   }
 
   <!-- ============================================================ network -->
-  <section id="network" class="about-sec section-sm border-t border-line bg-cream">
+  <section id="network" class="section-sm border-t border-line bg-cream">
     <div class="wrap grid gap-8 lg:grid-cols-2 lg:gap-12">
       <div>
         <h2 class="text-h2">{a.networkTitle}</h2>
@@ -299,7 +286,7 @@ const sectionLinks = [
   </section>
 
   <!-- ========================================================== governance -->
-  <section class="about-sec section-sm">
+  <section class="section-sm">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
         <h2 class="text-h2">{a.governanceTitle}</h2>
@@ -312,46 +299,3 @@ const sectionLinks = [
     </div>
   </section>
 </Base>
-
-<style>
-  .about-sec {
-    scroll-margin-top: calc(64px + 3rem);
-  }
-
-  /* Sticky in-page nav. It sits under the fixed header, which settles at
-     64px (100px from 1280px) once the page has scrolled; z-index stays
-     below the header's 50. */
-  .about-nav {
-    position: sticky;
-    top: 64px;
-    z-index: 40;
-    height: 3rem;
-    background: #fff;
-    border-bottom: 1px solid var(--color-line);
-  }
-  .about-nav-list {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
-    height: 3rem;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-  }
-  .about-nav-list::-webkit-scrollbar { display: none; }
-  .about-nav-link {
-    display: block;
-    padding-block: 0.75rem;
-    font-family: var(--font-display);
-    font-size: var(--text-small);
-    font-weight: 700;
-    color: var(--color-deep);
-  }
-  /* Inside the link: the scrolling list would clip a ring drawn around it. */
-  .about-nav-link:focus-visible { outline-offset: -3px; }
-
-  @media (min-width: 1280px) {
-    .about-nav { top: 100px; }
-    .about-sec { scroll-margin-top: calc(100px + 3rem); }
-  }
-</style>

@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
+import SectionNav from "../../components/SectionNav.astro";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
 
 export { getStaticPaths } from "../../i18n/paths";
@@ -32,10 +33,15 @@ function splitLabel(line: string) {
 
 /* The explanation of EYP is the About page's text, so it is edited in one place. */
 const about = t.about;
+
+/* In-page anchors, in page order. Labels are the menu's own. */
+const sectionLinks = (["format", "roles", "eligibility"] as const).map((id) => ({ id, label: t.nav[id] }));
 ---
 
 <Base locale={locale} title={t.whatIsEyp.title} description={about.eypBody1}>
   <PageHero locale={locale} title={t.whatIsEyp.title} lead={about.eypBody1} />
+
+  <SectionNav label={t.whatIsEyp.title} links={sectionLinks} />
 
   <!-- =============================================================== EYP -->
   <section class="section-sm border-b border-line">
@@ -63,7 +69,7 @@ const about = t.about;
   <!-- ============================================================== events -->
   <section id="events" class="section bg-cream">
     <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
-      <h2 class="text-h2 lg:sticky lg:top-32 lg:self-start">{t.whatIsEyp.eventsTitle}</h2>
+      <h2 class="text-h2 lg:sticky lg:top-32 lg:self-start xl:top-44">{t.whatIsEyp.eventsTitle}</h2>
 
       <div class="divide-y divide-line border-y border-line">
         {

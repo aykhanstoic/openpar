@@ -1,0 +1,29 @@
+---
+/**
+ * A page's own sections as one row that stays under the header. Styles are
+ * in global.css (.section-nav), with the scroll margin of the sections.
+ */
+interface Props {
+  /** Names the landmark for screen readers: the page's title. */
+  label: string;
+  links: { id: string; label: string }[];
+}
+
+const { label, links } = Astro.props;
+---
+
+<nav class="section-nav" aria-label={label}>
+  <div class="wrap">
+    <ul class="section-nav-list scroll-row">
+      {
+        links.map((l) => (
+          <li>
+            <a href={`#${l.id}`} class="section-nav-link">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
