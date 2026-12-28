@@ -381,6 +381,9 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
     panel.hidden = !open;
     if (backdrop) backdrop.hidden = !open;
     document.documentElement.classList.toggle("menu-open", open);
+    /* The page behind the menu is covered, so it must not take focus either;
+       nor the skip link, which leads there. */
+    document.querySelectorAll<HTMLElement>('main, footer, a[href="#main"]').forEach((el) => (el.inert = open));
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
   }

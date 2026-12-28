@@ -135,6 +135,8 @@
     outline: 3px solid var(--color-deep);
     outline-offset: 2px;
   }
+  /* On indigo the indigo ring cannot be seen. */
+  .bg-deep :focus-visible { outline-color: var(--color-sun); }
 
   ::selection {
     background: var(--color-sun);

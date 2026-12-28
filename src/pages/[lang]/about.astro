@@ -347,10 +347,8 @@ const sectionLinks = [
     font-weight: 700;
     color: var(--color-deep);
   }
-  .about-nav-link:focus-visible {
-    outline: 3px solid var(--color-sun);
-    outline-offset: 2px;
-  }
+  /* Inside the link: the scrolling list would clip a ring drawn around it. */
+  .about-nav-link:focus-visible { outline-offset: -3px; }
 
   @media (min-width: 1280px) {
     .about-nav { top: 100px; }
