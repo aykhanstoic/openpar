@@ -44,9 +44,9 @@ const firstError = [...groups.flatMap((g) => g.fields.map((f) => (f === "body" ?
 /* Preview the photo the way the site crops it. */
 const thumb = (f: Field) =>
   f.kind === "logo" ? "w-auto bg-white object-contain p-2"
-  : c.id === "board" ? "w-28 bg-cream object-cover"
+  : c.id === "board" ? "w-28 bg-mist object-cover"
   : c.id === "sessions" ? "w-40 bg-white object-contain"
-  : "w-40 bg-cream object-cover";
+  : "w-40 bg-mist object-cover";
 const picked = (name: string) => new Set((values[name] ?? "").split("\n").filter(Boolean));
 ---
 

@@ -117,7 +117,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
 
   <!-- ============================================================== stats -->
   <!-- "Facts and figures" as in the reference: open columns, no boxes. -->
-  <section class="section-sm bg-cream">
+  <section class="section-sm bg-mist">
     <div class="wrap grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
       {
         stats.map((s) => (
@@ -125,7 +125,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
             <p class="font-display text-figure font-extrabold leading-none tracking-tight text-deep">
               {s.value}
             </p>
-            <div class="rule-amber mt-4"></div>
+            <div class="rule-sun mt-4"></div>
             <p class="mt-3 max-w-[24ch] leading-snug text-ink">{s.label}</p>
           </div>
         ))
@@ -150,7 +150,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
   </section>
 
   <!-- ======================================================== what we do -->
-  <section class="section bg-cream">
+  <section class="section bg-mist">
     <div class="wrap">
       <h2 class="max-w-[60ch] text-h2">{t.home.activityTitle}</h2>
       <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -186,7 +186,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
   </section>
 
   <!-- ============================================================= routes -->
-  <section class="section bg-cream">
+  <section class="section bg-mist">
     <div class="wrap">
       <div class="max-w-[60ch]">
         <h2 class="text-h2">{t.home.routesTitle}</h2>

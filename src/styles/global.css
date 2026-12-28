@@ -13,8 +13,6 @@
    Their footer is cyan #009DD8; white text on it measures ~3:1 and fails
    WCAG AA, so ours stays indigo and cyan is used for decoration only.
 
-   Legacy token names (amber/teal/cream) are kept as aliases so page
-   markup did not have to change.
    ========================================================================== */
 
 @theme {
@@ -35,13 +33,7 @@
   --color-buta-light: #7585C2;
   --color-buta-dark:  #B6DDF2;
 
-  /* Legacy token names — aliases into the new palette. */
-  --color-teal:       #3A4390;
-  --color-teal-050:   #EAF1FA;
-  --color-amber:      #3A4390;
-  --color-amber-700:  #3A4390;
-  --color-amber-050:  #EAF1FA;
-  --color-cream:      #F3F7FC;
+  --color-mist:       #F3F7FC;   /* the band behind every other section    */
 
   --color-line:       #DDE3EE;
   --color-line-soft:  #EBEFF6;
@@ -182,7 +174,7 @@
   .section-sm { padding-block: clamp(2rem, 4vw, 3rem); }
 
   /* --- Buttons ----------------------------------------------------------
-     `.btn-primary` / `.btn-amber` / `.btn-on-dark` are the reference's
+     `.btn-primary` and `.btn-on-dark` are the reference's
      "stacked" button: a faintly skewed face over a yellow offset. Both
      shapes are pseudo-elements behind the label, so text is never clipped. */
   .btn {
@@ -204,30 +196,29 @@
   }
 
   .btn-primary,
-  .btn-amber,
   .btn-on-dark {
     border: 0;
     color: #fff;
   }
-  .btn-primary::before, .btn-amber::before, .btn-on-dark::before,
-  .btn-primary::after,  .btn-amber::after,  .btn-on-dark::after {
+  .btn-primary::before, .btn-on-dark::before,
+  .btn-primary::after,  .btn-on-dark::after {
     content: "";
     position: absolute;
     inset: 0;
     clip-path: polygon(1% 5%, 97% 0, 100% 100%, 0 97%);
     transition: transform 0.18s ease, background-color 0.15s ease;
   }
-  .btn-primary::before, .btn-amber::before, .btn-on-dark::before {
+  .btn-primary::before, .btn-on-dark::before {
     z-index: -1;
     background: var(--color-deep);
   }
-  .btn-primary::after, .btn-amber::after, .btn-on-dark::after {
+  .btn-primary::after, .btn-on-dark::after {
     z-index: -2;
     background: var(--color-sun);
     transform: translate(-6px, 6px);
   }
-  .btn-primary:hover::before, .btn-amber:hover::before { background: var(--color-deep-700); }
-  .btn-primary:hover::after, .btn-amber:hover::after, .btn-on-dark:hover::after {
+  .btn-primary:hover::before { background: var(--color-deep-700); }
+  .btn-primary:hover::after, .btn-on-dark:hover::after {
     transform: translate(-3px, 3px);
   }
 
@@ -383,7 +374,7 @@
 
   /* --- Decorative rule --------------------------------------------------
      A short skewed yellow stroke, echoing the button offset. */
-  .rule-amber {
+  .rule-sun {
     width: 56px;
     height: 6px;
     background: var(--color-sun);

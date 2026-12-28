@@ -211,7 +211,7 @@ const firstError = [
                 <input type="hidden" name={`count::${item.path}`} value={item.items.length} />
                 {item.items.length === 0 && <p class="text-ink-muted">No {item.itemLabel.toLowerCase()}s yet. This part of the page stays hidden until you add one.</p>}
                 {item.items.map((it, i) => (
-                  <div id={i === item.items.length - 1 ? `last-${slugOf(item.path)}` : undefined} class="grid scroll-mt-4 gap-3 rounded border border-line-soft bg-cream p-4">
+                  <div id={i === item.items.length - 1 ? `last-${slugOf(item.path)}` : undefined} class="grid scroll-mt-4 gap-3 rounded border border-line-soft bg-mist p-4">
                     <p class="font-semibold">{item.itemLabel} {i + 1}</p>
                     {item.fields.map((f) => {
                       const path = `${item.path}.${i}.${f.key}`;
