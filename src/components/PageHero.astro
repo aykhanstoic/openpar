@@ -34,5 +34,7 @@ const t = useTranslations(locale);
 
     <h1 class="max-w-[24ch] pt-10 text-h1 text-deep">{keepOrdinals(title)}</h1>
     {lead && <p class="mt-4 max-w-[60ch] text-lead leading-relaxed text-ink">{lead}</p>}
+    {/* A page's one action, when it has one worth leading with. */}
+    <slot />
   </div>
 </section>

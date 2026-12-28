@@ -46,7 +46,12 @@ const schoolsEmail = contactPage.links.schoolsEmail;
 ---
 
 <Base locale={locale} title={pt.title} description={pt.lead}>
-  <PageHero locale={locale} title={pt.title} lead={pt.lead} />
+  {/* The way in for a new partner leads the page: the full section is below every logo. */}
+  <PageHero locale={locale} title={pt.title} lead={pt.lead}>
+    <a href={localePath(locale, "contact")} class="btn btn-primary mt-8">
+      {pt.supportCta}
+    </a>
+  </PageHero>
 
   <!-- ========================================================== logos -->
   {/* White, not a tint: many of the logos carry their own white background. */}
