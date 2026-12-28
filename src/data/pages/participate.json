@@ -1,271 +1,271 @@
 {
   "en": {
     "title": "Get involved",
-    "lead": "EYP is more than an opportunity to participate in debates. It is a space where young people can discover their strengths, explore different interests and develop skills that extend beyond any individual event.",
+    "lead": "Taking part in European Youth Parliament events gives young people the opportunity to develop critical thinking, public speaking, leadership and teamwork skills, broaden their horizons, make new connections and gain international experience.",
     "whyTitle": "Why join EYP?",
-    "whyBody": "Whether you are attending your first session or taking on a new volunteering role, EYP encourages continuous learning through practical experiences, meaningful interactions and shared responsibilities.",
+    "whyBody": "Taking part in EYP's activities gives young people the opportunity to acquire knowledge and skills that support their personal, academic and professional development through non-formal education, practical experience and peer learning.",
     "benefits": [
       {
         "title": "Critical Thinking",
-        "body": "Learn to examine complex issues and evaluate different perspectives."
+        "body": "Analyse complex issues, evaluate different perspectives and form a well-reasoned position."
       },
       {
         "title": "Public Speaking",
-        "body": "Build confidence in expressing and defending your ideas."
+        "body": "Develop the ability to express ideas with confidence in front of an audience, put forward arguments and justify your position."
       },
       {
         "title": "Teamwork",
-        "body": "Develop collaboration and interpersonal communication skills."
+        "body": "Improve your skills in effective communication, mutual cooperation and collective decision-making."
       },
       {
         "title": "Leadership",
-        "body": "Take initiative, manage responsibilities and support others."
+        "body": "Take initiative, take on responsibility, lead a team and develop organisational skills."
       },
       {
         "title": "International Exposure",
-        "body": "Discover new cultures and build cross-border connections."
+        "body": "Take part in intercultural exchange, be active in an international environment and build connections with young people from different countries."
       },
       {
-        "title": "Global Awareness",
-        "body": "Deepen your understanding of European and global affairs."
+        "title": "Broadening Horizons",
+        "body": "Deepen your knowledge of social, political, economic and environmental developments in the country and around the world."
       },
       {
         "title": "Personal Growth",
-        "body": "Challenge yourself, discover your abilities and gain confidence."
+        "body": "Discover your individual potential, acquire new skills and increase your self-confidence and initiative."
       },
       {
-        "title": "Community",
-        "body": "Become part of a supportive network of engaged young people."
+        "title": "Social and Professional Connections",
+        "body": "Meet young people with shared interests and build lasting friendships and partnerships."
       }
     ],
     "stepsEyebrow": "The route in",
-    "stepsTitle": "How to participate in your first session",
-    "stepsLead": "Interested in experiencing EYP for yourself? Your journey can begin by applying to one of our upcoming events.",
-    "stepsBody": "The application process is designed to help us get to know prospective participants, understand their motivation and identify individuals who are eager to learn, engage and contribute.",
+    "stepsTitle": "How to apply to participate in sessions",
+    "stepsLead": "Young people who wish to join the activities of the European Youth Parliament can apply to participate as delegates in our upcoming sessions.",
+    "stepsBody": "The selection process takes into account applicants' motivation, their interest in learning and developing, and their willingness to take part in discussions and work as a team.",
     "steps": [
       {
         "title": "Submit your application",
-        "body": "Explore our open calls and complete the application form for the event you are interested in."
+        "body": "Explore the announcements published on our official platforms, choose the session you wish to participate in, then complete and submit the relevant online application form."
       },
       {
-        "title": "Receive your application results",
-        "body": "Applications are reviewed by the relevant selection team. Applicants who advance to the next stage will receive further instructions."
+        "title": "Assessment of applications",
+        "body": "Applications received are assessed against set selection criteria. Applicants who successfully pass the initial selection stage are informed about the next stage."
       },
       {
-        "title": "Attend an interview",
-        "body": "Selected applicants are invited to an interview, providing an opportunity to share their motivation, interests and expectations."
+        "title": "Interview stage",
+        "body": "Applicants who successfully pass the initial selection stage are invited to an interview. The interview assesses applicants' motivation, interests and expectations of the event."
       },
       {
-        "title": "Receive the final results",
-        "body": "Following the selection process, successful applicants receive confirmation and further information regarding their participation."
+        "title": "Announcement of final results",
+        "body": "Once the selection process is complete, applicants are informed of the results. Successful applicants receive detailed information about confirming their participation and about organisational matters relating to the event."
       }
     ],
-    "stepsNote": "The exact application and selection procedures may vary depending on the event.",
+    "stepsNote": "Application requirements and selection stages may vary depending on the format of the event.",
     "stepsCta": "View Open Calls",
-    "journeyTitle": "Continue your EYP journey",
-    "journeyBody1": "Your first session is only the beginning. After participating as a delegate, you can explore a wide range of opportunities within EYP Azerbaijan and the wider international network.",
-    "journeyBody2": "You may choose to facilitate discussions as a Chairperson, contribute to the organisation of events, explore your creativity through media work or become involved in the organisation's departments and leadership.",
-    "journeyBody3": "Each role offers a different learning experience and an opportunity to contribute to the development of others.",
-    "internationalTitle": "International opportunities",
-    "internationalBody1": "As part of the European Youth Parliament network, EYP Azerbaijan provides its community with opportunities to engage in educational and volunteering activities beyond Azerbaijan.",
-    "internationalBody2": "Members can explore international sessions, forums, training programmes and other initiatives, collaborating with young people from different cultural and national backgrounds.",
-    "internationalBody3": "Through international participation, young people gain exposure to new perspectives, develop intercultural competencies and contribute their own experiences to a diverse European community.",
+    "journeyTitle": "Development and volunteering opportunities in EYP",
+    "journeyBody1": "Every young person who has participated as a delegate in their first session can go on to continue their involvement in various areas, both within EYP Azerbaijan and within the international EYP network.",
+    "journeyBody2": "Depending on their interests and skills, young people can serve as a committee chairperson, an organiser or a member of the media team. They can also join the Union's departments and take part in project management and organisational decision-making.",
+    "journeyBody3": "These opportunities enable young people to gain practical experience, develop leadership and management skills, and contribute to the development of new participants.",
+    "internationalTitle": "International participation opportunities",
+    "internationalBody1": "As a member of the European Youth Parliament's international network, EYP Azerbaijan supports young people's participation in non-formal education and volunteering programmes held abroad.",
+    "internationalBody2": "By taking part in international sessions, forums, training programmes and other initiatives, our members have the opportunity to represent Azerbaijan, cooperate with their peers from different countries and gain international experience.",
+    "internationalBody3": "Participation in international events helps young people broaden their horizons, develop intercultural communication skills, exchange knowledge and experience, and build lasting international connections.",
     "audiencesEyebrow": "Depending on who you are",
-    "audiencesTitle": "Find your route",
-    "studentTitle": "Students (14–28)",
-    "studentBody": "Apply as a delegate. No debating background needed — most first-timers have none, and the first day of every session exists to fix exactly that.",
-    "studentCta": "See open calls",
-    "volunteerTitle": "Members and officials",
-    "volunteerBody": "Chair a committee, edit the session publication, or run logistics. This is where the organisation is actually built, and where most people say they learned the most.",
-    "volunteerCta": "Open officials' calls",
+    "audiencesTitle": "Participation and development opportunities",
+    "studentTitle": "Students (aged 14–28)",
+    "studentBody": "Participate in our sessions as a delegate to get to know EYP, acquire new knowledge and skills and exchange views with your peers. No previous debating or EYP experience is required to participate.",
+    "studentCta": "Active open calls",
+    "volunteerTitle": "Members and volunteers",
+    "volunteerBody": "Continue your involvement as a committee chairperson, organiser or member of the media team. Join the Union's departments to take part in delivering projects and develop your leadership and management skills.",
+    "volunteerCta": "Volunteering opportunities",
     "alumniTitle": "Alumni",
-    "alumniBody": "Past the age range but not past being useful. Mentor, train, sit on a jury, or help us reach funders.",
+    "alumniBody": "Stay connected with EYP and share the knowledge and experience you have gained with a new generation of participants. Contribute to the Union's continued development through mentoring, training, expert support and partnership.",
     "alumniCta": "Alumni network",
     "faqEyebrow": "Before you apply",
     "faqTitle": "Frequently asked questions",
     "faqs": [
       {
-        "q": "Do I need previous EYP experience to participate?",
-        "a": "Many sessions welcome first-time participants. Previous EYP experience is generally not necessary for entry-level delegate opportunities, unless stated otherwise in the event announcement."
+        "q": "I have not participated in EYP events before. Can I apply?",
+        "a": "Yes. Most of our sessions are open to young people participating for the first time. Unless the event's participation requirements state otherwise, no previous EYP experience is required to participate as a delegate."
       },
       {
-        "q": "Do I need political or debating experience?",
-        "a": "No. EYP is an educational programme designed to help you develop your understanding, communication and debating skills. You are encouraged to learn throughout your participation."
+        "q": "Do I need political knowledge or debating experience?",
+        "a": "No. EYP's educational programmes are aimed at developing participants' critical thinking, public speaking, communication and debating skills."
       },
       {
         "q": "What language is used during EYP sessions?",
-        "a": "English is the working language of the international EYP network. The language requirements for a specific event will be communicated in its application announcement (for instance the Outreach Sessions)"
+        "a": "English is the working language of the international EYP network. In addition, some events may be held in Azerbaijani. The language requirements are stated in the open call for each event."
       },
       {
         "q": "Is EYP a political organisation?",
-        "a": "EYP is an independent, non-partisan educational programme. While participants discuss political and societal issues, the organisation does not represent a political party or require participants to support a particular political viewpoint."
+        "a": "No. EYP is an independent non-formal education programme. Although social and political issues are discussed at sessions, EYP does not represent any political party and is guided in its activities by the principle of political neutrality."
       },
       {
         "q": "Is EYP part of the European Parliament or the European Union?",
-        "a": "No. The European Youth Parliament is an independent educational programme. Its session methodology is inspired by parliamentary procedures, but it is not an official institution of the European Union."
+        "a": "No. The European Youth Parliament is an independent educational programme. Although the format of its sessions is based on parliamentary procedures, EYP is not an official institution of the European Parliament or the European Union."
       },
       {
-        "q": "How long does an EYP session last?",
-        "a": "The duration depends on the event format. Some activities take place over a single day, while national and international conferences may extend over several days."
+        "q": "How long do EYP sessions last?",
+        "a": "The length of sessions varies depending on the type and format of the event. Some events last one day, while national and international sessions may last several days."
       },
       {
         "q": "Can I participate in EYP events abroad?",
-        "a": "Yes. Participants can explore opportunities within the international network, subject to the relevant eligibility requirements and selection procedures."
+        "a": "Yes. Members of EYP Azerbaijan can apply to take part in events held within the international network. Participation is subject to the requirements and selection procedures of the relevant event."
       },
       {
-        "q": "How can I apply for an upcoming event?",
-        "a": "Follow the open calls published through EYP Azerbaijan's website and official social media channels. Application requirements and deadlines are specified for each event."
+        "q": "How can I apply to participate in events?",
+        "a": "You can follow the open calls published on our official website and social media platforms. The application procedure, participation requirements and application deadline are stated in the announcement for each event."
       },
       {
-        "q": "Do I have to pay to participate?",
-        "a": "Participation fees, where applicable, depend on the event. Information about costs and any available financial support will be included in the relevant event announcement."
+        "q": "Is there a fee to participate in events?",
+        "a": "The participation fee varies depending on the format and organisational conditions of the event. Information about the participation fee and any available financial support is provided in the relevant event announcement."
       },
       {
-        "q": "How can I become a volunteer or member?",
-        "a": "Follow our membership and volunteering announcements or contact our team to learn more about the available opportunities and application requirements."
+        "q": "What do I need to do to become a member of EYP Azerbaijan?",
+        "a": "To become a member, you first need to participate as a delegate in one of the sessions organised by EYP Azerbaijan. For membership rules and further information, you can contact the Human Resources Department by email at hr@eyp.az."
       },
       {
-        "q": "I am under 18. What do my parents need to know?",
-        "a": "Written parental consent is required. You will both receive a participant pack covering supervision, accommodation, the named safeguarding contact and emergency procedures before the session starts."
+        "q": "I am under 18. Is parental consent required?",
+        "a": "For participants who are minors, the consent of a parent or legal representative may be required. Information about the relevant documents and participation rules is provided before the event."
       },
       {
-        "q": "What is the Members Platform?",
-        "a": "The network-wide system most EYP sessions use to take delegate applications. Outreach sessions cannot use it, so those applications run through a linked form instead — the sessions page always says which one applies."
+        "q": "What is the EYP Members Platform?",
+        "a": "The EYP Members Platform is a digital platform designed for finding information about events, participation opportunities and open calls within the international network, and for applying to the relevant events."
       }
     ]
   },
   "az": {
     "title": "Bizə qoşulun",
-    "lead": "Avropa Gənclər Parlamentinin tədbirlərində iştirak gənclərə debat təcrübəsi qazanmaqla yanaşı, öz potensiallarını üzə çıxarmaq, maraq dairələrini genişləndirmək və gələcək fəaliyyətlərində onlara faydalı olacaq bacarıqlara yiyələnmək imkanı verir.",
+    "lead": "Avropa Gənclər Parlamentinin tədbirlərində iştirak gənclərə tənqidi düşüncə, ictimai çıxış, liderlik və komanda işi bacarıqlarını inkişaf etdirmək, dünyagörüşlərini genişləndirmək, yeni əlaqələr qurmaq və beynəlxalq təcrübə qazanmaq imkanı verir.",
     "whyTitle": "AGP-də iştirakın üstünlükləri",
-    "whyBody": "İlk dəfə sessiyalarımıza qatılan nümayəndələr də, müxtəlif vəzifələrdə fəaliyyət göstərən könüllülər də birgə iş və qarşılıqlı təcrübə mübadiləsi sayəsində bilik və bacarıqlarını daim təkmilləşdirirlər.",
+    "whyBody": "AGP-nin fəaliyyətində iştirak gənclərə qeyri-formal təhsil, praktiki təcrübə və qarşılıqlı öyrənmə vasitəsilə şəxsi, akademik və peşəkar inkişaflarını dəstəkləyən bilik və bacarıqlara yiyələnmək imkanı yaradır.",
     "benefits": [
       {
         "title": "Tənqidi düşüncə",
-        "body": "Mürəkkəb məsələləri təhlil etmək və fərqli yanaşmaları dəyərləndirmək."
+        "body": "Mürəkkəb məsələləri təhlil etmək, müxtəlif yanaşmaları qiymətləndirmək və əsaslandırılmış mövqe formalaşdırmaq."
       },
       {
         "title": "İctimai çıxış",
-        "body": "Auditoriya qarşısında fikrini sərbəst ifadə etmək və mövqeyini əsaslandırmaq."
+        "body": "Auditoriya qarşısında fikirləri inamla ifadə etmək, arqumentlər irəli sürmək və mövqeyini əsaslandırmaq bacarıqlarını inkişaf etdirmək."
       },
       {
         "title": "Komanda işi",
-        "body": "Ünsiyyət və əməkdaşlıq bacarıqlarını təkmilləşdirmək."
+        "body": "Səmərəli ünsiyyət, qarşılıqlı əməkdaşlıq və kollektiv qərarvermə bacarıqlarını təkmilləşdirmək."
       },
       {
         "title": "Liderlik",
-        "body": "Təşəbbüs göstərmək, məsuliyyət götürmək və komanda üzvlərinə dəstək olmaq."
+        "body": "Təşəbbüs göstərmək, məsuliyyət daşımaq, komandaya rəhbərlik etmək və təşkilati bacarıqları inkişaf etdirmək."
       },
       {
         "title": "Beynəlxalq təcrübə",
-        "body": "Müxtəlif mədəniyyətlərlə tanış olmaq və xarici ölkələrdən olan həmyaşıdlarla əlaqələr qurmaq."
+        "body": "Mədəniyyətlərarası mübadilədə iştirak etmək, beynəlxalq mühitdə fəaliyyət göstərmək və müxtəlif ölkələrdən olan gənclərlə əlaqələr qurmaq."
       },
       {
-        "title": "Dünyagörüşü",
-        "body": "Avropada və dünyada baş verən proseslər barədə bilikləri dərinləşdirmək."
+        "title": "Dünyagörüşünün genişləndirilməsi",
+        "body": "Ölkədə və dünyada baş verən ictimai, siyasi, iqtisadi və ekoloji proseslər haqqında bilikləri dərinləşdirmək."
       },
       {
         "title": "Şəxsi inkişaf",
-        "body": "Özünü yeni sahələrdə sınamaq, bacarıqlarını üzə çıxarmaq və özünəinamı artırmaq."
+        "body": "Fərdi potensialı üzə çıxarmaq, yeni bacarıqlara yiyələnmək, özünəinamı və təşəbbüskarlığı artırmaq."
       },
       {
-        "title": "Yeni dostluqlar",
-        "body": "Ortaq maraqları olan gənclərlə tanış olmaq və qarşılıqlı dəstəyə əsaslanan dostluq əlaqələri qurmaq."
+        "title": "Sosial və peşəkar əlaqələr",
+        "body": "Ortaq maraqlara malik gənclərlə tanış olmaq, davamlı dostluq və əməkdaşlıq əlaqələri qurmaq."
       }
     ],
     "stepsEyebrow": "Giriş yolu",
-    "stepsTitle": "Sessiyada iştirak üçün müraciət qaydası",
-    "stepsLead": "Avropa Gənclər Parlamentinin fəaliyyəti ilə yaxından tanış olmaq istəyən gənclər qarşıdan gələn sessiyalarımızdan birində nümayəndə qismində iştirak etmək üçün müraciət edə bilərlər.",
-    "stepsBody": "Seçim zamanı namizədləri daha yaxından tanımağa, onları tədbirdə iştiraka nəyin həvəsləndirdiyini öyrənməyə çalışırıq. Namizədlərin yeni biliklərə yiyələnmək, müzakirələrə qatılmaq və komandanın işinə töhfə vermək istəyinə xüsusi önəm veririk.",
+    "stepsTitle": "Sessiyalarda iştirak üçün müraciət qaydaları",
+    "stepsLead": "Avropa Gənclər Parlamentinin fəaliyyətinə qoşulmaq istəyən gənclər qarşıdan gələn sessiyalarımızda nümayəndə qismində iştirak etmək üçün müraciət edə bilərlər.",
+    "stepsBody": "Seçim prosesi zamanı namizədlərin motivasiyası, öyrənməyə və inkişaf etməyə marağı, müzakirələrdə iştirak etmək və komanda şəklində çalışmaq istəyi nəzərə alınır.",
     "steps": [
       {
-        "title": "Müraciətin təqdim olunması",
-        "body": "Saytımızda dərc olunan elanlarla tanış olun, iştirak etmək istədiyiniz tədbiri seçin və müvafiq müraciət formasını dolduraraq göndərin."
+        "title": "Müraciətin təqdim edilməsi",
+        "body": "Rəsmi platformalarımızda dərc olunan elanlarla tanış olun, iştirak etmək istədiyiniz sessiyanı seçin və müvafiq elektron müraciət formasını dolduraraq təqdim edin."
       },
       {
-        "title": "Müraciətlərə baxılması",
-        "body": "Seçim komissiyası daxil olmuş müraciətləri nəzərdən keçirir və ilkin seçimdən keçən namizədlərə növbəti mərhələ ilə bağlı ətraflı məlumat göndərir."
+        "title": "Müraciətlərin qiymətləndirilməsi",
+        "body": "Daxil olmuş müraciətlər müəyyən edilmiş seçim meyarları əsasında qiymətləndirilir. İlkin seçim mərhələsini uğurla keçən namizədlərə növbəti mərhələ barədə məlumat verilir."
       },
       {
-        "title": "Müsahibə",
-        "body": "İlkin seçimdən keçən namizədlər müsahibəyə dəvət olunurlar. Müsahibə zamanı onlar öz maraqları, tədbirə nə üçün qatılmaq istədikləri və gözləntiləri barədə danışırlar."
+        "title": "Müsahibə mərhələsi",
+        "body": "İlkin seçim mərhələsini uğurla keçən namizədlər müsahibəyə dəvət olunurlar. Müsahibə zamanı namizədlərin motivasiyası, maraq dairəsi və tədbirdən gözləntiləri qiymətləndirilir."
       },
       {
-        "title": "Yekun nəticələrin bildirilməsi",
-        "body": "Seçim başa çatdıqdan sonra uğur qazanmış namizədlərə iştiraklarını təsdiq edən bildiriş və tədbirin təşkili ilə bağlı əlavə məlumat göndərilir."
+        "title": "Yekun nəticələrin elan edilməsi",
+        "body": "Seçim prosesi başa çatdıqdan sonra namizədlərə nəticələr barədə məlumat verilir. Uğur qazanan namizədlərə iştirakın təsdiqlənməsi və tədbirlə bağlı təşkilati məsələlər barədə ətraflı məlumat təqdim olunur."
       }
     ],
-    "stepsNote": "Müraciət və seçim qaydaları tədbirdən asılı olaraq dəyişə bilər.",
-    "stepsCta": "Elanlara baxın",
-    "journeyTitle": "AGP-də fəaliyyətin davam etdirilməsi",
-    "journeyBody1": "İlk sessiyasında nümayəndə qismində iştirak etmiş hər bir gənc sonradan həm AGP Azərbaycanda, həm də beynəlxalq şəbəkə çərçivəsində müxtəlif istiqamətlər üzrə fəaliyyətini davam etdirə bilər.",
-    "journeyBody2": "İştirakçılar maraq dairələrindən asılı olaraq komitə sədri kimi müzakirələrə rəhbərlik edə, sessiyaların təşkilində yaxından iştirak edə və ya media komandasının üzvü kimi yaradıcı layihələr həyata keçirə bilərlər. Həmçinin birliyin şöbələrində çalışmaq və idarəetmədə iştirak etmək imkanı da əldə edirlər.",
-    "journeyBody3": "Bu vəzifələrin hər biri gənclərə yeni təcrübə qazanmaqla yanaşı, digər iştirakçıların inkişafına da töhfə vermək imkanı yaradır.",
-    "internationalTitle": "Beynəlxalq səviyyədə iştirak imkanları",
-    "internationalBody1": "Avropa Gənclər Parlamenti şəbəkəsinin üzvü olaraq, Azərbaycan gənclərinin ölkə hüdudlarından kənarda keçirilən təhsil və könüllülük proqramlarında iştirakına şərait yaradırıq.",
-    "internationalBody2": "Üzvlərimiz beynəlxalq sessiyalara, forumlara, təlim proqramlarına və digər təşəbbüslərə qoşularaq müxtəlif ölkələrdən olan həmyaşıdları ilə birgə fəaliyyət göstərirlər.",
-    "internationalBody3": "Beynəlxalq tədbirlərdə iştirak gənclərə fərqli dünyagörüşünə malik insanlarla fikir mübadiləsi aparmaq, mədəniyyətlərarası ünsiyyət bacarıqlarını təkmilləşdirmək və öz təcrübələrini Avropadakı həmyaşıdları ilə bölüşmək imkanı verir.",
+    "stepsNote": "Müraciət şərtləri və seçim mərhələləri tədbirin formatından asılı olaraq dəyişə bilər.",
+    "stepsCta": "Müraciət elanlarına baxın",
+    "journeyTitle": "AGP-də inkişaf və könüllülük imkanları",
+    "journeyBody1": "İlk sessiyasında nümayəndə qismində iştirak etmiş hər bir gənc sonrakı mərhələlərdə həm AGP Azərbaycan, həm də beynəlxalq AGP şəbəkəsi çərçivəsində müxtəlif istiqamətlər üzrə fəaliyyətini davam etdirə bilər.",
+    "journeyBody2": "Gənclər maraq dairələrinə və bacarıqlarına uyğun olaraq komitə sədri, təşkilatçı və ya media komandasının üzvü qismində fəaliyyət göstərə bilərlər. Bununla yanaşı, Birliyin departamentlərinə qoşulmaq, layihələrin idarə olunmasında və təşkilati qərarvermə proseslərində iştirak etmək imkanına malikdirlər.",
+    "journeyBody3": "Bu imkanlar gənclərin praktiki təcrübə qazanmasına, liderlik və idarəetmə bacarıqlarını inkişaf etdirməsinə, eləcə də yeni iştirakçıların inkişafına töhfə verməsinə şərait yaradır.",
+    "internationalTitle": "Beynəlxalq iştirak imkanları",
+    "internationalBody1": "Avropa Gənclər Parlamentinin beynəlxalq şəbəkəsinin üzvü kimi AGP Azərbaycan gənclərin xarici ölkələrdə keçirilən qeyri-formal təhsil və könüllülük proqramlarında iştirakını dəstəkləyir.",
+    "internationalBody2": "Üzvlərimiz beynəlxalq sessiyalarda, forumlarda, təlim proqramlarında və digər təşəbbüslərdə iştirak edərək Azərbaycanı təmsil etmək, müxtəlif ölkələrdən olan həmyaşıdları ilə əməkdaşlıq etmək və beynəlxalq təcrübə qazanmaq imkanı əldə edirlər.",
+    "internationalBody3": "Beynəlxalq tədbirlərdə iştirak gənclərin dünyagörüşünün genişlənməsinə, mədəniyyətlərarası ünsiyyət bacarıqlarının inkişafına, bilik və təcrübə mübadiləsinə, eləcə də davamlı beynəlxalq əlaqələrin qurulmasına töhfə verir.",
     "audiencesEyebrow": "Kim olduğunuzdan asılı olaraq",
-    "audiencesTitle": "Öz yolunuzu tapın",
-    "studentTitle": "Şagirdlər və tələbələr (14–28)",
-    "studentBody": "Nümayəndə kimi müraciət edin. Debat təcrübəsi tələb olunmur — ilk dəfə gələnlərin çoxunda yoxdur və hər sessiyanın ilk günü məhz bunu həll etmək üçündür.",
-    "studentCta": "Açıq çağırışlara baxın",
-    "volunteerTitle": "Üzvlər və rəsmi şəxslər",
-    "volunteerBody": "Komitəyə sədrlik edin, sessiya nəşrini redaktə edin və ya logistikanı idarə edin. Təşkilat əslində burada qurulur və insanların əksəriyyəti ən çox burada öyrəndiyini deyir.",
-    "volunteerCta": "Rəsmi şəxs çağırışları",
+    "audiencesTitle": "İştirak və inkişaf imkanları",
+    "studentTitle": "Şagirdlər və tələbələr (14–28 yaş)",
+    "studentBody": "Sessiyalarımızda nümayəndə qismində iştirak edərək AGP ilə yaxından tanış olun, yeni bilik və bacarıqlara yiyələnin və həmyaşıdlarınızla fikir mübadiləsi aparın. İştirak üçün əvvəlcədən debat və ya AGP təcrübəsi tələb olunmur.",
+    "studentCta": "Aktiv müraciət elanları",
+    "volunteerTitle": "Üzvlər və könüllülər",
+    "volunteerBody": "Komitə sədri, təşkilatçı və ya media komandasının üzvü kimi fəaliyyətinizi davam etdirin. Birliyin departamentlərinə qoşularaq layihələrin həyata keçirilməsində iştirak edin, liderlik və idarəetmə bacarıqlarınızı inkişaf etdirin.",
+    "volunteerCta": "Könüllülük imkanları",
     "alumniTitle": "Məzunlar",
-    "alumniBody": "Yaş həddini keçmisiniz, amma hələ də faydalı ola bilərsiniz. Mentorluq edin, təlim keçirin, münsiflər heyətində iştirak edin və ya maliyyə mənbələrinə çıxışda kömək edin.",
+    "alumniBody": "AGP ilə əlaqələrinizi davam etdirin, qazandığınız bilik və təcrübəni yeni nəsil iştirakçılarla bölüşün. Mentorluq, təlimçilik, ekspert dəstəyi və tərəfdaşlıq vasitəsilə Birliyin davamlı inkişafına töhfə verin.",
     "alumniCta": "Məzunlar şəbəkəsi",
     "faqEyebrow": "Müraciətdən əvvəl",
     "faqTitle": "Tez-tez verilən suallar",
     "faqs": [
       {
-        "q": "Əvvəllər AGP tədbirində iştirak etməmişəm. Müraciət edə bilərəmmi?",
-        "a": "Bəli. Bir çox sessiya ilk dəfə iştirak edənlər üçün açıqdır. Elanda ayrıca qeyd olunmayıbsa, nümayəndə kimi iştirak üçün əvvəlki təcrübə tələb edilmir."
+        "q": "Əvvəllər AGP tədbirlərində iştirak etməmişəm. Müraciət edə bilərəmmi?",
+        "a": "Bəli. Sessiyalarımızın əksəriyyəti ilk dəfə iştirak edən gənclər üçün açıqdır. Tədbirin iştirak şərtlərində başqa tələb nəzərdə tutulmayıbsa, nümayəndə qismində iştirak üçün əvvəlcədən AGP təcrübəsi tələb olunmur."
       },
       {
-        "q": "Siyasət və ya debat sahəsində təcrübə tələb olunurmu?",
-        "a": "Xeyr. AGP tədbirlərində iştirak etdikcə dünyagörüşünüzü genişləndirə, ünsiyyət və debat bacarıqlarınızı inkişaf etdirə bilərsiniz."
+        "q": "Siyasi biliklər və ya debat təcrübəsi tələb olunurmu?",
+        "a": "Xeyr. AGP-nin təhsil proqramları iştirakçıların tənqidi düşüncə, ictimai çıxış, ünsiyyət və debat bacarıqlarının inkişaf etdirilməsinə yönəlmişdir."
       },
       {
         "q": "AGP sessiyaları hansı dildə keçirilir?",
-        "a": "AGP-nin beynəlxalq şəbəkəsində iş dili ingilis dilidir. Hər tədbir, o cümlədən əhatələndirmə sessiyaları üçün dil tələbləri müvafiq elanda göstərilir."
+        "a": "AGP-nin beynəlxalq şəbəkəsinin işçi dili ingilis dilidir. Bununla yanaşı, bəzi tədbirlər Azərbaycan dilində də keçirilə bilər. Dil tələbləri hər bir tədbirin müraciət elanında qeyd olunur."
       },
       {
         "q": "AGP siyasi təşkilatdırmı?",
-        "a": "Xeyr. AGP müstəqil təhsil proqramıdır. Sessiyalarda ictimai və siyasi məsələlər müzakirə olunsa da, AGP heç bir partiyanı təmsil etmir və iştirakçılardan hər hansı siyasi mövqeyi dəstəkləməyi tələb etmir."
+        "a": "Xeyr. AGP müstəqil qeyri-formal təhsil proqramıdır. Sessiyalarda ictimai və siyasi məsələlər müzakirə olunsa da, AGP heç bir siyasi partiyanı təmsil etmir və öz fəaliyyətində siyasi bitərəflik prinsipini rəhbər tutur."
       },
       {
-        "q": "AGP Avropa Parlamentinin və ya Avropa İttifaqının tərkibinə daxildirmi?",
-        "a": "Xeyr. Avropa Gənclər Parlamenti müstəqil təhsil proqramıdır. Sessiyalar parlamentin iş qaydaları əsasında keçirilsə də, AGP Avropa İttifaqının rəsmi qurumu deyil."
+        "q": "AGP Avropa Parlamentinin və ya Avropa İttifaqının tərkib hissəsidirmi?",
+        "a": "Xeyr. Avropa Gənclər Parlamenti müstəqil təhsil proqramıdır. Sessiyaların formatı parlament prosedurlarına əsaslansa da, AGP Avropa Parlamentinin və ya Avropa İttifaqının rəsmi qurumu deyil."
       },
       {
-        "q": "AGP sessiyası neçə gün davam edir?",
-        "a": "Bu, tədbirin formatından asılıdır. Bəzi tədbirlər bir gün, milli və beynəlxalq konfranslar isə bir neçə gün davam edə bilər."
+        "q": "AGP sessiyaları neçə gün davam edir?",
+        "a": "Sessiyaların müddəti tədbirin növündən və formatından asılı olaraq dəyişir. Bəzi tədbirlər bir gün, milli və beynəlxalq sessiyalar isə bir neçə gün davam edə bilər."
       },
       {
         "q": "Xaricdə keçirilən AGP tədbirlərində iştirak edə bilərəmmi?",
-        "a": "Bəli. İştirak üçün müvafiq tədbirin şərtlərinə cavab verməli və nəzərdə tutulan seçim mərhələlərindən keçməlisiniz."
+        "a": "Bəli. AGP Azərbaycanın üzvləri beynəlxalq şəbəkə çərçivəsində keçirilən tədbirlərdə iştirak etmək üçün müraciət edə bilərlər. İştirak müvafiq tədbirin şərtlərinə və seçim prosedurlarına uyğun həyata keçirilir."
       },
       {
-        "q": "Tədbirdə iştirak etmək üçün hara müraciət etməliyəm?",
-        "a": "Saytımızda və rəsmi sosial media hesablarımızda yerləşdirilən elanları izləyin. Müraciət qaydaları və son müraciət tarixi hər tədbirin elanında göstərilir."
+        "q": "Tədbirlərdə iştirak üçün necə müraciət edə bilərəm?",
+        "a": "Rəsmi veb-saytımızda və sosial media platformalarımızda dərc olunan müraciət elanlarını izləyə bilərsiniz. Müraciət qaydaları, iştirak şərtləri və son müraciət tarixi hər bir tədbirin elanında göstərilir."
       },
       {
-        "q": "İştirak ödənişlidirmi?",
-        "a": "Bu, tədbirdən asılıdır. İştirak haqqı nəzərdə tutulubsa, onun məbləği elanda göstərilir. Digər xərclər və mümkün maliyyə dəstəyi barədə məlumatı da həmin elandan əldə edə bilərsiniz."
+        "q": "Tədbirlərdə iştirak ödənişlidirmi?",
+        "a": "İştirak haqqı tədbirin formatından və təşkilati şərtlərindən asılı olaraq dəyişir. İştirak haqqı və mövcud maliyyə dəstəyi imkanları barədə məlumat müvafiq tədbirin elanında təqdim olunur."
       },
       {
-        "q": "AGP-yə necə üzv ola və ya könüllü kimi qoşula bilərəm?",
-        "a": "Üzvlük və könüllülüklə bağlı elanlarımızı izləyin. Müraciət şərtləri və mövcud imkanlar barədə ətraflı məlumat üçün bizə yaza bilərsiniz."
+        "q": "AGP Azərbaycan üzvü olmaq üçün nə etməliyəm?",
+        "a": "Üzvlük üçün ilk növbədə AGP Azərbaycanın təşkil etdiyi sessiyalardan birində nümayəndə qismində iştirak etmək lazımdır. Üzvlük qaydaları və əlavə məlumat üçün İnsan resursları departamenti ilə hr@eyp.az elektron poçt ünvanı vasitəsilə əlaqə saxlaya bilərsiniz."
       },
       {
-        "q": "18 yaşım yoxdur. Valideynlərim nə bilməlidir?",
-        "a": "Valideyn razılığı yazılı şəkildə tələb olunur. Sessiya başlamazdan əvvəl hər ikiniz nəzarət, yerləşmə, təhlükəsizlik üzrə məsul şəxs və fövqəladə hallar üzrə prosedurları əhatə edən iştirakçı paketi alacaqsınız."
+        "q": "18 yaşım tamam olmayıb. Valideyn razılığı tələb olunurmu?",
+        "a": "Yetkinlik yaşına çatmamış iştirakçılar üçün valideynin və ya qanuni nümayəndənin razılığı tələb oluna bilər. Müvafiq sənədlər və iştirak qaydaları haqqında məlumat tədbirdən əvvəl təqdim olunur."
       },
       {
-        "q": "Members Platform nədir?",
-        "a": "AGP sessiyalarının əksəriyyətinin nümayəndə müraciətlərini qəbul etmək üçün istifadə etdiyi şəbəkə sistemi. Əhatələndirmə sessiyaları ondan istifadə edə bilmir, ona görə həmin müraciətlər ayrıca forma vasitəsilə aparılır — sessiyalar səhifəsində hansının tətbiq olunduğu həmişə göstərilir."
+        "q": "AGP-nin üzvlər platforması (Members Platform) nədir?",
+        "a": "AGP-nin üzvlər platforması beynəlxalq şəbəkə daxilində keçirilən tədbirlər, iştirak imkanları və müraciət elanları haqqında məlumat əldə etmək, eləcə də müvafiq tədbirlərə müraciət etmək üçün nəzərdə tutulmuş rəqəmsal platformadır."
       }
     ]
   }
