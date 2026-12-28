@@ -1,6 +1,7 @@
 import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://eyp.az',
@@ -8,6 +9,7 @@ export default defineConfig({
   // out with `prerender = false`, and the adapter turns those into Vercel
   // Functions.
   adapter: vercel(),
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin') && new URL(page).pathname !== '/' })],
   // The hosts /admin is served from. Behind Vercel's proxy, Astro only trusts
   // the forwarded host for these; otherwise it sees "http://localhost", and its
   // same-origin check rejects every form post ("Cross-site POST form
