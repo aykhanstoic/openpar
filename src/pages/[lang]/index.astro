@@ -6,6 +6,7 @@ import SessionTile from "../../components/SessionTile.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import PagePhoto from "../../components/PagePhoto.astro";
 import Buta from "../../components/Buta.astro";
+import EuropeMap from "../../components/EuropeMap.astro";
 import photos from "../../data/photos.json";
 import { filledSlots, type PhotosFile } from "../../lib/page-photos";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
@@ -46,12 +47,11 @@ const activities = [1, 2, 3, 4].map((n) => ({
 
 <Base locale={locale} title={t.nav.home} bareTitle>
   <!-- ================================================================ hero -->
-  <!-- The headline over the buta, tonal indigo on light as in the EYP guide.
+  <!-- The headline over the EYP map of Europe, tonal indigo on light.
        A photo uploaded in /admin/photos sits beside the headline, on top of it. -->
   <section class="relative isolate overflow-hidden bg-sky">
-    <Buta
-      class="pointer-events-none absolute -bottom-28 -right-20 -z-10 h-72 w-auto text-deep/50 lg:-right-64 lg:bottom-auto lg:top-4 lg:h-[120%] lg:text-deep/70 xl:-right-40"
-      stroke={1}
+    <EuropeMap
+      class="pointer-events-none absolute -bottom-6 right-0 -z-10 h-52 w-auto text-deep/50 lg:bottom-auto lg:right-6 lg:top-1/2 lg:h-auto lg:max-h-[94%] lg:w-[54%] lg:-translate-y-1/2 lg:text-deep/70"
     />
     <div class="wrap grid gap-12 pb-48 pt-10 lg:min-h-[36rem] lg:grid-cols-[1fr_1.12fr] lg:items-center lg:gap-12 lg:pb-16 lg:pt-12">
       <div>
