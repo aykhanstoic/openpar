@@ -2,6 +2,6 @@
 name: Ministry of Youth and Sports of Azerbaijan
 nameAz: Gənclər və İdman Nazirliyi
 size: large
-logo: ../../assets/uploads/partners/ministry-of-youth-and-sports-of-azerbaijan-ceb439.png
+logo: ../../assets/uploads/partners/ministry-of-youth-and-sports-of-azerbaijan-13ce27.png
 order: 10
 ---

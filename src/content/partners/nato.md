@@ -1,6 +1,6 @@
 ---
 name: NATO
 size: large
-logo: ../../assets/uploads/partners/nato-2c98b7.png
+logo: ../../assets/uploads/partners/nato-97b330.png
 order: 90
 ---

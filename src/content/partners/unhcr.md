@@ -1,6 +1,6 @@
 ---
 name: UNHCR
 size: large
-logo: ../../assets/uploads/partners/unhcr-5638e2.png
+logo: ../../assets/uploads/partners/unhcr-ea1bc4.png
 order: 70
 ---
