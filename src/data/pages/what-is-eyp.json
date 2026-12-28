@@ -77,12 +77,12 @@
       },
       {
         "name": "Event Safe Person",
-        "body": "The Event Safe Person serves as a designated point of support for participants who experience concerns relating to their safety, dignity or wellbeing during a session. This role contributes to maintaining a respectful and supportive environment in accordance with EYP's safety and welfare policies."
+        "body": "Any participant who has concerns about their wellbeing during a session, or who experiences behaviour that is degrading or disrespectful towards them, may approach the Event Safe Person for support. In accordance with EYP's welfare and support policy, this person contributes to ensuring an environment based on mutual respect, trust and inclusivity throughout the event."
       }
     ],
     "whoEyebrow": "Eligibility",
     "whoTitle": "Who can take part",
-    "whoBody": "The EYP works with people aged 14 to 28. Delegate places at most sessions go to secondary school students; chairing, organising and media roles are usually taken by people who have already attended a session as a delegate. You do not need to study politics, and you do not need to have debated before."
+    "whoBody": "The EYP works with young people aged 14 to 28. Those taking part in sessions as delegates are mainly secondary school students and higher education students. The chairing, organising and media teams usually consist of young people who have attended previous sessions as delegates. Participation does not require a background in political science or previous debating experience."
   },
   "az": {
     "title": "AGP nədir?",
@@ -161,12 +161,12 @@
         "body": "Münsiflər heyəti yalnız seçim nəzərdə tutulan sessiyalarda fəaliyyət göstərir. Nümayəndələrin sessiya ərzindəki fəaliyyəti, müzakirələrə verdikləri töhfə və nümayiş etdirdikləri bacarıqlar əvvəlcədən müəyyən olunmuş meyarlar əsasında qiymətləndirilir."
       },
       {
-        "name": "Təhlükəsizlik və rifah üzrə məsul şəxs",
-        "body": "Sessiya zamanı təhlükəsizliyi və ya rifahı ilə bağlı narahatlığı olan, eləcə də ləyaqətini alçaldan rəftarla üzləşən hər bir iştirakçı kömək üçün təhlükəsizlik və rifah üzrə məsul şəxsə müraciət edə bilər. Həmin şəxs AGP-nin təhlükəsizlik və rifah siyasətinə uyğun olaraq tədbir müddətində qarşılıqlı hörmət və etimada əsaslanan mühitin qorunmasına kömək edir."
+        "name": "Rifah və dəstək üzrə nümayəndə",
+        "body": "Sessiya zamanı öz rifahı ilə bağlı narahatlığı olan, eləcə də ləyaqətini alçaldan və ya ona qarşı hörmətsizlik təşkil edən davranışlarla üzləşən hər bir iştirakçı dəstək üçün rifah üzrə məsul şəxsə müraciət edə bilər. Həmin şəxs AGP-nin rifah və dəstək siyasətinə uyğun olaraq tədbir boyunca qarşılıqlı hörmətə, etimada və inklüzivliyə əsaslanan mühitin təmin edilməsinə töhfə verir."
       }
     ],
     "whoEyebrow": "Kimlər iştirak edə bilər",
     "whoTitle": "İştirak şərtləri",
-    "whoBody": "AGP 14–28 yaş arası gənclərlə işləyir. Əksər sessiyalarda nümayəndə yerləri orta məktəb şagirdlərinə verilir; sədrlik, təşkilatçılıq və media rollarını isə adətən artıq nümayəndə kimi sessiyada iştirak etmiş insanlar tutur. Siyasət təhsili almağınız da, əvvəllər debat etməyiniz də tələb olunmur."
+    "whoBody": "AGP 14–28 yaş arası gənclərlə fəaliyyət göstərir. Sessiyalarda nümayəndə qismində əsasən orta məktəb şagirdləri və ali təhsil müəssisələrinin tələbələri iştirak edirlər. Sədrlik, təşkilatçılıq və media komandalarında isə adətən əvvəlki sessiyalarda nümayəndə kimi iştirak etmiş gənclər yer alırlar. İştirak üçün siyasi elmlər üzrə təhsil və ya əvvəlcədən debat təcrübəsi tələb olunmur."
   }
 }
