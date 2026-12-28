@@ -31,13 +31,14 @@ let values: Values = { ...valuesFrom(c, current), editor: rememberedEditor(cooki
 let errors: Record<string, string> = {};
 let deleteError = "";
 let kept: Record<string, string> = {};
+/* The version the editor opened. After a save that failed it stays that one,
+   not the newest: a second try over someone else's edit must still be refused. */
+let sha = file.sha;
 
 if (request.method === "POST") {
   if (!sameOrigin(request, url)) return new Response("Forbidden", { status: 403 });
   const form = await request.formData();
-  /* The version the editor opened, not the one just fetched: a save over
-     someone else's newer edit must be refused, not silently win. */
-  const sha = String(form.get("sha") ?? "") || undefined;
+  sha = String(form.get("sha") ?? "") || undefined;
 
   if (form.get("action") === "delete") {
     const editor = String(form.get("editor") ?? "").trim().slice(0, 60);
@@ -107,14 +108,14 @@ if (request.method === "POST") {
     )
   }
   <div class="mt-6">
-    <EntryForm collection={c} values={values} errors={errors} submitLabel="Save changes" sha={file.sha} refOptions={refs.options} kept={kept} />
+    <EntryForm collection={c} values={values} errors={errors} submitLabel="Save changes" sha={sha} refOptions={refs.options} kept={kept} />
   </div>
 
   <form id="delete" method="post" action="#delete" class="mt-12 grid scroll-mt-4 gap-4 rounded border border-[#B42318] bg-white p-5">
     <h2 class="font-display text-xl font-bold text-[#B42318]">Delete this {c.singular}</h2>
     <p class="text-sm text-ink-muted">It disappears from the website. The board can still recover it from the change history.</p>
     <input type="hidden" name="action" value="delete" />
-    {file.sha && <input type="hidden" name="sha" value={file.sha} />}
+    {sha && <input type="hidden" name="sha" value={sha} />}
     <div>
       <label for="delete-editor" class="block font-semibold">Your name</label>
       <input id="delete-editor" name="editor" value={rememberedEditor(cookies)} maxlength="60" autocomplete="name" class="mt-1 block w-full max-w-sm rounded border border-line px-3 py-2" />

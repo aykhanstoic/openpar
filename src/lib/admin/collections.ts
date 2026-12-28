@@ -9,6 +9,7 @@ import {
 import { parseEntry, serializeEntry, slugify, toIso, type ParsedEntry } from "./frontmatter";
 import type { Folder } from "./store";
 import type { ImageKind } from "./images";
+import { z } from "astro/zod";
 
 /**
  * Everything the /admin editor knows about sessions, news, board members and
@@ -291,7 +292,8 @@ export function validate(c: Collection, v: Values, refIds: Record<string, string
         data[f.name] = s || undefined;
         break;
       case "email":
-        if (s && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) fail("Not an email address");
+        /* The same rule the build applies (content.config.ts), so a save cannot break it. */
+        if (s && !z.string().email().safeParse(s).success) fail("Not an email address");
         data[f.name] = s || undefined;
         break;
       case "number":
