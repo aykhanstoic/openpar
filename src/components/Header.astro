@@ -321,6 +321,27 @@ const subCurrent = (path: string) => (!path.includes("#") && isActive(path) ? "p
   }
 
   [data-sub-toggle][aria-expanded="true"] .nav-chevron { transform: rotate(180deg); }
+
+  /* --- Without script no button can open anything. Desktop menus then open
+     on hover and on keyboard focus. Below xl the bar stops being fixed and
+     the menu's top level sits in the page under it (global.css un-hides the
+     panel). Gated on scripting, so nothing here touches how the buttons and
+     Escape behave when the script runs. */
+  @media (scripting: none) {
+    .nav-group:hover .nav-menu,
+    .nav-group:focus-within .nav-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+  @media (scripting: none) and (max-width: 1279.98px) {
+    .header-spacer { display: none; }
+    .site-header { position: static; }
+    #nav-toggle,
+    [data-sub-toggle] { display: none; }
+    #mobile-nav { max-height: none; }
+  }
 </style>
 
 <script>

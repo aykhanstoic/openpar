@@ -80,6 +80,16 @@
   --container-page: 1320px;
 }
 
+/* Without script the phone menu's button cannot open it, so the panel is
+   shown in the page (Header.astro has the rest). Tailwind hides [hidden]
+   with !important from its base layer, and among !important rules the
+   earlier layer wins: this one has to sit in `theme`. */
+@layer theme {
+  @media (scripting: none) and (max-width: 1279.98px) {
+    #mobile-nav { display: block !important; }
+  }
+}
+
 /* ==========================================================================
    Base
    ========================================================================== */
