@@ -41,15 +41,15 @@ const hrefFor = (y: number) => localePath(locale, y === current ? `boards/${body
   <section class="section">
     <div class="wrap">
       <nav aria-label={t.boards.yearsLabel} class="mb-10">
-        <p class="eyebrow mb-4">{t.boards.yearsLabel}</p>
-        <ul class="flex flex-wrap gap-2">
+        <p class="mb-3 text-small font-semibold text-ink-muted">{t.boards.yearsLabel}</p>
+        <ul class="scroll-row gap-2" data-year-row>
           {
             years.map((y) => (
               <li>
                 <a
                   href={hrefFor(y)}
                   aria-current={y === shown ? "page" : undefined}
-                  class="year-link inline-flex items-center gap-2 border border-line px-4 py-2 font-display text-body font-semibold text-ink transition-colors hover:border-deep hover:text-deep"
+                  class="year-link inline-flex items-center gap-2 border border-line px-4 py-2 font-display text-body font-semibold text-ink hover:border-deep hover:text-deep"
                 >
                   {y}
                   {y === current && <span class="text-note font-semibold uppercase tracking-wide opacity-75">{t.boards.currentLabel}</span>}
@@ -60,7 +60,7 @@ const hrefFor = (y: number) => localePath(locale, y === current ? `boards/${body
         </ul>
       </nav>
 
-      <BoardGrid locale={locale} body={body} year={shown} emptyMessage={empty} />
+      <BoardGrid locale={locale} body={body} year={shown} emptyMessage={empty} heading="h2" />
     </div>
   </section>
 </Base>
@@ -71,4 +71,16 @@ const hrefFor = (y: number) => localePath(locale, y === current ? `boards/${body
     border-color: var(--color-deep);
     color: #fff;
   }
+  /* Inside the chip: the scrolling row would clip a ring drawn around it. */
+  .year-link:focus-visible { outline-offset: -3px; }
+  .year-link[aria-current="page"]:focus-visible { outline-color: var(--color-sun); }
 </style>
+
+<script>
+  /* The year row scrolls sideways on a small screen: start it at the year shown. */
+  const row = document.querySelector<HTMLElement>("[data-year-row]");
+  const chip = row?.querySelector<HTMLElement>("[aria-current]");
+  if (row && chip) {
+    row.scrollLeft += chip.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - chip.offsetWidth) / 2;
+  }
+</script>

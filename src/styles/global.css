@@ -333,6 +333,20 @@
   .prose-eyp li::marker { color: var(--color-deep); }
   .prose-eyp strong { font-weight: 700; }
 
+  /* --- A row that scrolls sideways -----------------------------------------
+     No scrollbar; the far edge fades, so an item cut off there reads as
+     "more this way", and the end padding lets the last item clear the fade. */
+  .scroll-row {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    padding-inline-end: 2.5rem;
+    scroll-padding-inline-end: 2.5rem;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .scroll-row::-webkit-scrollbar { display: none; }
+
   /* --- Placeholder marker ------------------------------------------------
      Anything wearing this is unverified content that must be replaced
      before launch. */
@@ -382,7 +396,8 @@ body > header { view-transition-name: site-header; }
        for scroll-driven animation, and measured in pixels (not a share of the
        element) so a tall block can never get stuck half-visible. ---------- */
 @supports (animation-timeline: view()) {
-  main > section:not(:first-child) :is(h2, .card) {
+  /* Not the names in a list of people: each would fade on its own. */
+  main > section:not(:first-child) :is(h2:not(li h2), .card) {
     animation: rise linear both;
     animation-timeline: view();
     animation-range: entry 0px entry 220px;

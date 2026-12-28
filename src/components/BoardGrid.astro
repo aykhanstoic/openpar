@@ -9,9 +9,11 @@ type Props = {
   body: BoardBody;
   /** A past board's year; the current board when left out. */
   year?: number;
+  /** The level of each member's name: one below the heading the list sits under. */
+  heading?: "h2" | "h3" | "h4";
 };
 
-const { locale, body, emptyMessage, year } = Astro.props;
+const { locale, body, emptyMessage, year, heading: Name = "h3" } = Astro.props;
 const t = useTranslations(locale);
 
 const members: { data: { name: string; role: string; roleAz?: string; email?: string; photo?: ImageMetadata; linkedin?: string; term?: string } }[] =
@@ -42,7 +44,7 @@ const initials = (name: string) =>
             </div>
           )}
           <div class="min-w-0 flex-1">
-            <h3 class="font-display text-lead font-bold leading-tight">{member.data.name}</h3>
+            <Name class="font-display text-lead font-bold leading-tight">{member.data.name}</Name>
             <p class="mt-1 text-body leading-snug">
               {locale === "az" && member.data.roleAz ? member.data.roleAz : member.data.role}
             </p>
