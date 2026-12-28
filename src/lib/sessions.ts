@@ -59,6 +59,14 @@ export function upcomingSessions<T extends { data: SessionData }>(all: T[], loca
     .sort((a, b) => openFirst(a) - openFirst(b) || a.data.startDate.valueOf() - b.data.startDate.valueOf());
 }
 
+/** The latest sessions that were held and have artwork, newest first: shown on Home and Sessions while nothing is announced. */
+export function recentSessions<T extends { data: SessionData }>(all: T[], locale: Locale, count: number, now: Date = new Date()): T[] {
+  return all
+    .filter(({ data }) => !data.draft && showsIn(data, locale) && data.cover && currentStatus(data, now) === "completed" && hasEnded(data, now))
+    .sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf())
+    .slice(0, count);
+}
+
 /** Keeps "2-ci" and "2026-cı" on one line: a word joiner after the hyphen stops the break. */
 export function keepOrdinals(s: string): string {
   return s.replace(/(\d-)(?=\p{L})/gu, "$1\u2060");

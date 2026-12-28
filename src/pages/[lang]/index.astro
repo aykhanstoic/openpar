@@ -2,13 +2,14 @@
 import { getCollection, getEntry } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import SessionCard from "../../components/SessionCard.astro";
+import SessionTile from "../../components/SessionTile.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import PagePhoto from "../../components/PagePhoto.astro";
 import Buta from "../../components/Buta.astro";
 import photos from "../../data/photos.json";
 import { filledSlots, type PhotosFile } from "../../lib/page-photos";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
-import { sessionText, showsIn, upcomingSessions } from "../../lib/sessions";
+import { recentSessions, sessionText, showsIn, upcomingSessions } from "../../lib/sessions";
 
 export { getStaticPaths } from "../../i18n/paths";
 
@@ -18,6 +19,8 @@ const t = useTranslations(locale);
 /* Next session = the soonest one that has not finished yet, open calls first. */
 const sessions = await getCollection("sessions");
 const nextSession = upcomingSessions(sessions, locale)[0];
+/* Nothing announced: the latest sessions that were held stand in. */
+const recent = nextSession ? [] : recentSessions(sessions, locale, 4);
 
 const heroPhotos = filledSlots(photos as PhotosFile, "home-hero");
 const galleryPhotos = filledSlots(photos as PhotosFile, "home-gallery");
@@ -93,7 +96,19 @@ const activities = [1, 2, 3, 4].map((n) => ({
           nextSession ? (
             <SessionCard session={nextSession} locale={locale} />
           ) : (
-            <p class="border-t-2 border-deep pt-4 text-body">{t.home.nextSessionNone}</p>
+            <>
+              <p class="border-t-2 border-deep pt-4 text-body">{t.home.nextSessionNone}</p>
+              {recent.length > 0 && (
+                <>
+                  <h3 class="mt-10 text-h3">{t.sessions.pastTitle}</h3>
+                  <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
+                    {recent.map((session) => (
+                      <SessionTile session={session} locale={locale} square />
+                    ))}
+                  </div>
+                </>
+              )}
+            </>
           )
         }
       </div>

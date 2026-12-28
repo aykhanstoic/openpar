@@ -3,7 +3,8 @@
  * A past session in the archive: its artwork, title and dates below. Small
  * screens show every one on the same white square; from lg the artwork takes
  * its own shape and never grows past its real size. Without artwork it is a
- * small tile with our logo.
+ * small tile with our logo. `square` keeps the square on every screen, tinted
+ * for a white page: the short row shown while nothing is announced.
  */
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
@@ -15,9 +16,10 @@ interface Props {
   locale: Locale;
   /** Where the artwork stands in the walk from lg up. */
   place?: "left" | "right" | "wide";
+  square?: boolean;
 }
 
-const { session, locale, place } = Astro.props;
+const { session, locale, place, square } = Astro.props;
 const t = useTranslations(locale);
 const d = session.data;
 const title = keepOrdinals(sessionText(d, locale).title);
@@ -27,16 +29,16 @@ const href = localePath(locale, `sessions/${session.id}`);
 
 <article class:list={["group relative", place === "right" && "lg:mt-16", place === "wide" && "lg:col-span-2"]} data-walk={place}>
   {/* Decorative: the title right below says what the session is. */}
-  <div class:list={["bg-white p-[8%]", d.cover && "lg:bg-transparent lg:p-0"]}>
+  <div class:list={["p-[8%]", square ? "bg-deep-050" : "bg-white", d.cover && !square && "lg:bg-transparent lg:p-0"]}>
     {
       d.cover ? (
-        <Image src={d.cover} alt="" widths={[240, 480, 900, 1600]} sizes={`(min-width: 1024px) ${place === "wide" ? "66vw" : "33vw"}, 45vw`} class="object-contain max-lg:aspect-square max-lg:w-full" />
+        <Image src={d.cover} alt="" widths={[240, 480, 900, 1600]} sizes={`(min-width: 1024px) ${place === "wide" ? "66vw" : square ? "25vw" : "33vw"}, 45vw`} class:list={["object-contain", square ? "aspect-square w-full" : "max-lg:aspect-square max-lg:w-full"]} />
       ) : (
         <img src="/logo.png" alt="" width="542" height="412" loading="lazy" class="aspect-square w-full object-contain p-[8%]" />
       )
     }
   </div>
-  <h4 class:list={["mt-3 font-display text-body font-bold leading-tight group-hover:underline", d.cover && "lg:text-h3"]}>
+  <h4 class:list={["mt-3 font-display text-body font-bold leading-tight group-hover:underline", d.cover && !square && "lg:text-h3"]}>
     <a href={href} class="after:absolute after:inset-0">{title}</a>
   </h4>
   <p class="mt-2 text-small leading-snug text-ink-muted">{formatDateRange(d.startDate, d.endDate, locale)}</p>
