@@ -28,10 +28,8 @@
   --color-sun:        #FFD92F;   /* stacked-button offset, small accents   */
   --color-cyan:       #009DD8;   /* decoration only — fails AA as text bg  */
 
-  /* Buta motif pairings (EYP abstract-buta guide): tonal indigo on light
-     backgrounds, ice blue on dark. Decoration only. */
+  /* Tonal indigo for decoration on light backgrounds. */
   --color-buta-light: #7585C2;
-  --color-buta-dark:  #B6DDF2;
 
   --color-mist:       #F3F7FC;   /* the band behind every other section    */
 

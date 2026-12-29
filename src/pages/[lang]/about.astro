@@ -5,7 +5,6 @@ import PagePhoto from "../../components/PagePhoto.astro";
 import photos from "../../data/photos.json";
 import { filledSlots, type PhotosFile } from "../../lib/page-photos";
 import BoardGrid from "../../components/BoardGrid.astro";
-import Buta from "../../components/Buta.astro";
 import SectionNav from "../../components/SectionNav.astro";
 import { useTranslations, localePath, type Locale } from "../../i18n/ui";
 import sitePage from "../../data/pages/site.json";
@@ -139,11 +138,7 @@ const sectionLinks = [
   </section>
 
   <!-- ============================================================ values -->
-  <section id="values" class="section-sm relative isolate overflow-hidden bg-deep text-white">
-    <Buta
-      class="pointer-events-none absolute -top-20 -left-16 -z-10 hidden h-[380px] w-auto text-buta-dark/30 lg:block"
-      stroke={1.8}
-    />
+  <section id="values" class="section-sm bg-deep text-white">
     <div class="wrap grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
       <div>
         <h2 class="text-h2 text-white">{a.valuesTitle}</h2>

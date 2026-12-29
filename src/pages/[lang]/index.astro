@@ -5,7 +5,6 @@ import SessionCard from "../../components/SessionCard.astro";
 import SessionTile from "../../components/SessionTile.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import PagePhoto from "../../components/PagePhoto.astro";
-import Buta from "../../components/Buta.astro";
 import EuropeMap from "../../components/EuropeMap.astro";
 import photos from "../../data/photos.json";
 import { filledSlots, type PhotosFile } from "../../lib/page-photos";
@@ -169,12 +168,7 @@ const activities = [1, 2, 3, 4].map((n) => ({
   <!-- ============================================================== join -->
   <section class="section">
     <div class="wrap">
-      <div class="relative isolate overflow-hidden bg-deep p-8 text-white lg:p-10">
-        <!-- The ornament fills the half the text leaves empty; no room for it below xl. -->
-        <Buta
-          class="pointer-events-none absolute -right-10 top-1/2 -z-10 hidden h-[125%] w-auto -translate-y-1/2 text-buta-dark/60 xl:block"
-          stroke={1.6}
-        />
+      <div class="bg-deep p-8 text-white lg:p-10">
         <h2 class="text-h2 text-white">{t.home.joinTitle}</h2>
         <p class="mt-4 max-w-[60ch] leading-relaxed text-white/80">{t.home.joinBody1}</p>
         <p class="mt-4 max-w-[60ch] leading-relaxed text-white/80">{t.home.joinBody2}</p>
