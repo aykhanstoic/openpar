@@ -1,5 +1,6 @@
 ---
 name: "Leyla Mammadova"
+nameAz: "Leyla Məmmədova"
 role: "Board Member on Fundraising & Cooperations"
 roleAz: "Maliyyə və tərəfdaşlıq üzrə İdarə Heyətinin üzvü"
 group: executive

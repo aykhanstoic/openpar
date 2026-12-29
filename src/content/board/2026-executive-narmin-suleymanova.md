@@ -1,6 +1,6 @@
 ---
 name: "Narmin Suleymanova"
-nameAz: "Nərmin Suleymanova"
+nameAz: "Nərmin Süleymanova"
 role: "Vice President on National Coordination"
 roleAz: "Milli koordinasiya üzrə vitse-prezident"
 group: executive
