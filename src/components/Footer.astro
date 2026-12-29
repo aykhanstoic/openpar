@@ -97,7 +97,7 @@ const showNewsletter = false;
         {footerInvolvedNav.map((item) => (
           <li>
             <a href={localePath(locale, item.path)} class="text-white/75 hover:text-white">
-              {t.nav[item.key]}
+              {item.key === "participate" ? t.footer.participate : t.nav[item.key]}
             </a>
           </li>
         ))}
