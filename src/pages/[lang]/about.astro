@@ -51,6 +51,9 @@ const sectionLinks = [
   { id: "history", label: t.nav.history, hidden: a.milestones.length === 0 },
   { id: "network", label: a.networkEyebrow },
 ].filter((l) => !l.hidden);
+
+/* Off until the statute and reports are on the page: the text promises documents shown here. */
+const showDocuments = false;
 ---
 
 <Base locale={locale} title={a.title} description={a.lead}>
@@ -287,8 +290,12 @@ const sectionLinks = [
         <h2 class="text-h2">{a.governanceTitle}</h2>
         <div>
           <p class="text-body leading-relaxed">{a.governanceBody}</p>
-          <h3 class="mt-6 font-display text-h3 font-bold">{a.documentsTitle}</h3>
-          <p class="mt-2 text-body leading-relaxed">{a.documentsBody}</p>
+          {showDocuments && (
+            <>
+              <h3 class="mt-6 font-display text-h3 font-bold">{a.documentsTitle}</h3>
+              <p class="mt-2 text-body leading-relaxed">{a.documentsBody}</p>
+            </>
+          )}
         </div>
       </div>
     </div>
