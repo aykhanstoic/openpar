@@ -2,7 +2,7 @@
 name: "Jamil Mehdiyev"
 nameAz: "Cəmil Mehdiyev"
 role: "Board Member on Outreach & Inclusion"
-roleAz: "Regional fəaliyyət və inklüzivlik üzrə İdarə Heyətinin üzvü"
+roleAz: "Əhatələndirmə və inklüzivlik üzrə İdarə Heyətinin üzvü"
 group: executive
 order: 4
 term: "2026–2027"
