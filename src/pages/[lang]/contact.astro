@@ -14,10 +14,9 @@ const l = contactPage.links;
 
 const contacts = [
   { label: c.generalLabel, body: c.generalBody, email: l.generalEmail },
-  { label: c.schoolsLabel, body: c.schoolsBody, email: l.schoolsEmail },
-  { label: c.boardLabel, body: c.boardBody, email: l.boardEmail },
+  { label: c.hrLabel, body: c.hrBody, email: l.hrEmail },
+  { label: c.partnershipLabel, body: c.partnershipBody, email: l.fundraisingEmail },
   { label: c.pressLabel, body: c.pressBody, email: l.pressEmail },
-  { label: c.privacyLabel, body: c.privacyBody, email: l.privacyEmail },
 ];
 
 const social = [
@@ -46,8 +45,8 @@ const before = [
 
         <ul class="mt-10 grid gap-6 sm:grid-cols-2">
           {
-            contacts.map((item, i) => (
-              <li class:list={[i === 0 && "sm:col-span-2"]}>
+            contacts.map((item) => (
+              <li>
                 <a
                   href={`mailto:${item.email}`}
                   class="card card-hover group flex h-full flex-col p-6"
