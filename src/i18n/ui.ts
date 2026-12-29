@@ -58,6 +58,8 @@ export interface NavItem {
   path: string;
   /** Shown under the item: a dropdown in the desktop header, a fold-out on phones. */
   children?: NavItem[];
+  /** Label of the dropdown's first row, the link to the page itself. The item's own label when left out. */
+  overview?: keyof Dict["nav"];
 }
 
 /** Main header navigation. Deliberately short — seven items is already a lot. */
@@ -74,9 +76,10 @@ export const primaryNav: NavItem[] = [
   {
     key: "participate",
     path: "participate",
+    overview: "participateOverview",
     children: [
       { key: "steps", path: "participate#steps" },
-      { key: "routes", path: "participate#routes" },
+      { key: "journey", path: "participate#journey" },
       { key: "faq", path: "participate#faq" },
       { key: "alumni", path: "alumni" },
     ],
@@ -84,6 +87,7 @@ export const primaryNav: NavItem[] = [
   {
     key: "sessions",
     path: "sessions",
+    overview: "allSessions",
     children: [
       { key: "upcoming", path: "sessions#upcoming" },
       { key: "past", path: "sessions#past" },
