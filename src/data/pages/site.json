@@ -2,8 +2,7 @@
   "links": {
     "eypInternational": "https://eyp.org",
     "schwarzkopf": "https://schwarzkopf-stiftung.de",
-    "membersPlatform": "https://members.eyp.org/",
-    "safetyWelfare": "https://eyp.org/content/uploads/2026/03/eyp-policy-safety-and-welfare.pdf"
+    "membersPlatform": "https://members.eyp.org/"
   },
   "en": {
     "site": {
@@ -82,7 +81,6 @@
       "eypInternational": "EYP International website",
       "schwarzkopf": "Schwarzkopf Foundation website",
       "membersPlatform": "Members Platform",
-      "safetyWelfare": "Safety and Welfare Policy",
       "rights": "All rights reserved.",
       "builtBy": "Built and maintained by volunteers."
     }
@@ -164,7 +162,6 @@
       "eypInternational": "AGP-nin beynəlxalq veb-saytı",
       "schwarzkopf": "Schwarzkopf Fondunun veb-saytı",
       "membersPlatform": "AGP-nin üzvlər platforması",
-      "safetyWelfare": "Təhlükəsizlik və rifah siyasəti",
       "rights": "Bütün hüquqlar qorunur.",
       "builtBy": "Könüllülər tərəfindən qurulub və dəstəklənir."
     }

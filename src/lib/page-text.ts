@@ -55,7 +55,6 @@ export const LINKS: Record<string, LinkField[]> = {
     { key: "eypInternational", label: "EYP International website", kind: "url" },
     { key: "schwarzkopf", label: "Schwarzkopf Foundation website", kind: "url" },
     { key: "membersPlatform", label: "Members Platform", kind: "url" },
-    { key: "safetyWelfare", label: "Safety and Welfare Policy (PDF)", kind: "url" },
   ],
   contact: [
     { key: "generalEmail", label: "General enquiries — email", kind: "email" },
