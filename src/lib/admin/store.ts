@@ -94,7 +94,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
       throw new StoreError(
         limited
           ? "GitHub is limiting requests right now. Wait a minute, then reload the page and try again."
-          : `GitHub refused (${res.status}). The GITHUB_TOKEN in Vercel is missing, expired, or lacks "Contents: Read and write" on ${repo}.`,
+          : `The editor could not reach the website's files (error ${res.status}), so nothing was saved. Tell whoever manages the website: the GITHUB_TOKEN in Vercel is missing, expired, or lacks "Contents: Read and write" on ${repo}.`,
         { cause: causeOf(res, detail) },
       );
     }
@@ -110,7 +110,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
     new StoreError(
       res.status >= 500
         ? `GitHub had a problem (error ${res.status}), so the change may or may not have gone through. Reload the page and check before saving again.`
-        : `GitHub refused the change (error ${res.status}). Nothing changed on the website. The details are in the Vercel function log.`,
+        : `GitHub refused the change (error ${res.status}). Nothing changed on the website. Tell whoever manages the website: the details are in the Vercel function log.`,
       { cause: causeOf(res, detail) },
     );
   /** Same for reads: a plain sentence for the editor, GitHub's message in `cause`. */
@@ -118,7 +118,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
     new StoreError(
       res.status >= 500
         ? `GitHub had a problem (error ${res.status}) loading ${what}. Reload the page in a minute.`
-        : `GitHub could not load ${what} (error ${res.status}). The details are in the Vercel function log.`,
+        : `GitHub could not load ${what} (error ${res.status}). Tell whoever manages the website: the details are in the Vercel function log.`,
       { cause: causeOf(res, await detailOf(res)) },
     );
   /** A 409/422 from the contents API is a version conflict only when GitHub's message is about the sha. */
