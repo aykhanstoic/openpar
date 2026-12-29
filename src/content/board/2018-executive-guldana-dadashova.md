@@ -1,5 +1,6 @@
 ---
 name: "Guldana Dadashova"
+nameAz: "Güldanə Dadaşova"
 role: "Vice President on International Relations"
 group: executive
 order: 2

@@ -1,5 +1,6 @@
 ---
 name: "Mahammad Aliyev"
+nameAz: "Məhəmməd Əliyev"
 role: "Board Member on Outreach and Inclusion"
 group: executive
 order: 2

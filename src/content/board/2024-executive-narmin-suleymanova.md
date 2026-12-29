@@ -1,5 +1,6 @@
 ---
 name: "Narmin Suleymanova"
+nameAz: "Nərmin Suleymanova"
 role: "Board Member on National Coordination"
 group: executive
 order: 7

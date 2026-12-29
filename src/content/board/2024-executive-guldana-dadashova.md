@@ -1,5 +1,6 @@
 ---
 name: "Guldana Dadashova"
+nameAz: "Güldanə Dadaşova"
 role: "President"
 roleAz: "Sədr"
 group: executive

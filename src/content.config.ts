@@ -92,6 +92,8 @@ const board = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      /** The name in Azerbaijani spelling, for the Azerbaijani pages. Falls back to `name`. */
+      nameAz: z.string().optional(),
       role: z.string(),
       roleAz: z.string().optional(),
       group: z.enum(["executive", "supervisory"]),

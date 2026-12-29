@@ -16,8 +16,11 @@ type Props = {
 const { locale, body, emptyMessage, year, heading: Name = "h3" } = Astro.props;
 const t = useTranslations(locale);
 
-const members: { data: { name: string; role: string; roleAz?: string; email?: string; photo?: ImageMetadata; linkedin?: string; term?: string } }[] =
+const members: { data: { name: string; nameAz?: string; role: string; roleAz?: string; email?: string; photo?: ImageMetadata; linkedin?: string; term?: string } }[] =
   await boardMembers(body, year);
+
+/** Azerbaijani pages show the Azerbaijani spelling where one is given. */
+const nameOf = (d: { name: string; nameAz?: string }) => (locale === "az" && d.nameAz ? d.nameAz : d.name);
 
 /** Initials stand in until real headshots exist. */
 const initials = (name: string) =>
@@ -40,11 +43,11 @@ const initials = (name: string) =>
             <Image src={member.data.photo} alt="" widths={[80, 160]} sizes="80px" class="h-20 w-20 shrink-0 object-cover" />
           ) : (
             <div class="grid h-20 w-20 shrink-0 place-items-center bg-deep-050 font-display text-h3 font-bold text-deep" aria-hidden="true">
-              {initials(member.data.name)}
+              {initials(nameOf(member.data))}
             </div>
           )}
           <div class="min-w-0 flex-1">
-            <Name class="font-display text-lead font-bold leading-tight">{member.data.name}</Name>
+            <Name class="font-display text-lead font-bold leading-tight">{nameOf(member.data)}</Name>
             <p class="mt-1 text-body leading-snug">
               {locale === "az" && member.data.roleAz ? member.data.roleAz : member.data.role}
             </p>
@@ -64,7 +67,7 @@ const initials = (name: string) =>
               href={member.data.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${member.data.name}: ${t.boards.linkedinLabel}`}
+              aria-label={`${nameOf(member.data)}: ${t.boards.linkedinLabel}`}
               title={t.boards.linkedinLabel}
               class="grid h-11 w-11 shrink-0 place-items-center text-deep hover:text-deep-700"
             >

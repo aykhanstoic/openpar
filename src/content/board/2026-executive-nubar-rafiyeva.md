@@ -1,5 +1,6 @@
 ---
 name: "Nubar Rafiyeva"
+nameAz: "Nübar Rəfiyeva"
 role: "Board Member on Public Relations"
 roleAz: "İctimaiyyətlə əlaqələr üzrə İdarə Heyətinin üzvü"
 group: executive

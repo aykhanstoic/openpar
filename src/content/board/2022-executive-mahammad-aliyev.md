@@ -1,5 +1,6 @@
 ---
 name: "Mahammad Aliyev"
+nameAz: "Məhəmməd Əliyev"
 role: "President"
 roleAz: "Sədr"
 group: executive

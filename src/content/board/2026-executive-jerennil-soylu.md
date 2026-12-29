@@ -1,5 +1,6 @@
 ---
 name: "Jerennil Soylu"
+nameAz: "Cerennil Soylu"
 role: "Board Member on Human Resources"
 roleAz: "İnsan resursları üzrə İdarə Heyətinin üzvü"
 group: executive

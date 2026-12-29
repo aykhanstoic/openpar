@@ -1,5 +1,6 @@
 ---
 name: "Guldana Dadashova"
+nameAz: "Güldanə Dadaşova"
 role: "Supervisory Board Member"
 roleAz: "Müşahidə Şurasının üzvü"
 group: supervisory

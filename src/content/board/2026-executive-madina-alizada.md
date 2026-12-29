@@ -1,5 +1,6 @@
 ---
 name: "Madina Alizada"
+nameAz: "Mədinə Əlizadə"
 role: "Board Member on Members Coordination"
 roleAz: "Üzvlərlə iş üzrə İdarə Heyətinin üzvü"
 group: executive

@@ -1,5 +1,6 @@
 ---
 name: "Guldana Dadashova"
+nameAz: "Güldanə Dadaşova"
 role: "Human Resources"
 group: executive
 order: 4

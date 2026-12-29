@@ -1,5 +1,6 @@
 ---
 name: "Alim Asgarov"
+nameAz: "Alim Əsgərov"
 role: "Board Member on Outreach & Inclusion"
 group: executive
 order: 4

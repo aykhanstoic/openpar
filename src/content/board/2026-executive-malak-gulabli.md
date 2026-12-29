@@ -1,5 +1,6 @@
 ---
 name: "Malak Gulabli"
+nameAz: "Mələk Gülablı"
 role: "Board Member on International Relations"
 roleAz: "Beynəlxalq əlaqələr üzrə İdarə Heyətinin üzvü"
 group: executive

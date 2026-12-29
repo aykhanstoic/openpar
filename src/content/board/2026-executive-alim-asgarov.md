@@ -1,5 +1,6 @@
 ---
 name: Alim Asgarov
+nameAz: "Alim Əsgərov"
 role: President
 roleAz: "Prezident"
 group: executive

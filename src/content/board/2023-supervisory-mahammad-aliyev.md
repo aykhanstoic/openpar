@@ -1,5 +1,6 @@
 ---
 name: "Mahammad Aliyev"
+nameAz: "Məhəmməd Əliyev"
 role: "Supervisory Board Member"
 roleAz: "Müşahidə Şurasının üzvü"
 group: supervisory

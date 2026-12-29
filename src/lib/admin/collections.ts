@@ -156,6 +156,7 @@ export const COLLECTIONS: Record<CollectionId, Collection> = {
     description: "The people on the Executive and Supervisory Boards.",
     fields: [
       { group: "The person", name: "name", label: "Full name", type: "text", required: true, max: 80, hint: "Only publish someone's name with their consent." },
+      { group: "The person", name: "nameAz", label: "Full name (Azerbaijani spelling)", type: "text", max: 80, hint: "If empty, the name above is shown on the Azerbaijani page." },
       { group: "The person", name: "role", label: "Role (English)", type: "text", required: true, max: 80, hint: "For example: President, Treasurer." },
       { group: "The person", name: "roleAz", label: "Role (Azerbaijani)", type: "text", max: 80, hint: "If empty, the English role is shown on the Azerbaijani page." },
       { group: "The person", name: "group", label: "Board", type: "select", required: true, options: [{ value: "executive", label: "Executive Board" }, { value: "supervisory", label: "Supervisory Board" }] },

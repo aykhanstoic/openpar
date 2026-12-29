@@ -1,5 +1,6 @@
 ---
 name: "Guldana Dadashova"
+nameAz: "Güldanə Dadaşova"
 role: "Board Member on National Coordination"
 group: executive
 order: 4

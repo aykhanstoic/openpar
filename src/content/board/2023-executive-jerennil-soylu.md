@@ -1,5 +1,6 @@
 ---
 name: "Jerennil Soylu"
+nameAz: "Cerennil Soylu"
 role: "Board Member on Outreach and Inclusion"
 group: executive
 order: 8
