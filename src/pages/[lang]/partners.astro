@@ -41,8 +41,9 @@ const rows = (["large", "regular"] as const)
   .filter((r) => r.partners.length > 0);
 
 const ways = pt.supportWays;
-/* The schools address is edited in /admin (Contact page). */
+/* Both addresses are edited in /admin (Contact page). */
 const schoolsEmail = contactPage.links.schoolsEmail;
+const fundraisingEmail = contactPage.links.fundraisingEmail;
 ---
 
 <Base locale={locale} title={pt.title} description={pt.lead}>
@@ -147,6 +148,7 @@ const schoolsEmail = contactPage.links.schoolsEmail;
         <div class="card p-6">
           <h3 class="font-display text-h3 font-bold">{pt.brochureTitle}</h3>
           <p class="mt-2 text-body leading-relaxed">{pt.brochureBody}</p>
+          <a href={`mailto:${fundraisingEmail}`} class="mt-4 inline-block font-semibold text-deep underline underline-offset-4">{fundraisingEmail}</a>
         </div>
 
         <a href={localePath(locale, "contact")} class="btn btn-primary justify-self-start">
