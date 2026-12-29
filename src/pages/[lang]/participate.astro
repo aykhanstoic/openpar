@@ -18,11 +18,15 @@ const steps = p.steps;
 
 const audiences = [
   { id: "students", title: p.studentTitle, body: p.studentBody, cta: p.studentCta, href: "sessions", accent: true },
-  { id: "officials", title: p.volunteerTitle, body: p.volunteerBody, cta: p.volunteerCta, href: "sessions" },
+  { id: "officials", title: p.volunteerTitle, body: p.volunteerBody, cta: p.volunteerCta, href: "participate#journey" },
   { id: "alumni", title: p.alumniTitle, body: p.alumniBody, cta: p.alumniCta, href: "alumni" },
 ];
 
 const faqs = p.faqs;
+
+/* An email address inside an answer becomes a link; the rest stays plain text. */
+const EMAIL = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+const withEmailLinks = (text: string) => text.split(EMAIL).map((part, i) => ({ text: part, email: i % 2 === 1 }));
 ---
 
 <Base locale={locale} title={p.title} description={p.lead}>
@@ -203,7 +207,9 @@ const faqs = p.faqs;
                 </svg>
               </summary>
               <p class="max-w-[60ch] pb-6 text-body leading-relaxed">
-                {faq.a}
+                {withEmailLinks(faq.a).map((part) =>
+                  part.email ? <a href={`mailto:${part.text}`} class="font-semibold text-deep underline underline-offset-4">{part.text}</a> : part.text,
+                )}
               </p>
             </details>
           ))
