@@ -6,6 +6,7 @@ venue: Baku
 startDate: "2026-12-24"
 endDate: "2026-12-27"
 status: completed
+cover: "../../assets/uploads/sessions/2nd-baku-city-session-of-eyp-azerbaijan.jpg"
 outreach: false
 titleAz: AGP Azərbaycanın 2-ci Bakı Şəhər Sessiyası
 themeAz: Keçmişimizdə köklənmişik. Bu gün birləşmişik
