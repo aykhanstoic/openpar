@@ -136,8 +136,14 @@ const hasOutreach = all.some((s) => s.data.outreach);
 
             <div>
               {[...pastByYear].map(([year, sessions]) => {
-                const withArt = walk(sessions.filter((s) => s.data.cover));
-                const logoOnly = sessions.filter((s) => !s.data.cover);
+                /* Newest first whether or not a session has artwork: neighbours of the same kind share a grid. */
+                const runs: { art: boolean; items: typeof sessions }[] = [];
+                for (const s of sessions) {
+                  const art = Boolean(s.data.cover);
+                  const last = runs.at(-1);
+                  if (last && last.art === art) last.items.push(s);
+                  else runs.push({ art, items: [s] });
+                }
                 return (
                   <div
                     id={`y${year}`}
@@ -147,20 +153,22 @@ const hasOutreach = all.some((s) => s.data.outreach);
                     <h3 class="text-h2 leading-none tabular-nums text-deep lg:sticky lg:top-24 lg:self-start lg:text-day lg:leading-none xl:top-36">
                       {year}
                     </h3>
-                    <div class="grid gap-y-8 lg:gap-y-16">
-                      {withArt.length > 0 && (
-                        <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:gap-y-16">
-                          {withArt.map(({ session, place }) => (
-                            <SessionTile session={session} locale={locale} place={place} />
-                          ))}
-                        </div>
-                      )}
-                      {logoOnly.length > 0 && (
-                        <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4">
-                          {logoOnly.map((session) => (
-                            <SessionTile session={session} locale={locale} />
-                          ))}
-                        </div>
+                    {/* Below lg every tile is the same square, so the runs flow as one grid. */}
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-1 lg:gap-x-0 lg:gap-y-16">
+                      {runs.map((run) =>
+                        run.art ? (
+                          <div class="contents lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:gap-y-16">
+                            {walk(run.items).map(({ session, place }) => (
+                              <SessionTile session={session} locale={locale} place={place} />
+                            ))}
+                          </div>
+                        ) : (
+                          <div class="contents lg:grid lg:grid-cols-4 lg:gap-x-4 lg:gap-y-8">
+                            {run.items.map((session) => (
+                              <SessionTile session={session} locale={locale} />
+                            ))}
+                          </div>
+                        ),
                       )}
                     </div>
                   </div>
