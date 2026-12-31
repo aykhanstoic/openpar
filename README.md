@@ -61,7 +61,7 @@ shipping a broken card.
 
 Members log in at `/admin` with one shared password (no GitHub account) and can change:
 
-- **Page text**: every piece of wording on the 11 content pages, English and Azerbaijani side by
+- **Page text**: every piece of wording on the 10 content pages, English and Azerbaijani side by
   side, with readable labels ("Mission — Text 2", "FAQ 3 — Answer"). They change words only;
   the keys and layout stay fixed, except the lists in `LISTS` (`src/lib/page-text.ts`: History
   milestones), which can grow and shrink.
@@ -141,8 +141,8 @@ Everything below is a placeholder. Search for `PLACEHOLDER` to find them.
 
 ### Blocking
 
-- [ ] **Privacy policy** — `src/i18n/en.ts` → `privacy` is a section skeleton with no legal
-      force. The site collects data from minors. A lawyer or DPO must write the real text, and
+- [ ] **Privacy policy** — there is no privacy page: the skeleton was taken down on 31 Dec 2026
+      until real text exists. A lawyer or DPO must write it, and
       **no form may be switched on before that.**
 - [ ] **Safeguarding policy** — referenced from the participate page; must exist and be linked.
 

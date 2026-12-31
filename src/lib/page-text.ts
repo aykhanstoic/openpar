@@ -32,7 +32,6 @@ export const PAGES: PageInfo[] = [
   { id: "alumni", label: "Alumni", description: "What alumni do and how to get back in touch.", path: "alumni" },
   { id: "partners", label: "Partners page", description: "Why partners matter and how to work with us.", path: "partners" },
   { id: "contact", label: "Contact", description: "Who to write to about what.", path: "contact" },
-  { id: "privacy", label: "Privacy policy", description: "What data we collect and why.", path: "privacy" },
   { id: "site", label: "Menu, footer and labels", description: "Text on every page: website name, menu, footer, buttons, session statuses.", path: "" },
 ];
 
@@ -134,14 +133,6 @@ export const LISTS: Record<string, { label: string; item: string; fields: { key:
   "alumni:ways": {
     label: "Ways to stay involved",
     item: "Way",
-    fields: [
-      { key: "title", label: "Heading" },
-      { key: "body", label: "Text", long: true },
-    ],
-  },
-  "privacy:sections": {
-    label: "Policy sections",
-    item: "Section",
     fields: [
       { key: "title", label: "Heading" },
       { key: "body", label: "Text", long: true },

@@ -29,7 +29,6 @@ export function pagesFor(t: Dict): PageMeta[] {
     { slug: "alumni", path: "alumni", title: t.alumni.title, description: t.alumni.lead },
     { slug: "partners", path: "partners", title: t.partners.title, description: t.partners.lead },
     { slug: "contact", path: "contact", title: t.contact.title, description: t.contact.lead },
-    { slug: "privacy", path: "privacy", title: t.privacy.title, description: t.privacy.lead },
   ];
 }
 
