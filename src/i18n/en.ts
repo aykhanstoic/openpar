@@ -22,7 +22,6 @@ import alumniPage from "../data/pages/alumni.json";
 import partnersPage from "../data/pages/partners.json";
 import contactPage from "../data/pages/contact.json";
 import privacyPage from "../data/pages/privacy.json";
-import legalPage from "../data/pages/legal.json";
 
 export const en = {
   /* Menu, footer and labels used on every page: /admin → "Menu, footer and labels". */
@@ -39,7 +38,6 @@ export const en = {
   partners: partnersPage.en,
   contact: contactPage.en,
   privacy: privacyPage.en,
-  legal: legalPage.en,
 };
 
 export type Dict = typeof en;

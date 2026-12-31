@@ -61,10 +61,10 @@ shipping a broken card.
 
 Members log in at `/admin` with one shared password (no GitHub account) and can change:
 
-- **Page text**: every piece of wording on the 12 content pages, English and Azerbaijani side by
+- **Page text**: every piece of wording on the 11 content pages, English and Azerbaijani side by
   side, with readable labels ("Mission — Text 2", "FAQ 3 — Answer"). They change words only;
   the keys and layout stay fixed, except the lists in `LISTS` (`src/lib/page-text.ts`: History
-  milestones, Legal notice sections), which can grow and shrink.
+  milestones), which can grow and shrink.
 - **Sessions, news, board members, partners**: add, edit, delete through forms, including a cover
   photo (sessions, news), a portrait (board) or a logo (partners).
 - **Page photos** (`/admin/photos`): the photo spots on Home, About us and Get involved
@@ -144,7 +144,6 @@ Everything below is a placeholder. Search for `PLACEHOLDER` to find them.
 - [ ] **Privacy policy** — `src/i18n/en.ts` → `privacy` is a section skeleton with no legal
       force. The site collects data from minors. A lawyer or DPO must write the real text, and
       **no form may be switched on before that.**
-- [ ] **Legal notice / imprint** — registered name, legal form, registration number, address.
 - [ ] **Safeguarding policy** — referenced from the participate page; must exist and be linked.
 
 ### Content

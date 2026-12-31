@@ -28,7 +28,7 @@ one save never carries several photos.
 
 - [ ] Replace the "Example:" board, partner, session and news entries and the `example.org`
       emails with real ones.
-- [ ] Privacy and legal pages: real text from a lawyer (README → "Blocking").
+- [ ] Privacy page: real text from a lawyer (README → "Blocking").
 - [ ] Decide who holds the shared password.
 - [ ] Hand over `docs/board-guide.md`.
 

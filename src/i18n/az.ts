@@ -11,7 +11,6 @@ import alumniPage from "../data/pages/alumni.json";
 import partnersPage from "../data/pages/partners.json";
 import contactPage from "../data/pages/contact.json";
 import privacyPage from "../data/pages/privacy.json";
-import legalPage from "../data/pages/legal.json";
 
 /**
  * Azerbaijani copy.
@@ -40,5 +39,4 @@ export const az: Dict = {
   partners: partnersPage.az,
   contact: contactPage.az,
   privacy: privacyPage.az,
-  legal: legalPage.az,
 };

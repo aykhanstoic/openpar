@@ -41,8 +41,7 @@ const rows = (["large", "regular"] as const)
   .filter((r) => r.partners.length > 0);
 
 const ways = pt.supportWays;
-/* Both addresses are edited in /admin (Contact page). */
-const schoolsEmail = contactPage.links.schoolsEmail;
+/* Edited in /admin (Contact page). */
 const fundraisingEmail = contactPage.links.fundraisingEmail;
 ---
 
@@ -154,24 +153,6 @@ const fundraisingEmail = contactPage.links.fundraisingEmail;
         <a href={localePath(locale, "contact")} class="btn btn-primary justify-self-start">
           {pt.supportCta}
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================== schools -->
-  <section class="section bg-mist">
-    <div class="wrap">
-      <div class="max-w-[60ch]">
-        <h2 class="text-h2">{pt.schoolsTitle}</h2>
-        <div class="mt-4 grid gap-4 text-body leading-relaxed">
-          <p>{pt.schoolsBody1}</p>
-          <p>{pt.schoolsBody2}</p>
-          <p>{pt.schoolsBody3}</p>
-        </div>
-        <p class="mt-6 text-body">
-          <span class="font-semibold">{pt.schoolsContactLabel}:</span>
-          <a href={`mailto:${schoolsEmail}`} class="ml-1 font-semibold text-deep underline underline-offset-4">{schoolsEmail}</a>
-        </p>
       </div>
     </div>
   </section>

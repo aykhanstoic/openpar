@@ -33,7 +33,6 @@ export const PAGES: PageInfo[] = [
   { id: "partners", label: "Partners page", description: "Why partners matter and how to work with us.", path: "partners" },
   { id: "contact", label: "Contact", description: "Who to write to about what.", path: "contact" },
   { id: "privacy", label: "Privacy policy", description: "What data we collect and why.", path: "privacy" },
-  { id: "legal", label: "Legal notice", description: "Who owns the website and the terms for using it.", path: "legal" },
   { id: "site", label: "Menu, footer and labels", description: "Text on every page: website name, menu, footer, buttons, session statuses.", path: "" },
 ];
 
@@ -61,7 +60,6 @@ export const LINKS: Record<string, LinkField[]> = {
     { key: "hrEmail", label: "Human resources — email", kind: "email" },
     { key: "fundraisingEmail", label: "Partnership and sponsorship — email", kind: "email" },
     { key: "pressEmail", label: "Communications and public relations — email", kind: "email" },
-    { key: "schoolsEmail", label: "Schools and outreach — email (shown on the Partners page)", kind: "email" },
     { key: "instagram", label: "Instagram page", kind: "url", optional: true },
     { key: "facebook", label: "Facebook page", kind: "url", optional: true },
     { key: "linkedin", label: "LinkedIn page", kind: "url", optional: true },
@@ -162,14 +160,6 @@ export const LISTS: Record<string, { label: string; item: string; fields: { key:
     item: "Role",
     fields: [
       { key: "name", label: "Name" },
-      { key: "body", label: "Text", long: true },
-    ],
-  },
-  "legal:sections": {
-    label: "Sections",
-    item: "Section",
-    fields: [
-      { key: "title", label: "Heading" },
       { key: "body", label: "Text", long: true },
     ],
   },
