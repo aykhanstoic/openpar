@@ -78,6 +78,18 @@ turned upright, at most 2000 px (logos 800 px, kept as PNG), and **without metad
 location phones store in photos never reaches the public repo. Files go to `src/assets/uploads/`,
 in the same commit as the entry that uses them; a replaced or removed photo is deleted.
 
+**History** (`/admin/history`, `src/lib/admin/history.ts`): the last 20 saves made in the editor,
+with who and when. "Undo this change" writes a new commit that puts back every file that save
+touched (an entry and its photo together); the branch is never moved back. Only editor saves,
+only the editor's own files, and only while nothing changed them since; page photos are compared
+spot by spot. What it brings back goes through the same rules as a save.
+
+The dashboard says whether the newest save is live (`src/lib/admin/status.ts`). It compares the
+commit the running deployment was built from (`VERCEL_GIT_COMMIT_SHA`; needs "Enable access to
+System Environment Variables" in the Vercel project) with the tip of the branch, and says nothing
+when that variable is missing. It also warns 30 days before `GITHUB_TOKEN` expires, if GitHub
+reports an end date for it.
+
 A save is checked against the same rules as the build, written to the repo as a commit by a
 server-side token, and Vercel rebuilds: the site updates about two minutes later. Each save asks
 for the editor's name, which goes into the commit message, so the history shows who did what.

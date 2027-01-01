@@ -15,6 +15,7 @@ Open `/admin` and enter the password. Ask whoever manages the website if you do 
 - **Page photos** (`/admin/photos`): the photos on the Home, About us and Get involved pages.
   Each photo needs a short description in both languages.
 - **Menu, footer and labels**: under the page text.
+- **History**: the latest changes and who made them, with an undo.
 
 ## Saving
 
@@ -41,8 +42,12 @@ session that a news post links to cannot be deleted: the message names the posts
 
 ## If something goes wrong
 
-Do not try again and again. Write down what you pressed and what the message said, and send it
-to whoever manages the website. Nothing is lost: every save is kept in the history.
+A wrong save or a deleted entry: open **History** on the dashboard, find the change and press
+"Undo this change". The website goes back to how it was before that change, about two minutes
+later. If the row has no button, it was changed again since: fix it by hand.
+
+An error message: do not try again and again. Write down what you pressed and what the message
+said, and send it to whoever manages the website.
 
 ## Password
 
