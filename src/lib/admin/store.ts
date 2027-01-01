@@ -204,7 +204,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
     return { id, content, sha: j.sha };
   }
 
-  async function put(id: string, content: string, message: string, sha?: string) {
+  async function put(id: string, content: string, message: string, sha?: string, again = true): Promise<void> {
     const res = await call(`${api}/${fileFor(folder, id)}`, {
       method: "PUT",
       body: JSON.stringify({
@@ -217,8 +217,14 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
     if (res.ok) return;
     if (sha && res.status === 404) throw new ConflictError(GONE);
     const detail = await detailOf(res);
-    // With a sha: it is stale. Without one (a create): the file already exists.
-    if (isShaConflict(res, detail)) throw new ConflictError(sha ? CHANGED : "Something with this name already exists.");
+    if (isShaConflict(res, detail)) {
+      /* GitHub gives this answer too when a different file was saved at the same
+         moment (seen 2 Jan 2027: two pages saved together, one refused). Someone
+         else changed this only if the file itself is not what the editor opened. */
+      if (again && (await get(id))?.sha === sha) return put(id, content, message, sha, false);
+      // With a sha: it is stale. Without one (a create): the file already exists.
+      throw new ConflictError(sha ? CHANGED : "Something with this name already exists.");
+    }
     throw refused(res, detail);
   }
 
@@ -248,15 +254,20 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
     },
     async remove(id, message, sha) {
       if (!sha) throw new StoreError("Missing version for a delete");
-      const res = await call(`${api}/${fileFor(folder, id)}`, {
-        method: "DELETE",
-        body: JSON.stringify({ message: oneLine(message), sha, branch }),
-      });
-      if (res.ok) return;
-      if (res.status === 404) throw new ConflictError(GONE);
-      const detail = await detailOf(res);
-      if (isShaConflict(res, detail)) throw new ConflictError(CHANGED);
-      throw refused(res, detail);
+      for (let attempt = 0; ; attempt++) {
+        const res = await call(`${api}/${fileFor(folder, id)}`, {
+          method: "DELETE",
+          body: JSON.stringify({ message: oneLine(message), sha, branch }),
+        });
+        if (res.ok) return;
+        if (res.status === 404) throw new ConflictError(GONE);
+        const detail = await detailOf(res);
+        if (!isShaConflict(res, detail)) throw refused(res, detail);
+        // As in put(): another file saved at the same moment looks the same. Try once more if this one is untouched.
+        const now = attempt === 0 ? await get(id) : undefined;
+        if (now === null) throw new ConflictError(GONE);
+        if (now?.sha !== sha) throw new ConflictError(CHANGED);
+      }
     },
     async readRaw(repoPath) {
       const res = await call(`${api}/${repoPath}?${ref}`, { headers: { Accept: "application/vnd.github.raw" } });
