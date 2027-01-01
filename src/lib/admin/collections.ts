@@ -227,7 +227,8 @@ export function valuesFrom(c: Collection, parsed?: ParsedEntry): Values {
     else if (raw === undefined || raw === null) v[f.name] = f.type === "select" && f.required ? (f.omitWhen ?? f.options?.[0]?.value ?? "") : "";
     else v[f.name] = toIso(raw);
   }
-  if (!parsed && c.id === "news") v.date = new Date().toISOString().slice(0, 10);
+  /* Today in Baku: the UTC date is still yesterday until four in the morning there. */
+  if (!parsed && c.id === "news") v.date = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Baku" }).format(new Date());
   if (c.body) v.body = parsed?.body.trimEnd() ?? "";
   v.editor = "";
   return v;
