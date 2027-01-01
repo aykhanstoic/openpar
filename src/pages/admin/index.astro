@@ -51,6 +51,11 @@ const areas = [
     body: "The photos on the Home, About us and Get involved pages.",
   },
   ...Object.values(COLLECTIONS).map((c) => ({ href: `/admin/${c.id}/`, title: c.label, body: c.description })),
+  {
+    href: "/admin/history",
+    title: "History",
+    body: "The latest changes and who made them. Undo a change that went wrong.",
+  },
 ];
 ---
 
@@ -101,8 +106,8 @@ const areas = [
       <section>
         <h1 class="font-display text-3xl font-bold text-deep">What do you want to change?</h1>
         <p class="mt-2 text-ink-muted">
-          Everything you save here goes live on the website about two minutes later. Every change is kept in the history
-          with your name, so nothing is ever lost for good.
+          Everything you save here goes live on the website about two minutes later. Every change is kept in the History
+          with your name, and a change that went wrong can be undone there.
         </p>
         <ul class="mt-6 grid gap-3 sm:grid-cols-2">
           {areas.map((a) => (

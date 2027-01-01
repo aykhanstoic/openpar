@@ -39,15 +39,52 @@ export interface Store {
    * photo). `content: null` deletes. `expect` refuses the commit if that file
    * changed since the editor opened it (sha), or exists when it should not.
    */
-  commit(changes: Change[], message: string, expect?: { path: string; sha?: string; mustNotExist?: boolean }): Promise<void>;
+  commit(changes: Change[], message: string, expect?: Expect | Expect[]): Promise<void>;
   /** Raw bytes of a repo file (for photo previews in /admin). */
   readRaw(repoPath: string): Promise<Buffer | null>;
+  /** The branch's past saves, for /admin/history. Only on GitHub. */
+  history?: History;
 }
 
 export interface Change {
   /** Path from the repo root, e.g. src/assets/uploads/board/x.jpg */
   path: string;
   content: Buffer | string | null;
+  /** Sha of a blob already in the repo: the file gets that content and `content` is ignored (undo). */
+  blob?: string;
+}
+
+/** A file's state the commit is built on: this blob sha, or absent. Anything else refuses the commit. */
+export interface Expect {
+  path: string;
+  sha?: string;
+  mustNotExist?: boolean;
+}
+
+export interface CommitInfo {
+  sha: string;
+  message: string;
+  /** ISO time the commit was made. */
+  date: string;
+  parents: string[];
+}
+
+export interface CommitFile {
+  path: string;
+  /** Blob sha right after the commit; null when the commit removed the file. */
+  after: string | null;
+}
+
+export interface History {
+  /** The commit the branch points at now. */
+  head(): Promise<string>;
+  /** Commits on the branch, newest first, 100 a page (pages count from 1). */
+  log(page: number): Promise<CommitInfo[]>;
+  /** One commit and the files it touched. `files: null` when GitHub's list cannot be relied on. */
+  files(sha: string): Promise<{ info: CommitInfo; files: CommitFile[] | null }>;
+  /** Every file at a commit: path → blob sha. */
+  tree(commit: string): Promise<Map<string, string>>;
+  blob(sha: string): Promise<Buffer>;
 }
 
 /** Repo path of an entry's file. */
@@ -75,9 +112,12 @@ const idsFrom = (names: string[], folder: Folder) =>
 /* File contents by git blob sha. A sha names exactly one content, so this never
    goes stale; it saves one request per file each time a list is opened. */
 const blobs = new Map<string, string>();
+/* Commits never change either, so what one touched is kept for the life of the function instance. */
+const commitFiles = new Map<string, { info: CommitInfo; files: CommitFile[] | null }>();
 
 function githubStore(folder: Folder, token: string, repo: string, branch: string): Store {
-  const api = `https://api.github.com/repos/${repo}/contents`;
+  const repoApi = `https://api.github.com/repos/${repo}`;
+  const api = `${repoApi}/contents`;
   const headers = {
     Authorization: `Bearer ${token}`,
     Accept: "application/vnd.github+json",
@@ -212,8 +252,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
          is fast-forward only, so if the tip moved after this check it fails and the
          next attempt checks again. A missing sha never matches, so a form that lost
          its sha fails safe; callers saving a file that did not exist pass mustNotExist. */
-      const check = async (head: string) => {
-        if (!expect) return;
+      const checkOne = async (head: string, expect: Expect) => {
         const res = await call(`${api}/${expect.path}?ref=${head}`);
         if (!res.ok && res.status !== 404) throw await unreadable(res, expect.path);
         const found = res.status === 404 ? null : ((await res.json()) as { sha: string }).sha;
@@ -225,6 +264,9 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
           );
         }
       };
+      const check = async (head: string) => {
+        for (const e of expect ? [expect].flat() : []) await checkOne(head, e);
+      };
 
       // Two tries: if someone else committed in between, start again from the new tip.
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -233,6 +275,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
         const baseTree = (await json(`${git}/commits/${head}`)).tree.sha as string;
         const tree = await Promise.all(
           changes.map(async (c) => {
+            if (c.blob) return { path: c.path, mode: "100644", type: "blob", sha: c.blob };
             if (c.content === null) return { path: c.path, mode: "100644", type: "blob", sha: null };
             const buf = typeof c.content === "string" ? Buffer.from(c.content, "utf8") : c.content;
             const blob = await json(`${git}/blobs`, { method: "POST", body: JSON.stringify({ content: buf.toString("base64"), encoding: "base64" }) });
@@ -252,8 +295,66 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
         if (attempt === 1) throw new ConflictError("Other changes were being saved at the same moment. Nothing was saved: save again.");
       }
     },
+    history: {
+      async head() {
+        const res = await call(`${repoApi}/git/ref/heads/${encodeURIComponent(branch)}`);
+        if (!res.ok) throw await unreadable(res, "the history");
+        return ((await res.json()) as { object: { sha: string } }).object.sha;
+      },
+      async log(page) {
+        const res = await call(`${repoApi}/commits?sha=${encodeURIComponent(branch)}&per_page=100&page=${page}`);
+        if (!res.ok) throw await unreadable(res, "the history");
+        return ((await res.json()) as GitHubCommit[]).map(infoOf);
+      },
+      async files(sha) {
+        const known = commitFiles.get(sha);
+        if (known) return known;
+        const res = await call(`${repoApi}/commits/${sha}`);
+        if (!res.ok) throw await unreadable(res, "that change");
+        const j = (await res.json()) as GitHubCommit & { files?: { filename: string; status: string; sha: string; previous_filename?: string }[] };
+        const rows = j.files ?? [];
+        const files: CommitFile[] = [];
+        /* GitHub lists at most 300 files here, and may show a delete plus an add
+           of alike files as one "renamed" row: that is two paths. */
+        let reliable = rows.length > 0 && rows.length < 300;
+        for (const f of rows) {
+          if (f.status === "added" || f.status === "modified") files.push({ path: f.filename, after: f.sha });
+          else if (f.status === "removed") files.push({ path: f.filename, after: null });
+          else if (f.status === "renamed" && f.previous_filename) files.push({ path: f.previous_filename, after: null }, { path: f.filename, after: f.sha });
+          else reliable = false;
+        }
+        const out = { info: infoOf(j), files: reliable ? files : null };
+        commitFiles.set(sha, out);
+        return out;
+      },
+      async tree(commit) {
+        const res = await call(`${repoApi}/git/trees/${commit}?recursive=1`);
+        if (!res.ok) throw await unreadable(res, "the history");
+        const j = (await res.json()) as { truncated: boolean; tree: { path: string; type: string; sha: string }[] };
+        if (j.truncated) throw new StoreError("The website has too many files to read its history here. Tell whoever manages the website.");
+        return new Map(j.tree.filter((t) => t.type === "blob").map((t) => [t.path, t.sha]));
+      },
+      async blob(sha) {
+        const res = await call(`${repoApi}/git/blobs/${sha}`, { headers: { Accept: "application/vnd.github.raw" } });
+        if (!res.ok) throw await unreadable(res, "an earlier version");
+        return Buffer.from(await res.arrayBuffer());
+      },
+    },
   };
 }
+
+interface GitHubCommit {
+  sha: string;
+  parents: { sha: string }[];
+  commit: { message: string; committer: { date: string } };
+}
+
+const infoOf = (c: GitHubCommit): CommitInfo => ({
+  sha: c.sha,
+  message: c.commit.message,
+  date: c.commit.committer.date,
+  parents: c.parents.map((p) => p.sha),
+});
 
 /* ----------------------------------------------------------------- local */
 
@@ -305,8 +406,9 @@ function localStore(folder: Folder): Store {
       }
     },
     async commit(changes, _message, expect) {
-      if (expect?.mustNotExist) {
-        const exists = await fs.access(path.resolve(process.cwd(), expect.path)).then(() => true, () => false);
+      for (const e of expect ? [expect].flat() : []) {
+        if (!e.mustNotExist) continue;
+        const exists = await fs.access(path.resolve(process.cwd(), e.path)).then(() => true, () => false);
         if (exists) throw new ConflictError("Something with this name already exists.");
       }
       for (const c of changes) {
