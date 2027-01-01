@@ -76,6 +76,8 @@ export interface CommitFile {
 }
 
 export interface History {
+  /** The branch saves go to. */
+  branch: string;
   /** The commit the branch points at now. */
   head(): Promise<string>;
   /** Commits on the branch, newest first, 100 a page (pages count from 1). */
@@ -115,6 +117,21 @@ const blobs = new Map<string, string>();
 /* Commits never change either, so what one touched is kept for the life of the function instance. */
 const commitFiles = new Map<string, { info: CommitInfo; files: CommitFile[] | null }>();
 
+/* GitHub names the day a token with an end date stops working in a response
+   header (changelog of 26 July 2021). The value's format is not documented and
+   was never seen here, so one that cannot be read counts as "not known". */
+let tokenExpiry = "";
+
+/** When the website's GitHub token stops working, if GitHub has said so on a request in this instance. */
+export function tokenExpires(): Date | null {
+  if (!tokenExpiry) return null;
+  for (const text of [tokenExpiry, tokenExpiry.replace(" ", "T").replace(/ ?UTC$/, "Z").replace(/ ([+-]\d{2}):?(\d{2})$/, "$1:$2")]) {
+    const d = new Date(text);
+    if (!Number.isNaN(d.getTime())) return d;
+  }
+  return null;
+}
+
 function githubStore(folder: Folder, token: string, repo: string, branch: string): Store {
   const repoApi = `https://api.github.com/repos/${repo}`;
   const api = `${repoApi}/contents`;
@@ -128,6 +145,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
 
   async function call(url: string, init?: Omit<RequestInit, "headers"> & { headers?: Record<string, string> }) {
     const res = await fetch(url, { ...init, headers: { ...headers, ...init?.headers } });
+    tokenExpiry = res.headers.get("github-authentication-token-expiration") ?? tokenExpiry;
     if (res.status === 401 || res.status === 403 || res.status === 429) {
       const detail = await detailOf(res);
       const limited = res.status === 429 || res.headers.get("x-ratelimit-remaining") === "0" || /rate limit/i.test(detail);
@@ -296,6 +314,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
       }
     },
     history: {
+      branch,
       async head() {
         const res = await call(`${repoApi}/git/ref/heads/${encodeURIComponent(branch)}`);
         if (!res.ok) throw await unreadable(res, "the history");
