@@ -111,6 +111,17 @@ const idsFrom = (names: string[], folder: Folder) =>
 
 /* ---------------------------------------------------------------- GitHub */
 
+/* A save's message is one line: a line break typed into a name or a title
+   would hide the save from /admin/history. The one thing allowed after it
+   is the trailer an undo adds. U+2028 and U+2029 count as breaks too, since
+   the `.` history matches with stops at them. */
+const oneLine = (message: string) => {
+  const trailer = /\n\nUndoes [0-9a-f]{40}\n?$/.exec(message)?.[0] ?? "";
+  const head = message.slice(0, message.length - trailer.length);
+  if (!/[\r\n\u2028\u2029]/.test(head)) return message;
+  return head.replace(/[ \t\r\n\u2028\u2029]+/g, (run) => (/[^ \t]/.test(run) ? " " : run)).trim() + trailer;
+};
+
 /* File contents by git blob sha. A sha names exactly one content, so this never
    goes stale; it saves one request per file each time a list is opened. */
 const blobs = new Map<string, string>();
@@ -197,7 +208,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
     const res = await call(`${api}/${fileFor(folder, id)}`, {
       method: "PUT",
       body: JSON.stringify({
-        message,
+        message: oneLine(message),
         content: Buffer.from(content, "utf8").toString("base64"),
         branch,
         ...(sha ? { sha } : {}),
@@ -239,7 +250,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
       if (!sha) throw new StoreError("Missing version for a delete");
       const res = await call(`${api}/${fileFor(folder, id)}`, {
         method: "DELETE",
-        body: JSON.stringify({ message, sha, branch }),
+        body: JSON.stringify({ message: oneLine(message), sha, branch }),
       });
       if (res.ok) return;
       if (res.status === 404) throw new ConflictError(GONE);
@@ -301,7 +312,7 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
           }),
         );
         const newTree = await json(`${git}/trees`, { method: "POST", body: JSON.stringify({ base_tree: baseTree, tree }) });
-        const commit = await json(`${git}/commits`, { method: "POST", body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
+        const commit = await json(`${git}/commits`, { method: "POST", body: JSON.stringify({ message: oneLine(message), tree: newTree.sha, parents: [head] }) });
         const res = await call(`${git}/refs/heads/${encodeURIComponent(branch)}`, {
           method: "PATCH",
           body: JSON.stringify({ sha: commit.sha, force: false }),
