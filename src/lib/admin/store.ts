@@ -308,9 +308,16 @@ function githubStore(folder: Folder, token: string, repo: string, branch: string
         });
         if (res.ok) return;
         const detail = await detailOf(res);
-        // Only "not a fast forward" means the tip moved; other 422s are branch rules or bad input.
-        if (res.status !== 422 || !/fast.?forward/i.test(detail)) throw refused(res, detail);
-        if (attempt === 1) throw new ConflictError("Other changes were being saved at the same moment. Nothing was saved: save again.");
+        /* "Not a fast forward" means the tip moved. Two updates landing together get
+           "Reference cannot be updated" instead (seen 1 Jan 2027, two undo requests
+           0 ms apart). Both are worth one more try from the new tip; other 422s are
+           branch rules or bad input. */
+        const busy = /cannot be updated/i.test(detail);
+        if (res.status !== 422 || !(busy || /fast.?forward/i.test(detail))) throw refused(res, detail);
+        if (attempt === 1) {
+          if (busy) throw refused(res, detail);
+          throw new ConflictError("Other changes were being saved at the same moment. Nothing was saved: save again.");
+        }
       }
     },
     history: {

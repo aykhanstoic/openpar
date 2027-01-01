@@ -38,7 +38,8 @@ export interface Save {
 }
 
 const MARK = /^(.*) \(via \/admin, by (.+)\)$/;
-const UNDOES = /^Undoes ([0-9a-f]{40})$/m;
+/* Only as the last line, after a blank one: an ordinary save ends in ")", so a name typed into a form cannot fake it. */
+const UNDOES = /\n\nUndoes ([0-9a-f]{40})\n?$/;
 const ENTRY = /^src\/content\/(sessions|news|board|partners)\/([a-z0-9][a-z0-9-]{0,79})\.md$/;
 const PAGE = /^src\/data\/pages\/([a-z0-9-]+)\.json$/;
 const PHOTOS = "src/data/photos.json";
@@ -57,12 +58,14 @@ export const isUndo = (what: string) => what.startsWith("Undo: ");
 const undoTitle = (what: string) =>
   isUndo(what) ? `Put back: ${what.slice(6)}` : what.startsWith("Put back: ") ? `Undo: ${what.slice(10)}` : `Undo: ${what}`;
 
-/* Whole trees by commit: a commit's tree never changes. A few are enough for one page view. */
-const trees = new Map<string, Map<string, string>>();
-async function treeAt(h: History, commit: string) {
+/* Whole trees by commit: a commit's tree never changes. The promise is kept, so the
+   rows of one page view share one request. A few are enough for one page view. */
+const trees = new Map<string, Promise<Map<string, string>>>();
+function treeAt(h: History, commit: string) {
   let t = trees.get(commit);
   if (!t) {
-    t = await h.tree(commit);
+    t = h.tree(commit);
+    t.catch(() => trees.delete(commit));
     if (trees.size >= 8) trees.delete(trees.keys().next().value!);
     trees.set(commit, t);
   }
@@ -118,6 +121,11 @@ async function touched(h: History, sha: string): Promise<{ info: CommitInfo; fil
 async function plan(h: History, sha: string, head: string, full: boolean): Promise<Plan> {
   const { info, files } = await touched(h, sha);
   const now = await treeAt(h, head);
+  /* The list only asks "can this be undone": without page photos that needs no earlier version. */
+  if (!full && !files.some((f) => f.path === PHOTOS)) {
+    if (files.some((f) => (now.get(f.path) ?? null) !== f.after)) throw new UndoRefused(CHANGED_SINCE);
+    return { changes: [], expects: [], lines: [] };
+  }
   const earlier = await treeAt(h, info.parents[0]);
   /* The files as they will be after the undo. */
   const view = new Map(now);
@@ -257,10 +265,13 @@ export async function undo(store: HistoryStore, sha: string, editor: string): Pr
   if (row.state === "undone") throw new UndoRefused("That change is already undone.");
   if (row.state !== "can-undo") throw new UndoRefused(CHANGED_SINCE);
 
-  const p = await plan(store.history, sha, await store.history.head(), true);
   try {
+    const p = await plan(store.history, sha, await store.history.head(), true);
     await store.commit(p.changes, `${undoTitle(row.what)} (via /admin, by ${editor})\n\nUndoes ${sha}`, p.expects);
   } catch (e) {
+    if (!(e instanceof ConflictError) && !(e instanceof UndoRefused)) throw e;
+    /* A second press of the same button loses to the first: that is done, not failed. */
+    if ((await listSaves(store.history)).find((s) => s.sha === sha)?.state === "undone") return;
     if (e instanceof ConflictError) throw new UndoRefused("Someone saved another change at the same moment. Nothing was undone: open History again and check.");
     throw e;
   }
