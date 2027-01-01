@@ -1,4 +1,4 @@
-import { historyStore } from "./history";
+import { historyStore, isEditorSave } from "./history";
 import { StoreError, tokenExpires } from "./store";
 
 /**
@@ -11,6 +11,10 @@ import { StoreError, tokenExpires } from "./store";
  * is always served by the newest build that succeeded, so when that commit is
  * not the tip of the branch, a newer save is still building or its build
  * failed. Without the variable, or outside production, nothing is said.
+ *
+ * A commit's date is when it was made, not when it reached the branch, and a
+ * developer's push can carry older commits. Only an editor save is known to
+ * have been committed at the moment it was saved, so only one is called stuck.
  */
 export interface SiteStatus {
   /** current: the newest save is live. publishing: it is on its way. stuck: it should be live by now and is not. */
@@ -37,8 +41,12 @@ export async function siteStatus(now = Date.now()): Promise<SiteStatus> {
     if (built && onBranch) {
       if (built === head) out.live = "current";
       else {
-        out.savedAt = (await store.history.files(head)).info.date;
-        out.live = now - Date.parse(out.savedAt) < PUBLISH_MINUTES * 60_000 ? "publishing" : "stuck";
+        const { info } = await store.history.files(head);
+        const young = now - Date.parse(info.date) < PUBLISH_MINUTES * 60_000;
+        if (young || isEditorSave(info.message)) {
+          out.savedAt = info.date;
+          out.live = young ? "publishing" : "stuck";
+        }
       }
     }
   } catch (e) {

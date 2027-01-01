@@ -53,6 +53,9 @@ function parse(info: CommitInfo) {
   return m ? { sha: info.sha, when: info.date, what: m[1], who: m[2], undoes: UNDOES.exec(info.message)?.[1] } : null;
 }
 
+/** A save made in the editor, as against a developer's commit. */
+export const isEditorSave = (message: string) => MARK.test(message.split("\n")[0]);
+
 /** An undo of an undo puts the change back, and reads that way in the list. */
 export const isUndo = (what: string) => what.startsWith("Undo: ");
 const undoTitle = (what: string) =>
